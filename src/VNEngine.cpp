@@ -391,9 +391,9 @@ void VNEngine::setupInvestigationScreen() {
 
         std::vector<std::pair<int, int>> coords;
         if (cNum == 1) {
-            if (m_currentSceneIndex == 0) coords = { {550, 460}, {640, 360}, {640, 600}, {1145, 340} };
-            else if (m_currentSceneIndex == 1) coords = { {220, 500}, {1150, 470}, {600, 465} };
-            else coords = { {230, 590}, {960, 375}, {1100, 630} };
+            if (m_currentSceneIndex == 0) coords = { {550, 460}, {715, 432}, {972, 532} };
+            else if (m_currentSceneIndex == 1) coords = { {220, 500}, {765, 515}, {1100, 460} };
+            else coords = { {575, 530}, {960, 405} };
         } else if (cNum == 2) {
             if (m_currentSceneIndex == 0) coords = { {840, 460}, {410, 590}, {205, 580} };
             else if (m_currentSceneIndex == 1) coords = { {460, 430}, {870, 385}, {1080, 450} };
@@ -1048,7 +1048,7 @@ void VNEngine::render(HDC hdc) {
 
             struct CaseDesc { std::string tag, sub, thumb; };
             std::vector<CaseDesc> metas = {
-                {"CASE #1 • MANOR HOMICIDE", "Lord Sterling is poisoned in his locked study during a thunderstorm blackout.", "scene_study"},
+                {"CASE #1 • MANOR HOMICIDE", "Lord Alistair Sterling collapses behind locked doors—yet the brandy holds a secret.", "scene_study"},
                 {"CASE #2 • EXPRESS POISONING", "Tycoon Victor Sterling poisoned aboard the midnight train with no stops.", "scene_train"},
                 {"CASE #3 • LOCKED-ROOM PUZZLE", "Master clockmaker Thaddeus Thorne shot behind an interior bolted door.", "scene_workshop"},
                 {"CASE #4 (BONUS) • MUSEUM HEIST", "The 45-carat Star of Alexandria vanishes during a 4-minute museum blackout.", "scene_vault"}
@@ -1117,10 +1117,24 @@ void VNEngine::render(HDC hdc) {
                                       "Detective: " + m_detective->getName() + " (" + m_detective->getRole() + ")",
                                       m_detective->getScore(), m_detective->getEnergy(), 100);
 
-            // Next Objective Guidance Banner at Bottom Center
+            // Next Objective Guidance Banner at Bottom Center (Story-Guided)
             size_t discCount = m_activeCase->getDiscoveredEvidence().size();
-            std::string nextGuide = "Next Step: Click pulsing golden hotspots to examine evidence (" + std::to_string(discCount) + " clues found)";
-            if (discCount >= 3) nextGuide = "Next Step: Visit 'Interrogate' to break suspect alibis, or 'Clue Board' to link deductions!";
+            bool anyAlibiBroken = false;
+            for (const auto& ch : m_activeCase->getCharacters()) {
+                auto s = std::dynamic_pointer_cast<Suspect>(ch);
+                if (s && s->isAlibiBroken()) {
+                    anyAlibiBroken = true;
+                    break;
+                }
+            }
+            std::string nextGuide = "Objective: Search pulsing golden hotspots across rooms (" + std::to_string(discCount) + " clues found)";
+            if (anyAlibiBroken && m_activeCase->getClueBoard().getUnlockedDeductionCount() > 0) {
+                nextGuide = "Objective: Enter 'Accuse!' (High Magistrate) to deliver the Final Verdict!";
+            } else if (anyAlibiBroken) {
+                nextGuide = "Objective: Link evidence on 'Clue Board', then click 'Accuse!' for Final Verdict!";
+            } else if (discCount >= 3) {
+                nextGuide = "Objective: Open 'Interrogate' and expose the killer's lie with Forensic Proof!";
+            }
             Gdiplus::SolidBrush guideBg(Gdiplus::Color(220, 12, 18, 30));
             m_renderer->getGraphics()->FillRectangle(&guideBg, 305, m_windowHeight - 52, m_windowWidth - 480, 36);
             Gdiplus::Pen guidePen(Gdiplus::Color(170, 244, 196, 66), 1.5f);

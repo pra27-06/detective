@@ -104,21 +104,21 @@ int main() {
     std::cout << "[RUNNING TEST 3/14] Suspect alibis and contradiction resolution..." << std::endl;
     {
         CaseFile cf(1);
-        auto croft = cf.getSuspectById("S03");
-        assert(croft != nullptr);
-        assert(!croft->isAlibiBroken());
+        auto bell = cf.getSuspectById("S02");
+        assert(bell != nullptr);
+        assert(!bell->isAlibiBroken());
 
         std::string stmt, resolution;
 
-        // Presenting unrelated evidence (E01) must fail and keep alibi intact
-        bool fail = croft->testContradiction("E01", stmt, resolution);
+        // Presenting unrelated evidence (E05) must fail and keep alibi intact
+        bool fail = bell->testContradiction("E05", stmt, resolution);
         assert(!fail);
-        assert(!croft->isAlibiBroken());
+        assert(!bell->isAlibiBroken());
 
-        // Presenting decisive contradictory evidence (E03 Pocket Watch) shatters alibi
-        bool success = croft->testContradiction("E03", stmt, resolution);
+        // Presenting decisive contradictory evidence (E07 Forensic Lab Chemical Report) shatters alibi
+        bool success = bell->testContradiction("E07", stmt, resolution);
         assert(success);
-        assert(croft->isAlibiBroken());
+        assert(bell->isAlibiBroken());
         assert(!resolution.empty());
 
         std::cout << "  [PASS] Contradiction rejection and alibi breaking logic verified." << std::endl;
@@ -133,18 +133,18 @@ int main() {
         CaseFile cf(1);
         auto& cb = cf.getClueBoard();
 
-        cb.addPinnedEvidence("E01");
         cb.addPinnedEvidence("E03");
+        cb.addPinnedEvidence("E07");
 
         std::string title, insight;
-        // Connecting valid pair E01 and E03 produces breakthrough
-        int res = cb.connectClues("E01", "E03", title, insight);
+        // Connecting valid pair E03 and E07 produces breakthrough ("The Brandy Decoy")
+        int res = cb.connectClues("E03", "E07", title, insight);
         assert(res == 1);
         assert(!title.empty());
         assert(!insight.empty());
 
         // Connecting same pair again returns already connected
-        int dupRes = cb.connectClues("E01", "E03", title, insight);
+        int dupRes = cb.connectClues("E03", "E07", title, insight);
         assert(dupRes == 0);
 
         // Connecting invalid pair returns no connection
@@ -163,17 +163,17 @@ int main() {
         CaseFile cf(1);
 
         // Premature accusation: alibi not broken
-        auto premature = cf.evaluateAccusation("S03", "E03", "DEBT");
+        auto premature = cf.evaluateAccusation("S02", "E07", "EMBEZZLEMENT");
         assert(premature.isCorrectCulprit);
         assert(!premature.isAlibiBroken); // Alibi not yet broken!
 
-        // Break Croft's alibi
-        auto croft = cf.getSuspectById("S03");
-        assert(croft != nullptr);
-        croft->setAlibiBroken(true);
+        // Break Dr. Bell's alibi
+        auto bell = cf.getSuspectById("S02");
+        assert(bell != nullptr);
+        bell->setAlibiBroken(true);
 
-        // Flawless accusation: correct suspect (S03), key evidence (E03), correct motive (DEBT)
-        auto flawless = cf.evaluateAccusation("S03", "E03", "DEBT");
+        // Flawless accusation: correct suspect (S02 Dr. Bell), key evidence (E07), correct motive (EMBEZZLEMENT)
+        auto flawless = cf.evaluateAccusation("S02", "E07", "EMBEZZLEMENT");
         assert(flawless.isCorrectCulprit);
         assert(flawless.isAlibiBroken);
         assert(flawless.hasKeyEvidence);
@@ -181,8 +181,8 @@ int main() {
         assert(flawless.scoreAwarded > 0);
         assert(flawless.suspectEliminations.size() >= 2);
 
-        // False accusation: innocent suspect Evelyn (S01)
-        auto falseAcc = cf.evaluateAccusation("S01", "E01", "DEBT");
+        // False accusation: innocent red-herring suspect Lady Evelyn (S01)
+        auto falseAcc = cf.evaluateAccusation("S01", "E03", "DEBT");
         assert(!falseAcc.isCorrectCulprit);
 
         std::cout << "  [PASS] Courtroom indictment rules, score calculation, and eliminations verified." << std::endl;
@@ -196,9 +196,9 @@ int main() {
     {
         CaseFile cf(1);
         cf.markEvidenceDiscovered("E01");
-        cf.markEvidenceDiscovered("E03");
-        auto croft = cf.getSuspectById("S03");
-        if (croft) croft->setAlibiBroken(true);
+        cf.markEvidenceDiscovered("E07");
+        auto bell = cf.getSuspectById("S02");
+        if (bell) bell->setAlibiBroken(true);
 
         Detective det("D01", "Sherlock", "SCOT-7749", "Chief Inspector");
         det.setScore(380);

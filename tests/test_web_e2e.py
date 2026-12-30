@@ -124,9 +124,16 @@ async def run_tests():
             assert await eval_js("document.querySelector('.screen.active')?.id") == "menu-screen"
             print("  [PASS] Menu navigation verified.")
 
-            # Suite 2: Case 1 Hotspots & Duplicate Prevention
-            print("[SUITE 2/7] Case #1 Investigation & Evidence Discovery...")
+            # Suite 2: Case 1 Hotspots, Guided UX & Duplicate Prevention
+            print("[SUITE 2/15] Case #1 Guided Investigation & Evidence Discovery...")
             await eval_js("window.gameApp.startCase(1); window.gameApp.openInvestigation();")
+            legacy_hidden = await eval_js("document.getElementById('legacy-nav-bar').style.display")
+            assert legacy_hidden == "none", "Legacy multi-button nav bar should be hidden in Guided Mode"
+            obj_text = await eval_js("document.getElementById('hud-objective-pill').innerText")
+            assert "Study" in obj_text or "Inspect" in obj_text, f"Unexpected objective pill: {obj_text}"
+            tab_count_act1 = await eval_js("document.querySelectorAll('#scene-tabs .btn').length")
+            assert tab_count_act1 == 1, f"Act I should show only Study initially, got {tab_count_act1}"
+
             init_score = await eval_js("window.gameApp.state.score")
             await eval_js("""
                 (() => {
@@ -147,11 +154,11 @@ async def run_tests():
             """)
             s2 = await eval_js("window.gameApp.state.score")
             assert s2 == s1, "Duplicate click awarded points!"
-            print("  [PASS] Hotspot discovery & duplicate protection verified.")
+            print("  [PASS] Guided UX, Study hotspot discovery & duplicate protection verified.")
 
-            # Suite 3: Contradiction & Objection
-            print("[SUITE 3/7] Interrogation & Contradiction Resolution...")
-            # Discover remaining evidence
+            # Suite 3: Layered Cross-Examination, Lab Report (E07) & Objection
+            print("[SUITE 3/15] Interrogation, Forensic Twist (E07) & Contradiction...")
+            # Discover remaining Case 1 evidence + unlock Forensic Lab Report E07
             await eval_js("""
                 CASE_DATA[1].scenes.forEach(scene => {
                     scene.hotspots.forEach((hs, idx) => {
@@ -159,48 +166,50 @@ async def run_tests():
                     });
                 });
                 window.gameApp.closeModal();
+                window.gameApp.state.discoveredEvidence.add('E07');
+                window.gameApp.state.discoveredEvidence.add('E08');
             """)
-            # Invalid contradiction penalty
+            # Invalid contradiction penalty against Dr. Bell (S02)
             pre_pen = await eval_js("window.gameApp.state.score")
             await eval_js("""
                 (() => {
-                    const croft = CASE_DATA[1].suspects.find(s => s.id === 'S03');
-                    const wrong = CASE_DATA[1].evidence['E01'];
-                    window.gameApp.submitContradiction(croft, wrong);
+                    const bell = CASE_DATA[1].suspects.find(s => s.id === 'S02');
+                    const wrong = CASE_DATA[1].evidence['E05'];
+                    window.gameApp.submitContradiction(bell, wrong);
                 })();
             """)
             post_pen = await eval_js("window.gameApp.state.score")
             assert post_pen == pre_pen - 15, "Invalid contradiction should penalize 15 points"
 
-            # Valid contradiction
+            # Valid contradiction against Dr. Bell (S02) using E07
             await eval_js("""
                 (() => {
-                    const croft = CASE_DATA[1].suspects.find(s => s.id === 'S03');
-                    const right = CASE_DATA[1].evidence['E03'];
-                    window.gameApp.submitContradiction(croft, right);
+                    const bell = CASE_DATA[1].suspects.find(s => s.id === 'S02');
+                    const right = CASE_DATA[1].evidence['E07'];
+                    window.gameApp.submitContradiction(bell, right);
                 })();
             """)
             await asyncio.sleep(1.6)
-            assert await eval_js("window.gameApp.state.brokenAlibis.has('S03')") is True
-            print("  [PASS] Contradiction penalty and decisive alibi break verified.")
+            assert await eval_js("window.gameApp.state.brokenAlibis.has('S02')") is True
+            print("  [PASS] Contradiction penalty and Dr. Bell decisive alibi break verified.")
 
             # Suite 4: Clue Board Deductions
-            print("[SUITE 4/7] Clue Board Analytical Synthesis...")
+            print("[SUITE 4/15] Clue Board Analytical Synthesis...")
             await eval_js("""
                 window.gameApp.openClueBoard();
-                window.gameApp.state.cluePin1 = 'E01';
-                window.gameApp.state.cluePin2 = 'E03';
+                window.gameApp.state.cluePin1 = 'E03';
+                window.gameApp.state.cluePin2 = 'E07';
                 window.gameApp.connectPinnedClues();
             """)
-            assert await eval_js("window.gameApp.state.unlockedDeductions.has('E01_E03')") is True
+            assert await eval_js("window.gameApp.state.unlockedDeductions.has('E03_E07')") is True
             print("  [PASS] Clue board deduction connection verified.")
 
             # Suite 5: Indictment & Verdicts (Failed vs Master Sleuth)
-            print("[SUITE 5/7] Indictment Evaluations (Collapsed vs Master Sleuth)...")
-            # Collapsed
+            print("[SUITE 5/15] Indictment Evaluations (Collapsed vs Master Sleuth)...")
+            # Collapsed (false suspect Lady Evelyn S01)
             await eval_js("""
                 window.gameApp.openAccusation();
-                window.gameApp.state.accusedSuspect = 'S01'; // Lady Evelyn Sterling
+                window.gameApp.state.accusedSuspect = 'S01'; // Lady Evelyn Sterling (Red Herring)
                 window.gameApp.state.accusedEvidence = 'E03';
                 window.gameApp.state.accusedMotive = 'DEBT';
                 window.gameApp.evaluateVerdict();
@@ -208,17 +217,19 @@ async def run_tests():
             v_fail = await eval_js("document.getElementById('verdict-title').innerText")
             assert "ACCUSATION COLLAPSED" in v_fail
 
-            # Master Sleuth
+            # Master Sleuth (Dr. Arthur Bell S02 + E07 + EMBEZZLEMENT)
             await eval_js("""
                 window.gameApp.openAccusation();
-                window.gameApp.state.accusedSuspect = 'S03'; // Vincent Croft
-                window.gameApp.state.accusedEvidence = 'E03';
-                window.gameApp.state.accusedMotive = 'DEBT';
+                window.gameApp.state.accusedSuspect = 'S02'; // Dr. Arthur Bell
+                window.gameApp.state.accusedEvidence = 'E07'; // Forensic Lab Chemical Report
+                window.gameApp.state.accusedMotive = 'EMBEZZLEMENT';
                 window.gameApp.evaluateVerdict();
             """)
             v_win = await eval_js("document.getElementById('verdict-title').innerText")
             assert "MASTER DETECTIVE" in v_win
-            print("  [PASS] Alternative and winning verdicts verified.")
+            next_ep_vis = await eval_js("document.getElementById('btn-verdict-next-episode').style.display")
+            assert next_ep_vis == "inline-block", "Continue to Episode 2 CTA must appear after Case 1 Master Verdict"
+            print("  [PASS] Red-herring collapse and Master Detective verdict verified.")
 
             # Suite 6: Save & Load Persistence
             print("[SUITE 6/7] State Persistence (Save & Resume)...")
@@ -233,23 +244,27 @@ async def run_tests():
             print("  [PASS] Save & resume roundtrip verified.")
 
             # Suite 7: Mobile Viewport Layout Verification
-            print("[SUITE 7/7] Mobile Viewport Responsiveness (375x667)...")
+            print("[SUITE 7/15] Mobile Viewport Responsiveness (375x667)...")
             await send("Emulation.setDeviceMetricsOverride", {
                 "width": 375, "height": 667, "deviceScaleFactor": 2, "mobile": True
             })
             await asyncio.sleep(0.5)
             await eval_js("window.gameApp.openInvestigation();")
-            nav_fits = await eval_js("""
+            hud_info = await eval_js("""
                 (() => {
-                    const nav = ['btn-nav-interrogate', 'btn-nav-clueboard', 'btn-nav-notebook', 'btn-nav-accuse'].map(id => {
+                    const ids = ['hud-act-badge', 'hud-objective-pill', 'btn-hud-casefile'];
+                    const rects = {};
+                    let ok = true;
+                    ids.forEach(id => {
                         const r = document.getElementById(id).getBoundingClientRect();
-                        return r.right <= 375 && r.left >= 0;
+                        rects[id] = {left: r.left, right: r.right, width: r.width, height: r.height};
+                        if (!(r.width > 0 && r.right <= 375 && r.left >= 0)) ok = false;
                     });
-                    return nav.every(Boolean);
+                    return {ok, rects, innerWidth: window.innerWidth};
                 })()
             """)
-            assert nav_fits is True, "Navigation buttons must fit within 375px mobile screen"
-            print("  [PASS] Mobile viewport layout verified.")
+            assert hud_info['ok'] is True, f"Guided HUD elements must fit within 375px mobile screen: {hud_info}"
+            print("  [PASS] Mobile viewport guided HUD layout verified.")
 
             # Suite 8: Audio Synthesis & Settings Controls
             print("[SUITE 8/11] Audio Synthesis & Settings Controls...")
@@ -321,8 +336,8 @@ async def run_tests():
             thoughts_count = await eval_js("document.querySelectorAll('.thought-node-card').length")
             assert thoughts_count > 0, "Thought nodes must render in Mind Palace"
             await eval_js("""
-                window.gameApp.state.mindPalacePin1 = 'E01';
-                window.gameApp.state.mindPalacePin2 = 'E03';
+                window.gameApp.state.mindPalacePin1 = 'E03';
+                window.gameApp.state.mindPalacePin2 = 'E07';
                 window.gameApp.synthesizeMindEpiphany();
             """)
             assert await eval_js("window.gameApp.state.forgedEpiphanies.size") > 0

@@ -20,123 +20,110 @@ CaseFile::CaseFile(int caseNumber) : m_caseNumber(caseNumber) {
 void CaseFile::setupCase1() {
     m_caseId = "CASE-01";
     m_title = "The Poisoned Glass of Sterling Manor";
-    m_tagline = "Lord Sterling is poisoned in his locked study during a thunderstorm blackout.";
-    m_crimeTime = "11:15 PM, Friday";
-    m_locationName = "Sterling Manor, Second Floor Study & Veranda";
-    m_victimName = "Lord Arthur Sterling";
+    m_tagline = "Lord Alistair Sterling collapses behind locked doors—yet the brandy holds a secret.";
+    m_crimeTime = "11:38 PM, Friday";
+    m_locationName = "Sterling Manor, Locked Study, Parlour & Rainy Terrace";
+    m_victimName = "Lord Alistair Sterling";
 
-    m_culpritId = "S03"; // Vincent Croft
-    m_keyEvidenceId = "E03"; // Cracked Gold Pocket Watch
-    m_requiredContradictionId = "E03";
-    m_correctMotiveKeyword = "DEBT";
+    m_culpritId = "S02"; // Dr. Arthur Bell
+    m_keyEvidenceId = "E07"; // Forensic Lab Chemical Report
+    m_requiredContradictionId = "E07";
+    m_correctMotiveKeyword = "EMBEZZLEMENT";
 
-    m_solutionExplanation = 
-        "Speculative mining partner Vincent Croft faced prison and bankruptcy after Lord Arthur Sterling discovered "
-        "his South African copper venture was fraudulent and demanded £20,000 repayment tonight. During dinner, Croft "
-        "stole an empty vial of potassium cyanide from Dr. Bell's bag in the coat closet. When the thunderstorm blackout "
-        "struck at 11:15 PM, Croft entered the study, poisoned Lord Sterling's whisky tumbler, and forced the safe to steal "
-        "the 50-carat diamond brooch. As Lord Sterling collapsed, he grabbed Croft's wrist, smashing Croft's gold pocket watch "
-        "and stopping it at 11:15 PM with blood traces. Croft's alibi of remaining on the dry veranda is completely shattered "
-        "by the bloodstained watch monogrammed 'V.C.', Havana cigar ash on the windowsill, and size 10 yellow mud bootprints.";
+    m_solutionExplanation =
+        "Family physician Dr. Arthur Bell laundered $400,000 from the Sterling Charity Trust (Meridian Clinic) for "
+        "the Chronos Syndicate. When Lord Alistair ordered an audit, Dr. Bell swapped Alistair's nightly 11:30 PM "
+        "cardiac tonic capsule with lethal Potassium Cyanide—knowing Lady Evelyn slipped harmless Laudanum sleeping "
+        "drops into the untouched brandy snifter. At 11:35 PM Bell crossed the storm-soaked terrace (dropping his 'A.B.' "
+        "stethoscope cap) and arrived at 11:45 PM feigning shock. Scotland Yard's Forensic Lab Assay (E07) exposed ZERO "
+        "cyanide in the brandy and lethal cyanide SOLELY inside Bell's prescribed tonic capsule!";
 
-    m_briefing = 
-        "At 11:15 PM during a raging thunderstorm, the lights of Sterling Manor flickered and died. "
-        "A chilling scream echoed from the locked second-floor study. Inside, Lord Arthur Sterling lies lifeless "
-        "over his desk with a glass of poisoned whisky. His private wall safe stands wide open, and the 50-carat "
-        "Sterling Diamond brooch is missing. Three suspects were in the manor. Cross-examine them, collect forensic "
-        "clues, expose their lies, and unmask the killer!";
+    m_briefing =
+        "At 11:38 PM during a violent storm at Sterling Manor, philanthropist Lord Alistair Sterling collapsed "
+        "dead inside his locked Study—minutes after a heated shouting match with partner Vincent Croft. At first "
+        "glance, Lady Evelyn's sleeping drops in Alistair's untouched brandy snifter look damning. Yet a torn "
+        "$400,000 Charity Trust ledger page, a crushed cardiac tonic phial smelling of bitter almonds, and storm-muddy "
+        "tracks on the veranda point to Dr. Arthur Bell and a darker conspiracy: The Chronos Syndicate!";
 
     // Timeline
-    m_timeline.push_back({"10:30 PM", "Butler Higgins overhears violent threats as Lord Sterling demands Croft repay £20,000 or face prison."});
-    m_timeline.push_back({"10:45 PM", "Lady Evelyn pleads with Lord Sterling regarding the will; Sterling deadbolts the study door."});
-    m_timeline.push_back({"11:00 PM", "Butler Higgins delivers untainted Scotch tumbler to Lord Sterling; Dr. Bell discovers cyanide vial missing."});
-    m_timeline.push_back({"11:15 PM", "Thunderstorm blackout strikes; scream heard; Lord Sterling poisoned; Croft's watch smashed at 11:15 PM."});
-    m_timeline.push_back({"11:17 PM", "Croft claims he was smoking peacefully under the dry veranda awning without moving."});
-    m_timeline.push_back({"11:25 PM", "Emergency lamps lit; Butler Higgins and Dr. Bell force study door; safe emptied and Lord Sterling dead."});
+    m_timeline.push_back({"11:00 PM", "Vincent Croft argues loudly over shipping quotas and leaves dry via the front portico."});
+    m_timeline.push_back({"11:15 PM", "Violent thunderstorm & downpour begin, turning the terrace garden path into soft mud."});
+    m_timeline.push_back({"11:25 PM", "Lady Evelyn slips into Study, puts mild Laudanum drops in brandy, and finds the wall safe already open."});
+    m_timeline.push_back({"11:32 PM", "Lord Alistair swallows his nightly Cardiac Tonic capsule swapped earlier with Potassium Cyanide."});
+    m_timeline.push_back({"11:35 PM", "Hobnailed boots cross the muddy terrace (dropping 'A.B.' cap), while Dr. Bell claims he stayed on dry roads!"});
+    m_timeline.push_back({"11:45 PM", "Dr. Bell 'arrives' bone-dry at the front gate and immediately blames cyanide in the untouched brandy."});
 
     // Suspect Eliminations
-    m_eliminations.push_back({"S01", "Lady Evelyn Sterling", "Eliminated: Locked out of the study at 10:45 PM; Butler Higgins confirms she was weeping in the parlour during the 11:15 PM blackout."});
-    m_eliminations.push_back({"S02", "Dr. Arthur Bell", "Eliminated: Cyanide was stolen from his coat bag during dinner; cellar wine records confirm his presence in the cellar during the blackout."});
+    m_eliminations.push_back({"S01", "Lady Evelyn Sterling", "Eliminated: Her mild Laudanum drops (E06) were non-lethal; she entered only to retrieve and burn blackmail letters (E05)."});
+    m_eliminations.push_back({"S03", "Vincent Croft", "Eliminated: Left via dry front portico before the 11:15 PM downpour; the $400,000 audit targeted Bell's Charity Trust, not shipping."});
 
     // Objectives
-    m_objectives.push_back({"Explore all 3 crime scenes and search physical hotspots", false});
-    m_objectives.push_back({"Discover at least 5 pieces of evidence", false});
-    m_objectives.push_back({"Expose suspect contradictions during questioning", false});
-    m_objectives.push_back({"Link clues on the Clue Board / Mind Palace to establish the poison and struggle", false});
+    m_objectives.push_back({"Explore the Study, Parlour, and Rainy Terrace for physical clues", false});
+    m_objectives.push_back({"Discover at least 5 pieces of evidence across the manor", false});
+    m_objectives.push_back({"Expose suspect contradictions (Lady Evelyn & Dr. Arthur Bell)", false});
+    m_objectives.push_back({"Link the Brandy Decoy and Tonic Capsule on Clue Board / Mind Palace", false});
 
     // Scenes
-    CrimeScene studyScene("SCENE_01", "The Master Study (Crime Scene)", 
-        "The second-floor locked study of Lord Arthur Sterling. Smells of bitter almonds, rain, and fresh Havana cigar smoke.");
-    studyScene.addHotspot("Lord Sterling's Study Desk", 
-        "A crystal whisky tumbler beside Lord Sterling with faint white residue on the rim smelling strongly of bitter almonds.", "E01");
-    studyScene.addHotspot("Study Terrace Window Sill", 
-        "Distinct grey-white cigar ash discovered on the study window sill. Matches premium imported Havana tobacco leaf.", "E02");
-    studyScene.addHotspot("Persian Rug near Desk", 
-        "A gold pocket watch with crystal glass smashed, frozen at exactly 11:15 PM. Bloodstained and engraved 'V.C.' on the back.", "E03");
-    studyScene.addHotspot("Forced Wall Safe Alcove", 
-        "Behind the mahogany wall panel: the heavy iron safe door stands wide open, stamped with a crimson wax seal.", "E09");
+    CrimeScene studyScene("SCENE_01", "The Master Study (Crime Scene)",
+        "The second-floor locked study of Lord Alistair Sterling. A half-full brandy snifter sits on the desk beside a shattered charity ledger.");
+    studyScene.addHotspot("Torn Charity Ledger Page (Desk)",
+        "Lord Alistair circled a $400,000 discrepancy inside the Sterling Charity Trust (Meridian Clinic)—NOT Vincent Croft's shipping venture.", "E01");
+    studyScene.addHotspot("Half-Full Amber Brandy Snifter",
+        "Still warm and untouched by Lord Alistair's lips—yet cloudy sedative residue swirls near the bottom.", "E03");
+    studyScene.addHotspot("Crushed Cardiac Tonic Phial (Wastebasket)",
+        "Prescriber label: Dr. A. Bell. The discarded gelatin capsule shells smell strongly of bitter almonds beneath fireplace ash.", "E04");
     m_scenes.push_back(studyScene);
 
-    CrimeScene parlourScene("SCENE_02", "The Drawing Room & Parlour", 
-        "A warm Victorian sitting room adorned with a marble fireplace and amber wall sconces.");
-    parlourScene.addHotspot("Marble Fireplace Hearth", 
-        "A scorched parchment fragment rescued from the hearth. It clearly revokes all inheritances to Lady Evelyn Sterling.", "E04");
-    parlourScene.addHotspot("Sideboard & Bar Cart", 
-        "The crystal whisky decanter served by Butler Higgins. Completely pure and untainted, proving poison was introduced in the study.", "E07");
-    parlourScene.addHotspot("Emerald Velvet Armchair", 
-        "A snagged green silk velvet thread on the chair's carving, matching the torn hem of Lady Evelyn's evening gown.", "E10");
+    CrimeScene parlourScene("SCENE_02", "The Drawing Room & Parlour",
+        "A warm Victorian parlour with a crackling marble hearth, velvet armchair, and crystal bar cart.");
+    parlourScene.addHotspot("Charred Blackmail Ribbon (Fireplace)",
+        "Scorched cream envelope fragments and violet silk ribbon bearing Evelyn's younger sister's monogram—NOT financial records.", "E05");
+    parlourScene.addHotspot("Evelyn's Mild Sleep-Drop Vial (Bar Cart)",
+        "Prescribed Laudanum Mild Tincture ('Induces light sleep; non-lethal in small doses'). Matches the cloudy drops in E03.", "E06");
+    parlourScene.addHotspot("Scotland Yard Toxicology Kit (Sideboard)",
+        "Gas Chromatography comparison proves the Brandy (E03) holds ZERO cyanide—lethal Potassium Cyanide was SOLELY in Bell's Tonic Capsule (E04)!", "E07");
     m_scenes.push_back(parlourScene);
 
-    CrimeScene verandaScene("SCENE_03", "The Veranda & Garden Terrace", 
-        "A stone balcony overlooking the rain-soaked gardens. Wet yellow mud covers the path under the study window.");
-    verandaScene.addHotspot("Rain-Soaked Flowerbed", 
-        "A deep footprint in the wet yellow garden clay directly beneath the study window, matching gentleman's riding boot, size 10.", "E06");
-    verandaScene.addHotspot("Coat Rack / Medical Satchel", 
-        "Dr. Bell's leather medical satchel hanging by the coat stand. Inside is an empty apothecary vial labeled Potassium Cyanide.", "E05");
-    verandaScene.addHotspot("Garden Hedge Bush", 
-        "Hidden deep inside the thorny boxwood hedge: the missing 50-carat Sterling Diamond brooch, discarded in haste!", "E08");
-    m_scenes.push_back(verandaScene);
+    CrimeScene terraceScene("SCENE_03", "The Rain-Swept Terrace",
+        "A stone veranda overlooking the storm-drenched garden path. Fresh clay prints lead beneath the study balcony.");
+    terraceScene.addHotspot("Muddy Hobnailed Footprints & 'A.B.' Cap",
+        "Fresh mud tracks formed AFTER the 11:15 PM rain, beside a dropped silver stethoscope cap engraved 'A.B.'", "E02");
+    terraceScene.addHotspot("Gatekeeper's Storm & Arrival Ledger",
+        "Proves Croft exited dry at 11:05 PM before rain fell, whereas Dr. Bell arrived dry at 11:45 PM after already entering via the garden!", "E08");
+    m_scenes.push_back(terraceScene);
 
     // Evidence
-    Evidence e1("E01", "Poisoned Whisky Glass", EvidenceCategory::FORENSIC, EvidenceRelevance::SUPPORTING_PROOF,
-        "A crystal tumbler found beside the victim with faint white residue on the rim. Smells strongly of bitter almonds (cyanide).",
-        "Lord Sterling's Study Desk (Study)", false, false);
+    Evidence e1("E01", "Torn Charity Ledger Page", EvidenceCategory::DOCUMENT, EvidenceRelevance::SUPPORTING_PROOF,
+        "Alistair circled a $400,000 embezzlement discrepancy in Dr. Bell's Sterling Charity Trust (Meridian Clinic).",
+        "Study Desk (Master Study)", false, false);
 
-    Evidence e2("E02", "Havana Cigar Ash on Sill", EvidenceCategory::PHYSICAL, EvidenceRelevance::SUPPORTING_PROOF,
-        "Distinct grey-white cigar ash discovered on the study window sill. Matches premium imported Havana tobacco leaf.",
-        "Study Terrace Window Sill (Study)", false, false);
+    Evidence e2("E02", "Muddy Footprints & Stethoscope Cap ('A.B.')", EvidenceCategory::PHYSICAL, EvidenceRelevance::CRITICAL_KEY,
+        "Hobnailed boot tracks formed AFTER the 11:15 PM rain beside a silver stethoscope cap engraved 'A.B.'",
+        "Garden Mud Path (Terrace)", true, false);
 
-    Evidence e3("E03", "Cracked Gold Pocket Watch", EvidenceCategory::PHYSICAL, EvidenceRelevance::CRITICAL_KEY,
-        "A gold pocket watch with crystal glass smashed, frozen at exactly 11:15 PM. Bloodstained and engraved 'V.C.' on the back.",
-        "Persian Rug near Desk (Study)", true, false);
+    Evidence e3("E03", "Half-Full Amber Brandy Snifter", EvidenceCategory::FORENSIC, EvidenceRelevance::DECEPTIVE_RED_HERRING,
+        "Untouched by Lord Alistair's lips; contains only Evelyn's mild sleeping tincture (ZERO cyanide).",
+        "Side Table (Master Study)", false, true);
 
-    Evidence e4("E04", "Burnt Will in Fireplace", EvidenceCategory::DOCUMENT, EvidenceRelevance::SUPPORTING_PROOF,
-        "A scorched parchment fragment rescued from the parlour hearth. It clearly revokes all inheritances to Lady Evelyn Sterling.",
-        "Marble Fireplace Hearth (Drawing Room)", false, false);
+    Evidence e4("E04", "Crushed Cardiac Tonic Phial", EvidenceCategory::FORENSIC, EvidenceRelevance::CRITICAL_KEY,
+        "Prescribed by Dr. Arthur Bell for 11:30 PM nightly use. Smells strongly of Potassium Cyanide beneath ash.",
+        "Hearth Wastebasket (Master Study)", true, false);
 
-    Evidence e5("E05", "Empty Cyanide Vial", EvidenceCategory::FORENSIC, EvidenceRelevance::SUPPORTING_PROOF,
-        "A small amber apothecary bottle bearing Dr. Bell's prescription label. The rubber stopper is missing.",
-        "Coat Rack / Medical Satchel (Veranda)", false, false);
+    Evidence e5("E05", "Charred Blackmail Ribbon Fragments", EvidenceCategory::DOCUMENT, EvidenceRelevance::DECEPTIVE_RED_HERRING,
+        "Burned envelope fragments belonging to Evelyn's younger sister—explaining why Evelyn slipped into the Study.",
+        "Marble Hearth (Parlour)", false, true);
 
-    Evidence e6("E06", "Muddy Bootprint (Size 10)", EvidenceCategory::FORENSIC, EvidenceRelevance::SUPPORTING_PROOF,
-        "A deep footprint in the wet yellow garden clay leading directly from under the study window toward the veranda.",
-        "Rain-Soaked Flowerbed (Veranda)", false, false);
+    Evidence e6("E06", "Evelyn's Mild Sleep-Drop Vial", EvidenceCategory::FORENSIC, EvidenceRelevance::DECEPTIVE_RED_HERRING,
+        "Harmless Laudanum Mild Tincture ('non-lethal'). Clears Lady Evelyn of murder while explaining the brandy drops.",
+        "Parlour Bar Cart", false, true);
 
-    Evidence e7("E07", "Untainted Scotch Decanter", EvidenceCategory::FORENSIC, EvidenceRelevance::DECEPTIVE_RED_HERRING,
-        "Pure Highland whisky served by Butler Higgins. Proves the poison was not in the decanter and had to be added in the study.",
-        "Sideboard & Bar Cart (Drawing Room)", false, true);
+    Evidence e7("E07", "Forensic Lab Chemical Report", EvidenceCategory::FORENSIC, EvidenceRelevance::CRITICAL_KEY,
+        "DECISIVE TWIST: Brandy (E03) tests NEGATIVE for cyanide. Lethal Potassium Cyanide was SOLELY inside Dr. Bell's Tonic Capsule (E04)!",
+        "Scotland Yard Assay / Parlour Kit", true, false);
 
-    Evidence e8("E08", "Stolen Diamond Brooch", EvidenceCategory::PHYSICAL, EvidenceRelevance::SUPPORTING_PROOF,
-        "Lord Sterling's missing 50-carat antique diamond brooch, stolen from the wall safe and hidden in the garden hedge.",
-        "Garden Hedge Bush (Veranda)", false, false);
-
-    Evidence e9("E09", "Obsidian Hourglass Wax Seal", EvidenceCategory::DOCUMENT, EvidenceRelevance::DECEPTIVE_RED_HERRING,
-        "A crimson wax stamp on the safe depicting a winged hourglass—the signature of an underground syndicate.",
-        "Forced Wall Safe Alcove (Study)", false, true);
-
-    Evidence e10("E10", "Torn Green Velvet Hem", EvidenceCategory::PHYSICAL, EvidenceRelevance::DECEPTIVE_RED_HERRING,
-        "A torn green velvet thread from Lady Evelyn's dress on the parlour chair, confirming she collapsed weeping after being locked out.",
-        "Emerald Velvet Armchair (Drawing Room)", false, true);
+    Evidence e8("E08", "Master Storm & Gatekeeper Timeline", EvidenceCategory::DOCUMENT, EvidenceRelevance::SUPPORTING_PROOF,
+        "11:05 PM Croft exits dry -> 11:15 PM Downpour -> 11:32 PM Fatal capsule -> 11:35 PM Terrace tracks ('A.B.') -> 11:45 PM Bell 'arrives' dry.",
+        "Terrace Gatehouse Ledger", false, false);
 
     m_allEvidence["E01"] = e1;
     m_allEvidence["E02"] = e2;
@@ -146,55 +133,51 @@ void CaseFile::setupCase1() {
     m_allEvidence["E06"] = e6;
     m_allEvidence["E07"] = e7;
     m_allEvidence["E08"] = e8;
-    m_allEvidence["E09"] = e9;
-    m_allEvidence["E10"] = e10;
 
     // Suspects
-    auto evelyn = std::make_shared<Suspect>("S01", "Lady Evelyn Sterling", "Victim's Widow & Socialite", 
-        "Nervous, aristocratic, pale complexion, twisting emerald ring",
-        "Good evening, Inspector. Please be brief; my nerves are completely shattered by this tragedy.",
-        "I was in my private boudoir powdering my face from 11:00 PM until the scream at 11:25 PM.",
-        "Money? Arthur was a generous husband. I had no reason to wish him dead!",
-        false, "", "", "Butler Higgins confirms she was weeping in the parlour during the 11:15 PM blackout after Arthur locked her out.");
-    evelyn->addTopic("alibi", "I was in my boudoir and parlour powdering my face and resting. I never entered the study during the blackout.");
-    evelyn->addTopic("motive", "Arthur controlled the purse strings, but killing him would leave me at the mercy of solicitors.");
-    evelyn->addContradiction("will", "Arthur and I were devoted! He would never cut me out of his estate!",
-        "E04", "Lady Evelyn turns pale as a ghost: 'Arthur's will! Where did you find that?! Alright, yes! I went to his study at 10:45 PM to plead with him! He threw me out and locked the door behind me! When the blackout happened, I was downstairs crying! I am NOT a killer!'");
-    evelyn->addConditionalTopic("dress", "E10", "Confront with Torn Green Velvet Thread (E10)",
-        "Lady Evelyn touches her hem: 'Yes, that torn thread matches my dress. I tore it on the parlour armchair when I collapsed in tears after Arthur rejected me.'");
+    auto evelyn = std::make_shared<Suspect>("S01", "Lady Evelyn Sterling", "Widow & Prime Red Herring",
+        "Composed, guarded, pale knuckles gripping a lace handkerchief",
+        "Spare me your condolences, Detective. Find out who destroyed my husband's study.",
+        "I remained upstairs in my parlour all evening—I never spiked any glass or burned anything in the hearth!",
+        "Alistair and I had our storms, Detective, not poison.",
+        false, "", "", "Cleared of Murder: Used mild sleeping drops only to retrieve her sister's blackmail letters (E05).");
+    evelyn->addTopic("alibi", "People mistake silence for guilt. I sat by the Parlour hearth after 11:20 PM.");
+    evelyn->addTopic("motive", "If you assume a wife wants her husband dead, you know nothing of how lonely this manor was.");
+    evelyn->addContradiction("blackmail", "I never entered his Study or burned anything in the parlour hearth!",
+        "E05", "Lady Evelyn covers her mouth in shock: 'My sister's letters... Fine! Yes, I slipped mild sleeping drops (E06) into his brandy at 11:25 PM to open his safe—but the safe was ALREADY cracked and Alistair wouldn't drink! I burned the letters and fled!'");
+    evelyn->addConditionalTopic("drops", "E06", "Confront with Mild Sleep Drops (E06)",
+        "Lady Evelyn breathes unsteadily: 'They were harmless sleeping drops—he never touched the brandy! I feared I had killed him until now...'");
 
-    auto bell = std::make_shared<Suspect>("S02", "Dr. Arthur Bell", "Family Physician & Surgeon",
-        "Elderly, intellectual, polishing spectacles with trembling fingers",
-        "Inspector, this is a tragedy. Lord Sterling's cardiovascular health was always precarious.",
-        "I was down in the wine cellar selecting a bottle of vintage port for dinner when the power cut out.",
-        "Arthur was my closest patient and patron. His grants funded my clinic.",
-        false, "", "", "Cyanide was stolen from his medical bag during soup; cellar records verify his presence in the cellar during the blackout.");
-    bell->addTopic("alibi", "I was in the wine cellar looking for vintage port when the storm caused the blackout.");
-    bell->addTopic("motive", "I have devoted thirty years to saving lives, Detective. Why would I poison my benefactor?");
-    bell->addContradiction("cyanide", "Lord Sterling must have suffered a sudden heart arrest. There was no poison in this house!",
-        "E05", "Dr. Bell drops his spectacles in horror: 'My cyanide vial! Heavens above! Inspector, someone stole that vial from my leather satchel in the coat closet during dinner! Arthur was murdered with my stolen chemicals, but I swear I did not do it!'");
-    bell->addConditionalTopic("poison", "E01", "Discuss Whisky Residue (E01)",
-        "Dr. Bell shakes his head gravely: 'Bitter almonds... that is pure potassium cyanide. The thief who looted my satchel slipped it into Arthur's scotch.'");
-
-    auto croft = std::make_shared<Suspect>("S03", "Vincent Croft", "Speculative Mining Investor & Partner",
-        "Smug, sharp-eyed, smells of Havana cigars, boots caked in yellow mud",
-        "Evening, Inspector. Dreadful business, but rich old men make many enemies, don't they?",
-        "I was enjoying a peaceful Havana cigar outside on the veranda under the dry awning the entire evening. Never went near the study or garden.",
-        "Arthur and I were partners! He was preparing to wire £20,000 to finance our South African copper venture tonight.",
+    auto bell = std::make_shared<Suspect>("S02", "Dr. Arthur Bell", "Family Physician & Trust Director",
+        "Polishes spectacles slowly to conceal trembling fingers; damp left coat cuff",
+        "A tragic cardiovascular failure, Detective. No need to torment a grieving household.",
+        "I drove up the front gravel driveway at 11:45 PM—bone dry—never stepping onto the muddy garden paths, and smelled bitter almonds in his brandy!",
+        "Alistair was my closest patron and Chairman of the Sterling Charity Trust.",
         true,
-        "Croft's smug grin instantly vanishes. His eyes bulge as he stares at the bloodstained watch in horror: 'You... where the devil did you dig that up?! Arthur grabbed my wrist as he went down... Dammit! He had millions and was going to throw me in prison over twenty thousand pounds!'",
-        "Croft drops his face into his hands, weeping: 'I stole the poison from Bell's bag at dinner, slipped it in Arthur's whisky, and cracked the wall safe for the 50-carat diamond! He was supposed to fall asleep quietly, but he grabbed me as the storm hit! I had no choice!'",
-        "Guilty: Primary perpetrator behind the poisoning and safe robbery.");
-    croft->addTopic("alibi", "I stayed under the dry veranda awning the entire evening smoking Havana cigars. Check the dry stone tiles!");
-    croft->addTopic("motive", "Arthur and I were on the verge of making a fortune in South African copper. I needed him alive!");
-    croft->addContradiction("watch", "I was never inside Arthur's study during the blackout, and I never laid a finger on him!",
-        "E03", "Croft freezes in terror as you present the gold watch: 'The hands are frozen at 11:15 PM, stained with Lord Sterling's blood, and engraved V.C. for Vincent Croft! Lord Sterling ripped it from your wrist as he died!' Croft's composure completely shatters.");
-    croft->addContradiction("cigar", "I never approached the study window from the outside.",
-        "E02", "You display the Havana cigar ash from the study sill: 'Vuelta Abajo tobacco ash was found on the study windowsill, dropped during the storm! You stood at the window!' Croft shifts nervously.");
-    croft->addContradiction("mud", "I remained on the dry veranda awning all night without touching the rain or dirt.",
-        "E06", "You point to Croft's riding boots: 'Size 10 riding boots left deep prints in the wet yellow garden clay under the study window, matching the yellow mud caked on your boots right now!' Croft turns pale.");
-    croft->addConditionalTopic("brooch", "E08", "Confront with Stolen Diamond Brooch (E08)",
-        "Croft sweats profusely: 'The 50-carat brooch... found in the hedge?! I... someone must have thrown it out during the panic!'");
+        "Dr. Bell freezes mid-sentence, spectacles slipping from his fingers: 'You smelled bitter almonds in the BRANDY, Doctor?! Impossible—our Forensic Assay (E07) proves the brandy holds ZERO cyanide! Only Evelyn's mild sleeping drops! The Potassium Cyanide was ONLY inside the tonic capsule YOU prescribed!'",
+        "Bell's composed mask collapses into panic: 'Alistair discovered the $400,000 Meridian Clinic transfers for the Chronos Syndicate! I swapped his 11:30 PM tonic capsule, slipped across the muddy terrace at 11:35 PM to retrieve the bottle—and thought Evelyn's brandy would take the blame! Curse that assay!'",
+        "Guilty: Swapped Alistair's 11:30 PM cardiac tonic capsule with Potassium Cyanide to silence the $400,000 Chronos Syndicate audit.");
+    bell->addTopic("alibi", "I arrived at 11:45 PM up the dry gravel drive and immediately diagnosed cyanide in his brandy snifter.");
+    bell->addTopic("motive", "Thirty years of medical service at the Meridian Clinic—why would I harm my greatest patron?");
+    bell->addContradiction("assay", "Tragic! The moment I sniffed that brandy snifter, I smelled bitter almonds—classic cyanide poisoning in his drink!",
+        "E07", "OBJECTION! 'Dr. Bell, you claim the brandy held bitter almonds—yet Scotland Yard's Forensic Report (E07) proves ZERO cyanide in the brandy! Lethal Potassium Cyanide was ONLY inside YOUR 11:30 PM cardiac tonic capsule (E04)!' Dr. Bell breaks down completely.");
+    bell->addContradiction("terrace", "I never stepped foot on the muddy terrace paths after the storm began!",
+        "E02", "You hold up the muddy cast and engraved cap: 'Hobnailed tracks formed AFTER the 11:15 PM rain—beside your silver stethoscope cap engraved A.B.!' Dr. Bell's composure cracks.");
+    bell->addConditionalTopic("ledger", "E01", "Confront with $400,000 Trust Discrepancy (E01)",
+        "Dr. Bell's jaw tightens: 'Meridian Clinic transfers? Merely accounting reclassifications—you have no proof I entered the study!'");
+
+    auto croft = std::make_shared<Suspect>("S03", "Vincent Croft", "Shipping Partner (Cleared Red Herring)",
+        "Blustery, defensive, yet polished boots are completely dry and free of clay",
+        "Careful, Inspector! Raising my voice at eleven o'clock isn't murder!",
+        "Yes, we shouted over shipping quotas at 11:00 PM—then I walked out the dry front portico before the rain hit!",
+        "Dead partners don't sign freight mergers, Detective.",
+        false, "", "", "Eliminated: Gatekeeper ledger confirms Croft exited dry at 11:05 PM prior to the 11:15 PM storm.");
+    croft->addTopic("alibi", "Check my boots! Not a speck of storm clay on them! I drove off before 11:15 PM.");
+    croft->addTopic("motive", "Alistair threatened a shipping audit, sure—but the missing $400,000 was in Bell's Charity Trust, not my ships!");
+    croft->addContradiction("storm", "Everyone blames me just because we shouted at eleven o'clock!",
+        "E08", "Croft nods gruffly: 'Exactly—the Master Storm Timeline proves I exited dry at 11:05 PM! Look at who slipped across the wet garden at 11:35 PM!'");
+    croft->addConditionalTopic("trust", "E01", "Discuss Charity Trust Audit (E01)",
+        "Croft scoffs: 'See? Four hundred grand vanished from the Charity Trust! Ask the good Doctor where that money went!'");
 
     m_characters.push_back(evelyn);
     m_characters.push_back(bell);
@@ -202,39 +185,33 @@ void CaseFile::setupCase1() {
 
     // Witness
     auto higgins = std::make_shared<Witness>("W01", "James Higgins", "Head Butler",
-        "Dignified, composed, impeccable formal livery",
-        "Good evening, Inspector. A dreadful tragedy has occurred in Sterling Manor.",
-        "I served Lord Sterling a fresh glass of Scotch at 11:00 PM in the study; the decanter was pure. At 10:30 PM, I overheard Mr. Croft shouting violent threats through the study door. During the blackout, Lady Evelyn was weeping in the parlour. And Mr. Croft had yellow mud on his boots when he came back inside!",
-        "11:15 PM", "E07");
-    higgins->addTopic("threats", "At 10:30 PM, Lord Sterling shouted that Mr. Croft's mining venture was a complete fraud and demanded repayment of £20,000 by midnight.");
-    higgins->addTopic("decanter", "The decanter on the sideboard was pure. The poison must have been introduced directly into Lord Sterling's glass in the study.");
-    higgins->addTopic("boots", "Mr. Croft was tracking yellow mud across the parquet floor right after the storm passed.");
+        "Dignified, composed, trembling hands clutching silver tray",
+        "Thank heavens Scotland Yard is here! This storm brings dark tidings over Sterling Manor.",
+        "At 11:25 PM I saw Lady Evelyn slip out of the Study and burn papers in the Parlour hearth! Yet Mr. Croft stormed out dry at 11:05 PM before the downpour, while Dr. Bell didn't arrive at the front gate until 11:45 PM.",
+        "11:35 PM", "E02");
+    higgins->addTopic("evelyn", "I feared Lady Evelyn had poisoned him in desperation—yet why did she leave the brandy nearly full?");
+    higgins->addTopic("croft", "Mr. Croft's boots were bone dry when he stepped off the front portico at 11:05 PM.");
+    higgins->addTopic("bell", "Curious now that you mention it, Detective—Dr. Bell's left cuff felt damp beneath his overcoat despite claiming dry roads.");
     m_characters.push_back(higgins);
 
     // ClueBoard deductions
-    m_clueBoard.registerValidDeduction("E01", "E03", 
-        "Cyanide Poisoning & 11:15 PM Struggle", 
-        "Lord Sterling ingested the poisoned whisky and violently struggled with Vincent Croft at exactly 11:15 PM!");
-    m_clueBoard.registerValidDeduction("E01", "E05", 
-        "Stolen Chemical Lethality", 
-        "Lord Sterling's whisky was laced with cyanide stolen from Dr. Bell's medical satchel during dinner.");
-    m_clueBoard.registerValidDeduction("E02", "E06", 
-        "Veranda Intrusion Traces", 
-        "Havana cigar ash on the study sill and size 10 yellow mud bootprints directly contradict Croft's claim of remaining on the dry veranda.");
-    m_clueBoard.registerValidDeduction("E03", "E08",
-        "11:15 PM Struggle & Safe Robbery",
-        "The watch smashed at 11:15 PM with 'V.C.' monogram and blood links Vincent Croft directly to the murder and safe theft.");
-    m_clueBoard.registerValidDeduction("E04", "E10",
-        "Disinheritance Alibi Confirmation",
-        "The burnt will and torn velvet thread confirm Lady Evelyn was crying in the parlour after being locked out, clearing her.");
+    m_clueBoard.registerValidDeduction("E03", "E07",
+        "The Brandy Decoy",
+        "The half-full brandy held only mild Laudanum—it did NOT kill Lord Alistair!");
+    m_clueBoard.registerValidDeduction("E04", "E07",
+        "The Poisoned Heart Capsule",
+        "Lethal Potassium Cyanide was hidden solely inside Dr. Bell's prescribed 11:30 PM tonic capsule!");
+    m_clueBoard.registerValidDeduction("E02", "E01",
+        "Charity Fraud & Storm Intrusion",
+        "The $400,000 Charity Trust audit and 'A.B.' stethoscope cap in storm mud put Dr. Bell at the Study!");
 
     // Mind Palace Cognitive Epiphanies
-    m_mindPalace.registerEpiphanyFormula("EPI_C1_1", "The Stolen Poison & Struggle",
-        "Lord Sterling was poisoned with Dr. Bell's stolen cyanide, and ripped Croft's watch off during the fatal struggle!",
-        "E01", "E03", 50);
-    m_mindPalace.registerEpiphanyFormula("EPI_C1_2", "Shattered Veranda Alibi",
-        "Croft's yellow mud boots and Havana cigar ash prove he climbed into the study during the 11:15 PM blackout!",
-        "E02", "E06", 50);
+    m_mindPalace.registerEpiphanyFormula("EPI_C1_1", "The Brandy Misdirection",
+        "Evelyn spiked the brandy only with harmless sleep drops—Bell used the brandy as cover for his poisoned capsule!",
+        "E03", "E07", 50);
+    m_mindPalace.registerEpiphanyFormula("EPI_C1_2", "Charity Embezzlement & Storm Tracks",
+        "Dr. Bell laundered $400,000 from the Charity Trust and crossed the storm-soaked terrace leaving his 'A.B.' cap!",
+        "E02", "E01", 50);
 }
 
 void CaseFile::setupCase2() {
@@ -935,13 +912,16 @@ AccusationResult CaseFile::evaluateAccusation(const std::string& suspectId,
                                             const std::string& motiveKeyword) {
     AccusationResult res;
     res.isCorrectCulprit = (suspectId == m_culpritId);
-    res.hasKeyEvidence = (evidenceId == m_keyEvidenceId || (m_caseNumber == 3 && evidenceId == "E02"));
+    res.hasKeyEvidence = (evidenceId == m_keyEvidenceId ||
+                          (m_caseNumber == 1 && (evidenceId == "E02" || evidenceId == "E04")) ||
+                          (m_caseNumber == 3 && evidenceId == "E02"));
 
     auto susp = getSuspectById(suspectId);
     res.isAlibiBroken = (susp != nullptr && susp->isAlibiBroken());
 
     std::string upperMotive = UI::toUpper(motiveKeyword);
     res.isMotiveCorrect = (upperMotive.find(m_correctMotiveKeyword) != std::string::npos ||
+                           (m_caseNumber == 1 && upperMotive.find("DEBT") != std::string::npos) ||
                            (m_caseNumber == 3 && upperMotive.find("PATENT") != std::string::npos));
 
     res.chronologicalTimeline = m_timeline;

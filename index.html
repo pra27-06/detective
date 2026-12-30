@@ -19,8 +19,9 @@
 
   <!-- Dramatic Chapter Banner Overlay -->
   <div id="chapter-overlay" class="chapter-overlay">
-    <div id="chapter-sub" class="chapter-sub">CASE FILE #1</div>
-    <div id="chapter-title" class="chapter-title">THE BLACKOUT AT 11:15 PM</div>
+    <div id="chapter-sub" class="chapter-sub">ACT I</div>
+    <div id="chapter-title" class="chapter-title">THE STORM AT STERLING MANOR</div>
+    <div id="chapter-quote" class="chapter-quote">"Every locked door hides someone who wanted the key."</div>
   </div>
 
   <!-- Dramatic Anime Speed Lines & Cut-In -->
@@ -33,15 +34,24 @@
   <!-- Anime Character Portrait -->
   <img id="character-portrait" class="character-portrait" src="assets/characters/detective_neutral.png" alt="Character" style="display:none;">
 
-  <!-- Header HUD -->
+  <!-- Header HUD (Slim Noir Top Bar) -->
   <div id="hud-bar" class="header-bar" style="display:none;">
     <div class="header-title">
-      <h2 id="hud-case-title">Case #1: The Poisoned Glass of Sterling Manor</h2>
-      <span>Consulting Detective Sherlock &bull; Scotland Yard</span>
+      <div class="act-scene-row">
+        <span id="hud-act-badge" class="act-badge">ACT I</span>
+        <h2 id="hud-case-title">The Poisoned Glass of Sterling Manor</h2>
+      </div>
+      <span id="hud-case-sub">Consulting Detective &bull; The Chronos Saga</span>
     </div>
+
+    <div id="hud-objective-pill" class="hud-objective-pill">
+      <span class="obj-dot"></span>
+      <span id="hud-objective-text">Examine the Study Desk &amp; Floor (0/3)</span>
+    </div>
+
     <div class="header-stats">
-      <div id="hud-score" class="score-badge">Score: 100</div>
-      <div class="energy-container">
+      <div id="hud-score" class="score-badge">100 pts</div>
+      <div class="energy-container" style="display:none;">
         <span id="hud-energy-text">Energy 100/100</span>
         <div class="energy-bar-wrap">
           <div id="hud-energy-fill" class="energy-bar-fill"></div>
@@ -49,10 +59,51 @@
       </div>
       <div class="hud-controls">
         <button id="btn-hud-audio" class="hud-icon-btn" title="Toggle Sound / BGM">🎵</button>
-        <button id="btn-hud-journal" class="hud-icon-btn" title="Detective Journal">📓</button>
-        <button id="btn-hud-forensics" class="hud-icon-btn" title="Forensic Chemistry Lab">🧪</button>
-        <button id="btn-hud-mindpalace" class="hud-icon-btn" title="Cognitive Mind Palace">🧠</button>
-        <button id="btn-hud-settings" class="hud-icon-btn" title="Settings">⚙️</button>
+        <button id="btn-hud-casefile" class="btn casefile-toggle-btn" title="Open Case File &amp; Tools">📁 Case File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Case File Drawer -->
+  <div id="casefile-drawer" class="casefile-drawer">
+    <div class="drawer-header">
+      <h3>📁 DETECTIVE'S CASE FILE</h3>
+      <button id="btn-close-drawer" class="hud-icon-btn" title="Close">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-stat-box">
+        <div><strong>Evidence Found:</strong> <span id="drawer-ev-count">0 / 8</span></div>
+        <div><strong>Current Objective:</strong> <span id="drawer-obj-text" style="color:var(--gold-light);">Follow active lead</span></div>
+      </div>
+
+      <div class="drawer-section-label">Unlocked Investigative Tools</div>
+      <div class="drawer-tools-grid">
+        <button id="btn-hud-journal" class="btn drawer-btn">📓 Evidence &amp; Dossiers</button>
+        <button id="btn-hud-forensics" class="btn drawer-btn" style="border-color:#38bdf8; color:#38bdf8;">🧪 Forensic Lab</button>
+        <button id="btn-drawer-timeline" class="btn drawer-btn">⏳ Storm Timeline</button>
+        <button id="btn-drawer-clueboard" class="btn drawer-btn">🧵 Clue Board</button>
+        <button id="btn-hud-mindpalace" class="btn drawer-btn" style="border-color:#a855f7; color:#c084fc;">🧠 Mind Palace</button>
+        <button id="btn-drawer-interrogate" class="btn drawer-btn">🗣️ Suspect Testimony</button>
+      </div>
+
+      <div class="drawer-section-label">Case Management</div>
+      <div class="drawer-tools-grid">
+        <button id="btn-drawer-save" class="btn drawer-btn">💾 Save Progress</button>
+        <button id="btn-drawer-achievements" class="btn drawer-btn">🏆 Trophies</button>
+        <button id="btn-hud-settings" class="btn drawer-btn">⚙️ Settings</button>
+        <button id="btn-drawer-freemode" class="btn drawer-btn">🧭 Free Exploration: OFF</button>
+      </div>
+      <button id="btn-drawer-menu" class="btn" style="width:100%; margin-top:10px;">&laquo; Return to Main Menu</button>
+    </div>
+  </div>
+
+  <!-- Dialogue History Log Modal -->
+  <div id="dialogue-log-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card" style="width:660px; max-width:92vw; text-align:left;">
+      <h2 style="color:var(--gold); font-size:1.4rem; margin-bottom:12px;">📜 CONVERSATION TRANSCRIPT</h2>
+      <div id="dialogue-log-list" style="max-height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+      <div style="margin-top:16px; text-align:center;">
+        <button id="btn-close-log" class="btn">&laquo; Close Transcript</button>
       </div>
     </div>
   </div>
@@ -61,6 +112,11 @@
   <div id="dialogue-wrap" class="dialogue-wrapper" style="display:none;">
     <div class="dialogue-box">
       <div id="dialogue-name" class="dialogue-nameplate">Detective Sherlock</div>
+      <div class="dialogue-mini-controls" onclick="event.stopPropagation();">
+        <button id="btn-dlg-auto" class="dlg-mini-btn" title="Auto-Advance">AUTO</button>
+        <button id="btn-dlg-log" class="dlg-mini-btn" title="Dialogue Log">LOG</button>
+        <button id="btn-dlg-skip" class="dlg-mini-btn" title="Skip Cutscene">SKIP &raquo;</button>
+      </div>
       <div id="dialogue-text" class="dialogue-text"></div>
       <div id="dialogue-advance" class="dialogue-advance" style="display:none;"></div>
     </div>
@@ -162,11 +218,11 @@
 
   <!-- 4. CRIME SCENE INVESTIGATION SCREEN -->
   <div id="investigation-screen" class="screen">
-    <!-- Scene Tabs (Top) -->
+    <!-- Unlocked Room Tabs (Left) + Room Clues Counter -->
     <div class="scene-tabs-bar" id="scene-tabs"></div>
 
-    <!-- Navigation Hub (Top Right) -->
-    <div class="investigation-nav-bar">
+    <!-- Navigation Hub (Hidden in Guided Story Mode unless Free Exploration enabled) -->
+    <div class="investigation-nav-bar" id="legacy-nav-bar" style="display:none;">
       <button id="btn-nav-interrogate" class="btn">Interrogate</button>
       <button id="btn-nav-clueboard" class="btn">Clue Board</button>
       <button id="btn-nav-timeline" class="btn">Timeline</button>
@@ -178,31 +234,29 @@
     <!-- Interactive Hotspots Layer -->
     <div id="hotspots-layer" style="position:absolute; inset:0; z-index:15;"></div>
 
-    <!-- Next Objective Compass Bar -->
-    <div id="objective-compass" class="objective-compass">
-      <span id="objective-compass-text">🔍 Explore the glowing crime scene hotspots to collect evidence!</span>
-    </div>
-
-    <!-- Bottom Actions -->
+    <!-- Sleek Guided Bottom Action Dock (Max 2-3 Controls) -->
     <div class="investigation-bottom-bar">
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button id="btn-hub-hint" class="btn">Request Hint</button>
-        <button id="btn-hub-save" class="btn">Save Case</button>
-        <button id="btn-hub-forensics" class="btn" style="border-color:#38bdf8; color:#38bdf8;">🧪 Forensic Lab</button>
-        <button id="btn-hub-mindpalace" class="btn" style="border-color:#a855f7; color:#c084fc;">🧠 Mind Palace</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button id="btn-hub-save" class="btn">💾 Save</button>
+        <button id="btn-hub-hint" class="btn">💡 Detective Tip</button>
+        <button id="btn-hub-forensics" class="btn" style="display:none; border-color:#38bdf8; color:#38bdf8;">🧪 Forensic Lab</button>
+        <button id="btn-hub-mindpalace" class="btn" style="display:none; border-color:#a855f7; color:#c084fc;">🧠 Mind Palace</button>
+        <button id="btn-hub-menu" class="btn" style="display:none;">&laquo; Menu</button>
       </div>
-      <button id="btn-hub-menu" class="btn">&laquo; Main Menu</button>
+      <div id="guided-cta-wrap" style="display:flex; gap:10px; align-items:center;">
+        <button id="btn-guided-next" class="btn btn-guided-cta" style="display:none;">Continue Story &rarr;</button>
+      </div>
     </div>
   </div>
 
-  <!-- 5. INTERROGATION ROOM SCREEN -->
+  <!-- 5. INTERROGATION ROOM SCREEN (Layered Cross-Examination) -->
   <div id="interrogation-screen" class="screen">
     <div class="suspect-list-wrap">
-      <h3 style="color:var(--gold); font-size:1.1rem; margin-bottom:12px;">Persons of Interest:</h3>
+      <h3 style="color:var(--gold); font-size:1rem; margin-bottom:10px;">Persons of Interest:</h3>
       <div id="suspect-list"></div>
 
       <!-- Real-time Psychological Heart-Rate EKG Monitor -->
-      <div id="suspect-ekg-card" class="ekg-monitor-card" style="display:none; margin-top:14px;">
+      <div id="suspect-ekg-card" class="ekg-monitor-card" style="display:none; margin-top:12px;">
         <div class="ekg-header">
           <span class="ekg-label">CARDIAC PROFILER (EKG)</span>
           <span id="ekg-bpm-display" class="ekg-bpm">78 BPM</span>
@@ -214,9 +268,16 @@
         <div id="ekg-micro-expression" class="ekg-micro-text">Pulse steady; demeanor guarded.</div>
       </div>
 
-      <div style="margin-top:14px;">
-        <button class="btn" style="width:100%;" onclick="window.gameApp.openInvestigation()">&laquo; Return to Scene</button>
+      <div style="margin-top:12px;">
+        <button id="btn-interrogate-return" class="btn" style="width:100%;" onclick="window.gameApp.openInvestigation()">&laquo; Return to Investigation</button>
       </div>
+    </div>
+
+    <!-- Statement Pagination Strip for Layered Testimony -->
+    <div id="testimony-pager" class="testimony-pager" style="display:none;">
+      <button id="btn-stmt-prev" class="btn stmt-nav-btn">&lsaquo; Prev</button>
+      <span id="stmt-counter" class="stmt-counter">Statement 1 / 3</span>
+      <button id="btn-stmt-next" class="btn stmt-nav-btn">Next &rsaquo;</button>
     </div>
 
     <div class="interrogate-actions-wrap" id="interrogate-actions"></div>
@@ -301,7 +362,8 @@
         <div id="verdict-eliminations"></div>
       </div>
       <div style="margin-top:20px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-        <button id="btn-verdict-menu" class="btn btn-primary" style="padding:14px 36px; font-size:1.05rem;">Return to Main Menu</button>
+        <button id="btn-verdict-next-episode" class="btn btn-primary" style="display:none; padding:14px 36px; font-size:1.05rem; background:linear-gradient(135deg, #2563eb, #1d4ed8); border-color:#60a5fa;">Continue to Episode 2 &raquo;</button>
+        <button id="btn-verdict-menu" class="btn" style="padding:14px 36px; font-size:1.05rem;">Return to Main Menu</button>
         <button id="btn-verdict-epilogue" class="btn btn-primary" style="display:none; padding:14px 36px; font-size:1.05rem; background:linear-gradient(135deg, #f59e0b, #d97706); border-color:#fbbf24;">★ Unveil the Syndicate Conspiracy &raquo;</button>
       </div>
     </div>
@@ -352,10 +414,10 @@
       <h1 style="color:var(--gold-light); font-size:2.3rem; text-shadow:0 0 25px rgba(244,196,66,0.6); margin-bottom:10px;">THE OBSIDIAN HOURGLASS CONSPIRACY</h1>
       <p style="color:var(--cyan); font-size:1.15rem; letter-spacing:1px; margin-bottom:20px;">The Master Overarching Mystery Unveiled by Scotland Yard</p>
       <div style="background:var(--panel-bg); border:2px solid var(--gold); border-radius:10px; padding:26px; max-width:960px; margin:0 auto 24px auto; text-align:left; line-height:1.8; font-size:1.02rem;">
-        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">1. THE STERLING LEDGER &amp; BROOCH (Case #1):</strong> Vincent Croft poisoned Lord Arthur Sterling not out of simple greed—the stolen 50-carat diamond brooch bore the crimson wax seal of the Obsidian Hourglass, forcing indebted associates into deadly silence.</p>
-        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">2. THE LAUNDERED EMPIRE (Case #2):</strong> Victor Sterling was murdered aboard the midnight express because he traced railway capital funneled through black-market Zurich accounts by Julian Gray to finance secret dock excavations.</p>
-        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">3. THE HOROLOGICAL DECODER (Case #3):</strong> Master Clockmaker Thaddeus Thorne forged a planetary clockwork mechanism capable of resolving ancient astronomical ciphers. Cornelius Thorne murdered him to sell the prototype to the syndicate.</p>
-        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">4. THE CIPHER SAPPHIRE (Case #4):</strong> The 45-carat Star of Alexandria (Nizam's Royal Neelam) stolen at Rowan Heritage Museum carried the 1782 astronomical coordinates matrix etched into its facet—the final key sought by the Obsidian Hourglass!</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">1. THE STERLING CHARITY TRUST (Episode #1):</strong> Dr. Arthur Bell poisoned Lord Alistair Sterling's nightly cardiac tonic capsule with Potassium Cyanide to silence an audit uncovering $400,000 laundered through the Meridian Clinic for the Chronos Syndicate—while masking his crime behind Lady Evelyn's harmless sleeping drops.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">2. THE CHRONOS COURIER (Episode #2):</strong> Aboard the snowbound Midnight Express, Victor Sterling was silenced before exposing black-market offshore transfers linking railway capital to European horological smugglers.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">3. THE CLOCKWORK FORGER (Episode #3):</strong> Horologist Thaddeus Thorne crafted a precision astronomical cipher mechanism—and paid with his life behind a bolted tower door so its blueprints could unlock the museum vault.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">4. THE STAR OF ALEXANDRIA (Episode #4):</strong> The 45-carat Star of Alexandria (Nizam's Royal Neelam) stolen during Rowan Heritage Museum's four-minute blackout carried the 1782 coordinates matrix—finally bringing the Chronos Syndicate mastermind into Scotland Yard's handcuffs!</p>
         <p style="margin-top:16px; color:#fff; border-top:1px solid var(--border); padding-top:14px;"><em>"Justice has struck down three puppets, but the Obsidian Hourglass still turns in the shadows. Scotland Yard is now watching the horizon."</em></p>
       </div>
       <button id="btn-epilogue-menu" class="btn btn-primary" style="padding:14px 40px; font-size:1.1rem;">Return to Main Menu</button>

@@ -186,9 +186,9 @@ void GameEngine::browseCaseFiles() {
     UI::printHeader("SCOTLAND YARD CASE ARCHIVES");
 
     std::cout << UI::Color::BOLD << "CASE FILE #1: THE POISONED GLASS OF STERLING MANOR" << UI::Color::RESET << "\n";
-    std::cout << "  Category: Manor Homicide / Cyanide Poisoning\n";
-    std::cout << "  Synopsis: Lord Arthur Sterling is poisoned in his locked study during a thunderstorm blackout.\n"
-              << "            A bloodstained gold watch, Havana cigar ash, and yellow mud tracks expose the killer.\n";
+    std::cout << "  Category: Manor Homicide / Poisoned Tonic & Chronos Conspiracy\n";
+    std::cout << "  Synopsis: Lord Alistair Sterling collapses behind locked doors during a storm.\n"
+              << "            A torn $400,000 Charity ledger, untouched brandy, and crushed tonic phial expose the truth.\n";
     UI::printDivider();
 
     std::cout << UI::Color::BOLD << "CASE FILE #2: THE LAST TRAIN MYSTERY" << UI::Color::RESET << "\n";
@@ -277,6 +277,26 @@ void GameEngine::displayHubHeader() const {
               << " (" << m_detective->getRole() << ") | "
               << "Score: " << UI::Color::BRIGHT_YELLOW << m_detective->getScore() << UI::Color::RESET << " | "
               << "Energy: " << UI::Color::BRIGHT_GREEN << m_detective->getEnergy() << "/100" << UI::Color::RESET << "\n";
+
+    // Guided Objective Recommendation
+    size_t discEv = m_activeCase->getDiscoveredEvidence().size();
+    bool anyAlibiBroken = false;
+    for (const auto& ch : m_activeCase->getCharacters()) {
+        auto s = std::dynamic_pointer_cast<Suspect>(ch);
+        if (s && s->isAlibiBroken()) {
+            anyAlibiBroken = true;
+            break;
+        }
+    }
+    std::string guidedObj = "[1] Search Crime Scenes for physical clues (" + std::to_string(discEv) + " discovered)";
+    if (anyAlibiBroken && m_activeCase->getClueBoard().getUnlockedDeductionCount() > 0) {
+        guidedObj = "[9] Submit Final Accusation to Magistrate (Alibi shattered & Deductions linked!)";
+    } else if (anyAlibiBroken) {
+        guidedObj = "[3] Link Clue Pairs on the Clue Board (or [9] Accuse the Culprit!)";
+    } else if (discEv >= 3) {
+        guidedObj = "[2] Interrogate Suspects & Present Forensic Proof to shatter their alibi";
+    }
+    std::cout << UI::Color::BRIGHT_YELLOW << "RECOMMENDED NEXT ACTION: " << UI::Color::RESET << guidedObj << "\n";
     UI::printDivider('-', 76);
 }
 
@@ -717,10 +737,11 @@ void GameEngine::handleHintRequest() {
     std::string hintText = "";
     int caseNum = m_activeCase->getCaseNumber();
     if (caseNum == 1) {
-        if (!m_activeCase->getEvidenceById("E03")->isDiscovered()) {
-            hintText = "Search Lord Sterling's Persian Rug near the Desk for what he tore from the killer's wrist at 11:15 PM.";
+        auto e7 = m_activeCase->getEvidenceById("E07");
+        if (!e7 || !e7->isDiscovered()) {
+            hintText = "Inspect the Brandy Snifter (E03) & Cardiac Tonic Phial (E04) in the Study, then check the Scotland Yard Toxicology Kit (E07) in the Parlour!";
         } else {
-            hintText = "Compare Vincent Croft's dry veranda alibi with the Cracked Gold Pocket Watch (E03), cigar ash (E02), or yellow mud bootprints (E06).";
+            hintText = "Dr. Bell claims he smelled bitter almonds in the brandy—expose his lie using the Forensic Lab Chemical Report (E07) or Storm Mud Tracks & 'A.B.' Cap (E02)!";
         }
     } else if (caseNum == 2) {
         if (!m_activeCase->getEvidenceById("E02")->isDiscovered()) {
