@@ -2,6 +2,17 @@
 #include <cmath>
 #include <algorithm>
 
+static void addRoundedRect(Gdiplus::GraphicsPath& path, int x, int y, int w, int h, int r) {
+    int d = r * 2;
+    if (d > w) d = w;
+    if (d > h) d = h;
+    path.AddArc(x, y, d, d, 180.0f, 90.0f);
+    path.AddArc(x + w - d, y, d, d, 270.0f, 90.0f);
+    path.AddArc(x + w - d, y + h - d, d, d, 0.0f, 90.0f);
+    path.AddArc(x, y + h - d, d, d, 90.0f, 90.0f);
+    path.CloseFigure();
+}
+
 static std::wstring toWide(const std::string& str) {
     if (str.empty()) return std::wstring();
     int sizeNeeded = MultiByteToWideChar(CP_UTF8, 0, &str[0], (int)str.size(), NULL, 0);
@@ -83,65 +94,70 @@ void VNRenderer::drawDialogueBox(int x, int y, int w, int h,
                                  bool isComplete, float pulseTime) {
     if (!m_graphics) return;
 
-    Gdiplus::Bitmap* boxImg = m_assetManager ? m_assetManager->getUI("dialogue_box") : nullptr;
-    if (boxImg && boxImg->GetWidth() > 0) {
-        m_graphics->DrawImage(boxImg, x, y, w, h);
-    } else {
-        // Fallback procedural box
-        Gdiplus::SolidBrush bgBrush(Gdiplus::Color(230, 14, 18, 28));
-        m_graphics->FillRectangle(&bgBrush, x, y, w, h);
-        Gdiplus::Pen border(Gdiplus::Color(255, 215, 175, 75), 3.0f);
-        m_graphics->DrawRectangle(&border, x, y, w, h);
-    }
+    // Sleek translucent glassmorphism noir dialogue panel with antique-gold bevel
+    Gdiplus::GraphicsPath shadowPath;
+    addRoundedRect(shadowPath, x + 4, y + 6, w, h, 12);
+    Gdiplus::SolidBrush shadowBrush(Gdiplus::Color(140, 2, 4, 10));
+    m_graphics->FillPath(&shadowBrush, &shadowPath);
+
+    Gdiplus::GraphicsPath boxPath;
+    addRoundedRect(boxPath, x, y, w, h, 12);
+    Gdiplus::LinearGradientBrush bgBrush(
+        Gdiplus::Point(x, y), Gdiplus::Point(x, y + h),
+        Gdiplus::Color(242, 16, 22, 36), Gdiplus::Color(248, 9, 13, 22));
+    m_graphics->FillPath(&bgBrush, &boxPath);
+
+    Gdiplus::Pen border(Gdiplus::Color(255, 228, 185, 82), 2.5f);
+    m_graphics->DrawPath(&border, &boxPath);
+
+    Gdiplus::GraphicsPath innerPath;
+    addRoundedRect(innerPath, x + 4, y + 4, w - 8, h - 8, 9);
+    Gdiplus::Pen innerPen(Gdiplus::Color(70, 244, 196, 66), 1.0f);
+    m_graphics->DrawPath(&innerPen, &innerPath);
 
     // Nameplate if speaker is provided
     if (!speaker.empty()) {
-        int npW = 280;
-        int npH = 46;
-        int npX = x + 30;
-        int npY = y - 24;
+        int npW = std::max(260, (int)speaker.size() * 11 + 60);
+        if (npW > w - 60) npW = w - 60;
+        int npH = 42;
+        int npX = x + 28;
+        int npY = y - 22;
 
-        Gdiplus::Bitmap* npImg = m_assetManager ? m_assetManager->getUI("nameplate") : nullptr;
-        if (npImg && npImg->GetWidth() > 0) {
-            m_graphics->DrawImage(npImg, npX, npY, npW, npH);
-        } else {
-            Gdiplus::SolidBrush npBg(Gdiplus::Color(245, 28, 36, 52));
-            m_graphics->FillRectangle(&npBg, npX, npY, npW, npH);
-            Gdiplus::Pen npPen(Gdiplus::Color(255, 225, 185, 75), 2.0f);
-            m_graphics->DrawRectangle(&npPen, npX, npY, npW, npH);
-        }
+        Gdiplus::GraphicsPath npPath;
+        addRoundedRect(npPath, npX, npY, npW, npH, 8);
+        Gdiplus::LinearGradientBrush npBg(
+            Gdiplus::Point(npX, npY), Gdiplus::Point(npX, npY + npH),
+            Gdiplus::Color(255, 36, 48, 72), Gdiplus::Color(255, 18, 24, 38));
+        m_graphics->FillPath(&npBg, &npPath);
+        Gdiplus::Pen npPen(Gdiplus::Color(255, 244, 196, 66), 2.0f);
+        m_graphics->DrawPath(&npPen, &npPath);
 
-        // Speaker Text
-        drawText(speaker, npX + npW / 2, npY + 12, 17.0f,
-                 Gdiplus::Color(255, 255, 235, 160), true,
+        drawText(speaker, npX + npW / 2, npY + 10, 16.0f,
+                 Gdiplus::Color(255, 255, 236, 165), true,
                  Gdiplus::StringAlignmentCenter);
     }
 
-    // Dialogue Text (wrapped)
-    int textX = x + 45;
-    int textY = y + 36;
-    int textW = w - 90;
-    int textH = h - 50;
-    drawWrappedText(displayedText, textX, textY, textW, textH, 18.0f, Gdiplus::Color(255, 245, 248, 255));
+    // Dialogue Text (wrapped) with subtle shadow
+    int textX = x + 36;
+    int textY = y + 32;
+    int textW = w - 84;
+    int textH = h - 46;
+    drawWrappedText(displayedText, textX + 1, textY + 1, textW, textH, 17.5f, Gdiplus::Color(150, 0, 0, 0));
+    drawWrappedText(displayedText, textX, textY, textW, textH, 17.5f, Gdiplus::Color(255, 242, 246, 252));
 
     // Bouncing advance indicator when typing is complete
     if (isComplete) {
-        int bounce = (int)(std::sin(pulseTime * 6.0f) * 4.0f);
-        int indX = x + w - 50;
-        int indY = y + h - 38 + bounce;
+        int bounce = (int)(std::sin(pulseTime * 6.5f) * 4.0f);
+        int indX = x + w - 42;
+        int indY = y + h - 32 + bounce;
 
-        Gdiplus::Bitmap* advImg = m_assetManager ? m_assetManager->getUI("advance_marker") : nullptr;
-        if (advImg && advImg->GetWidth() > 0) {
-            m_graphics->DrawImage(advImg, indX, indY, 26, 26);
-        } else {
-            Gdiplus::Point pts[3] = {
-                Gdiplus::Point(indX, indY),
-                Gdiplus::Point(indX + 20, indY),
-                Gdiplus::Point(indX + 10, indY + 14)
-            };
-            Gdiplus::SolidBrush brush(Gdiplus::Color(255, 255, 215, 80));
-            m_graphics->FillPolygon(&brush, pts, 3);
-        }
+        Gdiplus::Point pts[3] = {
+            Gdiplus::Point(indX, indY),
+            Gdiplus::Point(indX + 18, indY),
+            Gdiplus::Point(indX + 9, indY + 12)
+        };
+        Gdiplus::SolidBrush brush(Gdiplus::Color(255, 244, 196, 66));
+        m_graphics->FillPolygon(&brush, pts, 3);
     }
 }
 
@@ -151,41 +167,53 @@ void VNRenderer::drawButton(int x, int y, int w, int h,
                             bool isPrimary, bool isEnabled) {
     if (!m_graphics) return;
 
-    Gdiplus::Color bgColor;
-    Gdiplus::Color borderColor;
-    Gdiplus::Color textColor;
+    Gdiplus::Color topCol, botCol, borderColor, textColor;
 
     if (!isEnabled) {
-        bgColor = Gdiplus::Color(200, 25, 28, 35);
-        borderColor = Gdiplus::Color(255, 70, 75, 85);
-        textColor = Gdiplus::Color(255, 110, 115, 125);
+        topCol = Gdiplus::Color(210, 26, 30, 40);
+        botCol = Gdiplus::Color(210, 18, 20, 28);
+        borderColor = Gdiplus::Color(180, 70, 75, 90);
+        textColor = Gdiplus::Color(255, 115, 120, 132);
     } else if (isSelected) {
-        bgColor = Gdiplus::Color(240, 185, 140, 40);
-        borderColor = Gdiplus::Color(255, 255, 235, 120);
-        textColor = Gdiplus::Color(255, 20, 25, 35);
+        topCol = Gdiplus::Color(250, 225, 175, 58);
+        botCol = Gdiplus::Color(250, 175, 128, 32);
+        borderColor = Gdiplus::Color(255, 255, 242, 160);
+        textColor = Gdiplus::Color(255, 15, 20, 32);
     } else if (isHovered) {
-        bgColor = isPrimary ? Gdiplus::Color(240, 45, 80, 140) : Gdiplus::Color(240, 40, 50, 72);
-        borderColor = Gdiplus::Color(255, 255, 215, 90);
-        textColor = Gdiplus::Color(255, 255, 245, 200);
+        topCol = isPrimary ? Gdiplus::Color(245, 48, 92, 165) : Gdiplus::Color(245, 46, 58, 86);
+        botCol = isPrimary ? Gdiplus::Color(245, 28, 56, 110) : Gdiplus::Color(245, 26, 34, 52);
+        borderColor = Gdiplus::Color(255, 250, 215, 95);
+        textColor = Gdiplus::Color(255, 255, 246, 208);
     } else {
-        bgColor = isPrimary ? Gdiplus::Color(230, 25, 55, 105) : Gdiplus::Color(230, 22, 28, 42);
-        borderColor = isPrimary ? Gdiplus::Color(255, 180, 145, 60) : Gdiplus::Color(255, 120, 135, 160);
-        textColor = Gdiplus::Color(255, 230, 235, 245);
+        topCol = isPrimary ? Gdiplus::Color(235, 32, 68, 128) : Gdiplus::Color(232, 26, 34, 52);
+        botCol = isPrimary ? Gdiplus::Color(235, 18, 42, 86)  : Gdiplus::Color(232, 15, 20, 32);
+        borderColor = isPrimary ? Gdiplus::Color(255, 125, 180, 245) : Gdiplus::Color(200, 185, 150, 68);
+        textColor = Gdiplus::Color(255, 232, 238, 248);
     }
 
-    Gdiplus::SolidBrush bgBrush(bgColor);
-    m_graphics->FillRectangle(&bgBrush, x, y, w, h);
+    if (isHovered && isEnabled) {
+        Gdiplus::GraphicsPath glowPath;
+        addRoundedRect(glowPath, x - 2, y - 2, w + 4, h + 4, 9);
+        Gdiplus::Pen glowPen(Gdiplus::Color(90, 244, 196, 66), 3.0f);
+        m_graphics->DrawPath(&glowPen, &glowPath);
+    }
 
-    Gdiplus::Pen borderPen(borderColor, isHovered ? 2.5f : 1.5f);
-    m_graphics->DrawRectangle(&borderPen, x, y, w, h);
+    Gdiplus::GraphicsPath btnPath;
+    addRoundedRect(btnPath, x, y, w, h, 8);
+    Gdiplus::LinearGradientBrush bgBrush(Gdiplus::Point(x, y), Gdiplus::Point(x, y + h), topCol, botCol);
+    m_graphics->FillPath(&bgBrush, &btnPath);
 
-    // Accent line at bottom
+    Gdiplus::Pen borderPen(borderColor, isHovered || isSelected ? 2.0f : 1.3f);
+    m_graphics->DrawPath(&borderPen, &btnPath);
+
     if (isEnabled && (isHovered || isSelected)) {
-        Gdiplus::Pen accent(Gdiplus::Color(255, 255, 220, 100), 2.0f);
-        m_graphics->DrawLine(&accent, x + 4, y + h - 2, x + w - 4, y + h - 2);
+        Gdiplus::Pen highlight(Gdiplus::Color(90, 255, 255, 255), 1.0f);
+        m_graphics->DrawLine(&highlight, x + 8, y + 2, x + w - 8, y + 2);
     }
 
-    drawText(label, x + w / 2, y + (h - 18) / 2, 15.0f, textColor, isHovered || isSelected, Gdiplus::StringAlignmentCenter);
+    float fontSize = label.size() > 36 ? 12.5f : (label.size() > 26 ? 13.5f : 14.5f);
+    drawText(label, x + w / 2, y + (h - (int)(fontSize + 4)) / 2, fontSize, textColor,
+             isHovered || isSelected || isPrimary, Gdiplus::StringAlignmentCenter);
 }
 
 void VNRenderer::drawHotspot(int x, int y, int radius,
@@ -242,38 +270,45 @@ void VNRenderer::drawEvidenceCard(int x, int y, int w, int h,
                                   bool isHovered, bool isSelected) {
     if (!m_graphics) return;
 
-    Gdiplus::Color bgColor = isSelected ? Gdiplus::Color(245, 38, 48, 70)
-                                        : (isHovered ? Gdiplus::Color(240, 28, 35, 52)
-                                                     : Gdiplus::Color(230, 18, 22, 34));
+    Gdiplus::Color topCol = isSelected ? Gdiplus::Color(248, 52, 62, 92)
+                                       : (isHovered ? Gdiplus::Color(245, 34, 44, 66)
+                                                    : Gdiplus::Color(235, 18, 24, 38));
+    Gdiplus::Color botCol = isSelected ? Gdiplus::Color(248, 30, 38, 60)
+                                       : (isHovered ? Gdiplus::Color(245, 20, 28, 44)
+                                                    : Gdiplus::Color(235, 12, 16, 28));
     Gdiplus::Color borderColor = isSelected ? Gdiplus::Color(255, 255, 220, 80)
                                             : (isHovered ? Gdiplus::Color(255, 215, 175, 70)
-                                                         : Gdiplus::Color(255, 80, 95, 120));
+                                                         : Gdiplus::Color(200, 85, 100, 128));
 
-    Gdiplus::SolidBrush bgBrush(bgColor);
-    m_graphics->FillRectangle(&bgBrush, x, y, w, h);
+    Gdiplus::GraphicsPath cardPath;
+    addRoundedRect(cardPath, x, y, w, h, 8);
+    Gdiplus::LinearGradientBrush bgBrush(Gdiplus::Point(x, y), Gdiplus::Point(x, y + h), topCol, botCol);
+    m_graphics->FillPath(&bgBrush, &cardPath);
 
-    Gdiplus::Pen border(borderColor, isSelected ? 3.0f : (isHovered ? 2.0f : 1.5f));
-    m_graphics->DrawRectangle(&border, x, y, w, h);
+    Gdiplus::Pen border(borderColor, isSelected ? 2.8f : (isHovered ? 2.0f : 1.3f));
+    m_graphics->DrawPath(&border, &cardPath);
 
     // ID Tag
-    Gdiplus::SolidBrush tagBg(Gdiplus::Color(255, 190, 150, 45));
-    m_graphics->FillRectangle(&tagBg, x + 8, y + 8, 48, 24);
-    drawText(id, x + 32, y + 12, 13.0f, Gdiplus::Color(255, 15, 18, 24), true, Gdiplus::StringAlignmentCenter);
+    Gdiplus::GraphicsPath tagPath;
+    addRoundedRect(tagPath, x + 8, y + 8, 46, 22, 4);
+    Gdiplus::SolidBrush tagBg(Gdiplus::Color(255, 220, 172, 54));
+    m_graphics->FillPath(&tagBg, &tagPath);
+    drawText(id, x + 31, y + 11, 12.0f, Gdiplus::Color(255, 15, 18, 24), true, Gdiplus::StringAlignmentCenter);
 
     // Category Badge
-    drawText(category, x + 62, y + 13, 11.0f, Gdiplus::Color(255, 160, 175, 200), false);
+    drawText(category, x + 60, y + 12, 11.0f, Gdiplus::Color(255, 120, 195, 245), true);
 
     // Name
-    drawText(name, x + 10, y + 40, 14.0f, Gdiplus::Color(255, 245, 248, 255), true);
+    drawWrappedText(name, x + 10, y + 36, w - 20, 34, 13.5f, Gdiplus::Color(255, 245, 248, 255), true);
 
     // Relevance Tag
-    Gdiplus::Color relColor = Gdiplus::Color(255, 120, 200, 140);
+    Gdiplus::Color relColor = Gdiplus::Color(255, 120, 210, 145);
     if (relevance.find("KEY") != std::string::npos || relevance.find("CRITICAL") != std::string::npos) {
-        relColor = Gdiplus::Color(255, 245, 170, 40);
+        relColor = Gdiplus::Color(255, 250, 185, 55);
     } else if (relevance.find("RED HERRING") != std::string::npos || relevance.find("QUESTIONABLE") != std::string::npos) {
-        relColor = Gdiplus::Color(255, 220, 90, 80);
+        relColor = Gdiplus::Color(255, 235, 105, 95);
     }
-    drawText(relevance, x + 10, y + h - 22, 10.0f, relColor, true);
+    drawText(relevance, x + 10, y + h - 20, 10.0f, relColor, true);
 }
 
 void VNRenderer::drawHeaderBar(const std::string& caseTitle,

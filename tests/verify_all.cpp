@@ -18,7 +18,7 @@ int main() {
     std::cout << "========================================================================" << std::endl;
 
     int passedCount = 0;
-    int totalTests = 14;
+    int totalTests = 15;
 
     // -------------------------------------------------------------------------
     // TEST 1: DialogueSystem Typing, Click-to-Finish, Click-to-Advance & Branching
@@ -505,6 +505,29 @@ int main() {
         assert(outStr.find("Cracked Gold Pocket Watch") != std::string::npos);
 
         std::cout << "  [PASS] Evidence equality, inequality, and ostream operator overloading verified." << std::endl;
+        passedCount++;
+    }
+
+    // -------------------------------------------------------------------------
+    // TEST 15: Case 4 (Bonus) Midnight Museum Heist Contradiction & Indictment
+    // -------------------------------------------------------------------------
+    std::cout << "[RUNNING TEST 15/15] Case 4: The Midnight Museum Heist..." << std::endl;
+    {
+        CaseFile cf4(4);
+        assert(cf4.getCaseId() == "CASE-04");
+        assert(cf4.markEvidenceDiscovered("E03"));
+        auto cruz = cf4.getSuspectById("S02");
+        assert(cruz != nullptr);
+        std::string stmt, res;
+        assert(cruz->testContradiction("E03", stmt, res));
+        assert(cruz->isAlibiBroken());
+        auto verdict = cf4.evaluateAccusation("S02", "E03", "DEBT");
+        assert(verdict.isCorrectCulprit);
+        assert(verdict.isAlibiBroken);
+        assert(verdict.hasKeyEvidence);
+        assert(verdict.isMotiveCorrect);
+        assert(verdict.scoreAwarded > 0);
+        std::cout << "  [PASS] Case 4 Marcus Cruz access-log contradiction & indictment verified." << std::endl;
         passedCount++;
     }
 

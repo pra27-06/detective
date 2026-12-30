@@ -330,7 +330,7 @@ async def run_tests():
             print("  [PASS] Cognitive thought pinning and Epiphany synthesis verified.")
 
             # Suite 14: Suspect Psychological Heart-Rate EKG Monitor
-            print("[SUITE 14/14] Suspect Psychological Heart-Rate EKG Monitor...")
+            print("[SUITE 14/15] Suspect Psychological Heart-Rate EKG Monitor...")
             await eval_js("window.gameApp.openInterrogation();")
             ekg_display = await eval_js("document.getElementById('suspect-ekg-card').style.display")
             assert ekg_display == "block", "EKG monitor card must be visible for suspects"
@@ -338,8 +338,25 @@ async def run_tests():
             assert "BPM" in bpm_text
             print("  [PASS] Real-time suspect EKG pulse and stress gauge verified.")
 
+            # Suite 15: 2-Step Confrontation Preview & Case 4 Bonus Archive
+            print("[SUITE 15/15] 2-Step Confrontation UI & Case #4 Bonus Heist...")
+            await eval_js("""
+                window.gameApp.startCase(4);
+                CASE_DATA[4].scenes.forEach(sc => sc.hotspots.forEach((hs, idx) => window.gameApp.examineHotspot(sc, hs, `${sc.id}_${idx}`)));
+                window.gameApp.closeModal();
+                const cruz = CASE_DATA[4].suspects.find(s => s.id === 'S02');
+                window.gameApp.openContradictionScreen(cruz);
+            """)
+            # Click first evidence card to trigger preview & present button
+            await eval_js("document.querySelector('#contra-evidence-grid .btn').click()")
+            prev_vis = await eval_js("document.getElementById('contra-preview-panel').style.display")
+            btn_vis = await eval_js("document.getElementById('btn-contra-present').style.display")
+            assert prev_vis == "block", "Contradiction preview panel must appear on evidence click"
+            assert btn_vis != "none", "Present Proof confirm button must appear"
+            print("  [PASS] 2-step Confrontation selection preview & Case #4 verified.")
+
             assert len(console_errors) == 0, f"Found console errors: {console_errors}"
-            print("\n>> ALL 14 AUTOMATED WEB TEST SUITES PASSED (0 FAILURES, 0 CONSOLE ERRORS)")
+            print("\n>> ALL 15 AUTOMATED WEB TEST SUITES PASSED (0 FAILURES, 0 CONSOLE ERRORS)")
 
             listener.cancel()
     finally:

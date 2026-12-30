@@ -10,6 +10,8 @@ CaseFile::CaseFile(int caseNumber) : m_caseNumber(caseNumber) {
         setupCase2();
     } else if (caseNumber == 3) {
         setupCase3();
+    } else if (caseNumber == 4) {
+        setupCase4();
     } else {
         setupCase1();
     }
@@ -638,6 +640,174 @@ void CaseFile::setupCase3() {
     m_mindPalace.registerEpiphanyFormula("EPI_C3_2", "The Staged Suicide",
         "Cornelius forged the suicide note with a modern ballpoint pen and had the matching piano wire in his coat to execute the trap.",
         "E02", "E04", 50);
+}
+
+void CaseFile::setupCase4() {
+    m_caseId = "CASE-04";
+    m_title = "The Midnight Museum Heist";
+    m_tagline = "A priceless 45-carat sapphire vanishes during a four-minute blackout.";
+    m_crimeTime = "1:15 AM, Friday";
+    m_locationName = "Rowan Heritage Museum, Central Antiquities Wing (New Delhi / London Exchange)";
+    m_victimName = "Nizam's Royal Neelam (45-Carat 'Star of Alexandria' Sapphire)";
+
+    m_culpritId = "S02"; // Marcus Cruz
+    m_keyEvidenceId = "E03"; // Electronic Access Log Tape
+    m_requiredContradictionId = "E03";
+    m_correctMotiveKeyword = "DEBT";
+
+    m_solutionExplanation =
+        "Night Guard Marcus Cruz owed £25,000 in gambling debts to the Obsidian Hourglass Syndicate due at dawn. "
+        "Knowing the museum sensor relays, Cruz used an authorized maintenance override to sever the fiber optic tripwire, "
+        "flipped the basement breaker at 1:14 AM, and dissolved the glass case seal with stolen mineral spirits. To fake "
+        "an alibi, he used Curator Vance's stolen spare keycard at the North Wing reader at 1:15 AM just three minutes "
+        "after entering the locked basement substation—an impossible travel gap that shatters his defense.";
+
+    m_briefing =
+        "At 1:15 AM, the Rowan Heritage Museum plunged into total darkness for four minutes. When backup generators "
+        "activated, the armored vault case stood open and the priceless 45-carat Star of Alexandria sapphire was gone! "
+        "No exterior doors were forced—the heist was orchestrated from inside during guard rotation.";
+
+    m_timeline.push_back({"10:00 PM", "Art Restorer Elena Rostova logs missing industrial solvent from the basement storeroom."});
+    m_timeline.push_back({"11:15 PM", "Patron Lady Catherine Sterling concludes her private tour and departs via the main gate."});
+    m_timeline.push_back({"11:30 PM", "Museum closes; Head Curator Arthur Vance deadbolts himself inside his 3rd-floor office."});
+    m_timeline.push_back({"01:12 AM", "Vance's stolen spare badge is swiped at the Basement Electrical Substation door."});
+    m_timeline.push_back({"01:14 AM", "Main breaker thrown; museum blacks out; Night Janitor Bert hears combat boots sprinting."});
+    m_timeline.push_back({"01:15 AM", "Display pedestal bypassed; North Wing reader swiped with the exact same stolen badge."});
+    m_timeline.push_back({"01:18 AM", "Generators restore light; sirens sound; the Star of Alexandria vault is empty."});
+
+    m_eliminations.push_back({"S01", "Arthur Vance", "Eliminated: Office door telemetry confirms he stayed locked on the 3rd floor from midnight to 1:20 AM."});
+    m_eliminations.push_back({"S03", "Elena Rostova", "Eliminated: Conservation logs show she reported the stolen solvent at 10:00 PM and remained in the mezzanine lab."});
+    m_eliminations.push_back({"S04", "Lady Catherine Sterling", "Eliminated: Gatehouse registry and chauffeur confirm she departed at 11:20 PM."});
+
+    m_objectives.push_back({"Inspect Vault, Basement Substation, and Guard Locker Room", false});
+    m_objectives.push_back({"Discover at least 5 pieces of evidence", false});
+    m_objectives.push_back({"Expose Marcus Cruz's impossible keycard alibi", false});
+    m_objectives.push_back({"Link clues on Clue Board / Mind Palace to prove the inside job", false});
+
+    CrimeScene vaultScene("SCENE_01", "The Sapphire Display Vault",
+        "The grand antiquities hall. Velvet ropes surround the forced centerpiece pedestal beneath shattered glass.");
+    vaultScene.addHotspot("Shattered Display Pedestal",
+        "The fiber optic tripwire was severed cleanly at a 45-degree angle using precision shears.", "E01");
+    vaultScene.addHotspot("Vault Marble Floor Mud Traces",
+        "Dried riverbed mud flakes forming a cross-hatch size 10 tactical combat boot print.", "E02");
+    vaultScene.addHotspot("Forgotten Monogrammed Umbrella",
+        "A silk umbrella monogrammed 'C.S.' leaning beside a marble column.", "E06");
+    m_scenes.push_back(vaultScene);
+
+    CrimeScene basementScene("SCENE_02", "Basement Electrical Substation",
+        "Damp brick utility corridor housing heavy circuit breakers and the main security logging terminal.");
+    basementScene.addHotspot("Security Access Terminal Server",
+        "Audit tape prints Curator Vance's backup badge swiped at Basement (1:12 AM) and North Wing (1:15 AM).", "E03");
+    basementScene.addHotspot("Disposal Chute & Laundry Bin",
+        "An oily workshop rag soaked in pungent industrial mineral spirits.", "E04");
+    basementScene.addHotspot("Maintenance Chemical Logbook",
+        "A clipboard signed by Elena Rostova at 10:00 PM reporting stolen solvent.", "E08");
+    m_scenes.push_back(basementScene);
+
+    CrimeScene staffScene("SCENE_03", "Security Guard Locker Room",
+        "Night security command desk and olive-green lockers smelling of shoe polish.");
+    staffScene.addHotspot("Locker #4 (Marked: M. Cruz)",
+        "A half-ajar locker containing a threatening £25,000 Syndicate debt demand due Friday.", "E05");
+    staffScene.addHotspot("Curator's Mail Cubby",
+        "Insurance valuation catalog with several antiquities circled in red ink.", "E07");
+    staffScene.addHotspot("Patrol Desk & Muddy Boots",
+        "Mud-caked tactical boots under the bench matching the cross-hatch sole in the vault.", "");
+    m_scenes.push_back(staffScene);
+
+    m_allEvidence["E01"] = Evidence("E01", "Cut Fiber Optic Cable", EvidenceCategory::FORENSIC, EvidenceRelevance::SUPPORTING_PROOF,
+        "Sensor cable surgically snipped at 45 degrees. Required intimate knowledge of museum junction boxes.", "Shattered Pedestal (Vault)", false, false);
+    m_allEvidence["E02"] = Evidence("E02", "Tactical Boot Mudprint", EvidenceCategory::PHYSICAL, EvidenceRelevance::SUPPORTING_PROOF,
+        "Size 10 cross-hatch tactical boot print in dried riverbed mud matching night guard issue footwear.", "Vault Floor (Vault)", false, false);
+    m_allEvidence["E03"] = Evidence("E03", "Electronic Access Log Tape", EvidenceCategory::DOCUMENT, EvidenceRelevance::CRITICAL_KEY,
+        "Server audit tape proving Curator Vance's stolen spare keycard swiped Basement (1:12 AM) and North Wing (1:15 AM)—impossible travel!", "Security Terminal (Substation)", true, false);
+    m_allEvidence["E04"] = Evidence("E04", "Solvent-Soaked Rag", EvidenceCategory::FORENSIC, EvidenceRelevance::SUPPORTING_PROOF,
+        "Workshop towel soaked in industrial mineral spirits used to soften vault adhesive silently.", "Disposal Chute (Substation)", false, false);
+    m_allEvidence["E05"] = Evidence("E05", "Syndicate Debt Ledger", EvidenceCategory::DOCUMENT, EvidenceRelevance::SUPPORTING_PROOF,
+        "Obsidian Hourglass syndicate notice demanding Marcus Cruz pay £25,000 in gambling losses by dawn.", "Locker #4 (Locker Room)", false, false);
+    m_allEvidence["E06"] = Evidence("E06", "Silk Monogrammed Umbrella", EvidenceCategory::PHYSICAL, EvidenceRelevance::DECEPTIVE_RED_HERRING,
+        "Umbrella left behind by Lady Catherine Sterling after her 11:15 PM private viewing.", "Marble Column (Vault)", false, true);
+    m_allEvidence["E07"] = Evidence("E07", "Insurance Appraisal Catalog", EvidenceCategory::DOCUMENT, EvidenceRelevance::DECEPTIVE_RED_HERRING,
+        "Routine museum valuation catalog with red ink annotations by Curator Vance.", "Mail Cubby (Locker Room)", false, true);
+    m_allEvidence["E08"] = Evidence("E08", "Solvent Theft Report Sheet", EvidenceCategory::DOCUMENT, EvidenceRelevance::SUPPORTING_PROOF,
+        "10:00 PM incident log filed by Elena Rostova reporting missing mineral spirits prior to the heist.", "Maintenance Desk (Substation)", false, false);
+
+    auto vance = std::make_shared<Suspect>("S01", "Arthur Vance", "Head Museum Curator",
+        "Nervous, intellectual, adjusting wire-rimmed spectacles",
+        "Detective, I have dedicated thirty years to preserving our heritage treasures!",
+        "I was locked inside my third-floor office cataloging accessions from 11:30 PM until the sirens.",
+        "I oppose museum budget cuts, yes, but I would never steal what I curatively protect!",
+        false, "", "", "Electronic office deadbolt confirms Vance stayed inside from midnight to 1:20 AM.");
+    vance->addTopic("alibi", "Door telemetry proves I never exited my third-floor office during the blackout.");
+    vance->addTopic("motive", "Accusations that I deal in black-market artifacts are malicious slander!");
+    vance->addContradiction("keycard", "My master badge never leaves my vest, and my spare card sits safely in my drawer!",
+        "E03", "Vance checks his empty drawer in shock: 'My spare keycard! Someone stole it before midnight and used it in the basement and North Wing!'");
+
+    auto cruz = std::make_shared<Suspect>("S02", "Marcus Cruz", "Night Security Officer",
+        "Muscular, evasive gaze, mud flecks on uniform trouser cuffs",
+        "Inspector, the power died out of nowhere. I checked the North Wing patrol box right on schedule.",
+        "I was on routine patrol in the North Wing from 1:10 AM to 1:20 AM. My terminal swipe proves it!",
+        "Just an honest night watchman trying to get through my shift.",
+        true,
+        "Cruz freezes as you slap down the server tape: 'Basement 1:12 AM... North Wing 1:15 AM... same stolen badge!'",
+        "Cruz drops into the chair: 'Alright, I took Vance's spare keycard! The Syndicate threatened my family over twenty-five thousand pounds! I cut the power, swiped the North Wing terminal on the run, and swapped the gem!'",
+        "Guilty: Executed insider heist to settle £25,000 Syndicate gambling debt.");
+    cruz->addTopic("alibi", "My 1:15 AM North Wing terminal check proves I was nowhere near the basement breaker!");
+    cruz->addTopic("motive", "I don't know anything about black-market gems or dangerous syndicates.");
+    cruz->addContradiction("alibi", "I stayed exclusively in the North Wing during the blackout!",
+        "E03", "You slam down the server log: 'Vance's stolen spare card unlocked the Basement at 1:12 AM—then clocked your North Wing route at 1:15 AM!'");
+    cruz->addContradiction("boots", "I only wear regulation rubber-soled dress shoes on night duty.",
+        "E02", "You point to the mud traces: 'Size 10 cross-hatch combat boot prints from the basement runoff match the muddy boots in Locker #4!'");
+    cruz->addConditionalTopic("debt", "E05", "Confront with £25,000 Syndicate Debt Ledger (E05)",
+        "Cruz swallows hard, knuckles white: 'Keep your voice down! Those people collect in blood if you miss Friday dawn!'");
+
+    auto elena = std::make_shared<Suspect>("S03", "Elena Rostova", "Guest Art Restorer",
+        "Poised, analytical, observant European demeanor",
+        "An unforgivable blow to cultural preservation, Detective.",
+        "I worked in the mezzanine restoration studio until 1:00 AM before taking tea in the lounge.",
+        "No serious scholar could ever fence the Star of Alexandria.",
+        false, "", "", "10:00 PM solvent theft report proves she flagged the missing chemical early.");
+    elena->addTopic("alibi", "Check my workbench—three Venetian canvases still have wet varnish from midnight.");
+    elena->addConditionalTopic("report", "E08", "Discuss Solvent Theft Log (E08)",
+        "Elena nods sharply: 'Exactly! At 10:00 PM I saw our mineral spirits tin missing and logged it immediately on the maintenance sheet!'");
+
+    auto catherine = std::make_shared<Suspect>("S04", "Lady Catherine Sterling", "Museum Patron",
+        "Aristocratic, aloof, draped in velvet",
+        "My family donated half this wing! Why am I being detained?",
+        "I attended the private preview and left in my Rolls-Royce promptly at 11:15 PM.",
+        "Sentimental attachment does not make me a cat burglar, Inspector.",
+        false, "", "", "Gatekeeper registry confirms her vehicle departed at 11:20 PM.");
+    catherine->addConditionalTopic("umbrella", "E06", "Return Monogrammed Umbrella (E06)",
+        "Lady Catherine blinks: 'Ah, my silk umbrella! I misplaced it during my 11 PM tour.'");
+
+    m_characters.push_back(vance);
+    m_characters.push_back(cruz);
+    m_characters.push_back(elena);
+    m_characters.push_back(catherine);
+
+    auto bert = std::make_shared<Witness>("W01", "Old Bert", "Museum Night Janitor",
+        "Observant, grizzled, gripping a broom handle",
+        "Something crooked happened down in the basement tonight, Inspector!",
+        "Right when the lights snapped out at 1:14 AM, someone in heavy combat boots sprinted past the breaker room toward the vault reeking of chemical solvent!",
+        "1:14 AM", "E04");
+    bert->addTopic("boots", "Heavy guard-issue tactical boots—definitely not Curator Vance's loafers!");
+    m_characters.push_back(bert);
+
+    m_clueBoard.registerValidDeduction("E01", "E03",
+        "Calculated Security Bypass",
+        "The clean 45-degree fiber cut and stolen keycard relay prove an insider staged both the blackout and the alibi.");
+    m_clueBoard.registerValidDeduction("E02", "E05",
+        "Guard Boots & Syndicate Coercion",
+        "Cruz's £25,000 debt notice from the Obsidian Hourglass explains why he used his guard boots in the vault.");
+    m_clueBoard.registerValidDeduction("E04", "E08",
+        "Premeditated Solvent Theft",
+        "The solvent rag in the chute matches the industrial spirits Elena reported stolen at 10:00 PM.");
+
+    m_mindPalace.registerEpiphanyFormula("EPI_C4_1", "The Impossible Patrol Gap",
+        "Cruz forged his North Wing patrol with Vance's stolen spare keycard moments after cutting the basement breaker!",
+        "E01", "E03", 50);
+    m_mindPalace.registerEpiphanyFormula("EPI_C4_2", "Obsidian Syndicate Blackmail",
+        "The £25,000 Syndicate debt ledger explains why Night Guard Cruz risked everything for the Star of Alexandria cipher gem!",
+        "E02", "E05", 50);
 }
 
 int CaseFile::getCaseNumber() const { return m_caseNumber; }

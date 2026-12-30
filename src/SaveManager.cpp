@@ -107,7 +107,7 @@ bool SaveManager::loadGame(const std::string& filepath, GameSaveState& outState)
                 try {
                     if (key == "CASE") {
                         int c = std::stoi(val);
-                        if (c < 1 || c > 3) return false;
+                        if (c < 1 || c > 4) return false;
                         outState.caseNumber = c;
                     } else if (key == "DIFFICULTY") {
                         int d = std::stoi(val);
@@ -148,7 +148,7 @@ bool SaveManager::loadGame(const std::string& filepath, GameSaveState& outState)
     }
 
     in.close();
-    if (outState.caseNumber < 1 || outState.caseNumber > 3) {
+    if (outState.caseNumber < 1 || outState.caseNumber > 4) {
         return false;
     }
     return true;

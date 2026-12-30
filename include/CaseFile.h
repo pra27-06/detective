@@ -79,6 +79,7 @@ private:
     void setupCase1();
     void setupCase2();
     void setupCase3();
+    void setupCase4();
 
 public:
     CaseFile(int caseNumber);

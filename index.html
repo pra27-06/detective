@@ -15,6 +15,13 @@
 
   <!-- Environmental Ambience Canvas (Rain, Dust, Lightning) -->
   <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
+  <div id="lightning-overlay" class="lightning-overlay"></div>
+
+  <!-- Dramatic Chapter Banner Overlay -->
+  <div id="chapter-overlay" class="chapter-overlay">
+    <div id="chapter-sub" class="chapter-sub">CASE FILE #1</div>
+    <div id="chapter-title" class="chapter-title">THE BLACKOUT AT 11:15 PM</div>
+  </div>
 
   <!-- Dramatic Anime Speed Lines & Cut-In -->
   <div id="speedlines-overlay" class="speedlines-overlay"></div>
@@ -72,45 +79,80 @@
 
   <!-- 1. MAIN MENU SCREEN -->
   <div id="menu-screen" class="screen active">
-    <div style="position:absolute; top:70px; width:100%; text-align:center;">
-      <h1 style="font-size:3.5rem; color:var(--gold-light); text-shadow:0 0 25px rgba(244,196,66,0.6); letter-spacing:4px; margin-bottom:6px;">CASE CLOSED</h1>
-      <p style="font-size:1.2rem; color:var(--cyan); letter-spacing:2px; font-weight:600;">ANIME DETECTIVE MYSTERY SIMULATOR</p>
-      <p style="font-size:0.85rem; color:var(--text-dim); margin-top:4px;">The Obsidian Hourglass Chronicles &bull; C++17 &amp; ES6 Architecture</p>
+    <div class="menu-hero">
+      <div class="menu-crest">SCOTLAND YARD &bull; SPECIAL DEDUCTIVE DIVISION</div>
+      <h1 class="menu-title">CASE CLOSED</h1>
+      <p class="menu-subtitle">THE OBSIDIAN HOURGLASS CHRONICLES</p>
+      <p class="menu-tagline">Forensic Investigation &bull; Cross-Examination &bull; Locked-Room Mystery</p>
+      <div id="menu-campaign-badge" class="menu-campaign-badge">Campaign Progress: 0 / 4 Cases Solved</div>
     </div>
 
-    <div style="position:absolute; bottom:50px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; gap:10px; width:360px;">
-      <button id="btn-new-game" class="btn btn-primary" style="padding:13px; font-size:1.05rem;">★ New Criminal Investigation</button>
-      <button id="btn-continue" class="btn" style="padding:11px;">Continue Saved Case</button>
-      <button id="btn-menu-achievements" class="btn" style="padding:11px;">🏆 Trophies &amp; Achievements</button>
-      <button id="btn-menu-settings" class="btn" style="padding:11px;">⚙️ Settings &amp; Audio</button>
-      <button id="btn-how-to-play" class="btn" style="padding:11px;">How to Play (Manual)</button>
-      <button id="btn-credits" class="btn" style="padding:11px;">Credits &amp; OOP Architecture</button>
+    <div class="menu-actions-panel">
+      <button id="btn-new-game" class="btn btn-primary menu-btn-hero">★ Start Criminal Investigation</button>
+      <button id="btn-continue" class="btn menu-btn">▶ Continue Saved Case</button>
+      <div class="menu-btn-row">
+        <button id="btn-menu-achievements" class="btn menu-btn">🏆 Trophies</button>
+        <button id="btn-menu-settings" class="btn menu-btn">⚙️ Settings</button>
+      </div>
+      <div class="menu-btn-row">
+        <button id="btn-how-to-play" class="btn menu-btn">📖 How to Play</button>
+        <button id="btn-credits" class="btn menu-btn">🏛️ OOP Architecture</button>
+      </div>
     </div>
   </div>
 
   <!-- 2. CASE SELECT SCREEN -->
   <div id="case-select-screen" class="screen">
     <div class="screen-content-padded">
-      <h2 style="font-size:2rem; color:var(--gold); text-align:center; margin-bottom:24px;">SELECT CASE DOSSIER</h2>
-      <div class="case-grid">
-        <div id="btn-case-1" class="btn case-card">
-          <span style="color:var(--gold); font-size:0.85rem; font-weight:bold;">CASE FILE #1</span>
-          <h3 style="color:#fff; font-size:1.25rem; margin:8px 0;">The Poisoned Glass of Sterling Manor</h3>
-          <p style="color:var(--text-dim); font-size:0.9rem; line-height:1.5;">Lord Arthur Sterling is poisoned in his locked study during a thunderstorm blackout.</p>
+      <h2 style="font-size:2rem; color:var(--gold); text-align:center; margin-bottom:6px; letter-spacing:2px;">SELECT CASE DOSSIER</h2>
+      <p style="color:var(--text-dim); text-align:center; font-size:0.95rem; margin-bottom:20px;">Choose an active investigation across Victorian London, the Midnight Express &amp; Rowan Heritage Vaults</p>
+      <div class="case-grid-4">
+        <div id="btn-case-1" class="btn case-card-rich">
+          <div class="case-thumb" style="background-image:url('assets/backgrounds/scene_study.png');">
+            <span id="case-badge-1" class="case-status-pill">NEW CASE</span>
+          </div>
+          <div class="case-card-body">
+            <span class="case-meta-tag">CASE #1 &bull; MANOR HOMICIDE &bull; INTRO</span>
+            <h3>The Poisoned Glass of Sterling Manor</h3>
+            <p>Lord Arthur Sterling is poisoned in his locked study during a thunderstorm blackout.</p>
+          </div>
         </div>
-        <div id="btn-case-2" class="btn case-card">
-          <span style="color:var(--gold); font-size:0.85rem; font-weight:bold;">CASE FILE #2</span>
-          <h3 style="color:#fff; font-size:1.25rem; margin:8px 0;">The Last Train Mystery</h3>
-          <p style="color:var(--text-dim); font-size:0.9rem; line-height:1.5;">Tycoon Victor Sterling poisoned inside a locked first-class compartment aboard the midnight express.</p>
+
+        <div id="btn-case-2" class="btn case-card-rich">
+          <div class="case-thumb" style="background-image:url('assets/backgrounds/scene_train.png');">
+            <span id="case-badge-2" class="case-status-pill">UNSOLVED</span>
+          </div>
+          <div class="case-card-body">
+            <span class="case-meta-tag">CASE #2 &bull; EXPRESS POISONING</span>
+            <h3>The Last Train Mystery</h3>
+            <p>Tycoon Victor Sterling poisoned inside Compartment 4-A aboard a nonstop midnight express.</p>
+          </div>
         </div>
-        <div id="btn-case-3" class="btn case-card">
-          <span style="color:var(--gold); font-size:0.85rem; font-weight:bold;">CASE FILE #3</span>
-          <h3 style="color:#fff; font-size:1.25rem; margin:8px 0;">The Locked Room Incident</h3>
-          <p style="color:var(--text-dim); font-size:0.9rem; line-height:1.5;">Master clockmaker Thaddeus Thorne shot dead inside a study bolted from the inside.</p>
+
+        <div id="btn-case-3" class="btn case-card-rich">
+          <div class="case-thumb" style="background-image:url('assets/backgrounds/scene_workshop.png');">
+            <span id="case-badge-3" class="case-status-pill">UNSOLVED</span>
+          </div>
+          <div class="case-card-body">
+            <span class="case-meta-tag">CASE #3 &bull; LOCKED-ROOM PUZZLE</span>
+            <h3>The Locked Room Incident</h3>
+            <p>Master clockmaker Thaddeus Thorne shot dead inside a tower study bolted from within.</p>
+          </div>
+        </div>
+
+        <div id="btn-case-4" class="btn case-card-rich">
+          <div class="case-thumb" style="background-image:url('assets/backgrounds/scene_vault.png');">
+            <span id="case-badge-4" class="case-status-pill">BONUS ARCHIVE</span>
+          </div>
+          <div class="case-card-body">
+            <span class="case-meta-tag">CASE #4 &bull; REPORT CLASSIC &bull; HEIST</span>
+            <h3>The Midnight Museum Heist</h3>
+            <p>The 45-carat Star of Alexandria (Nizam's Royal Neelam) vanishes in a 4-minute blackout.</p>
+          </div>
         </div>
       </div>
-      <div style="margin-top:32px; text-align:center;">
-        <button id="btn-case-back" class="btn" style="padding:12px 30px;">&laquo; Return to Main Menu</button>
+      <div style="margin-top:22px; text-align:center;">
+        <button id="btn-case-back" class="btn" style="padding:11px 30px;">&laquo; Return to Main Menu</button>
       </div>
     </div>
   </div>
@@ -135,6 +177,11 @@
 
     <!-- Interactive Hotspots Layer -->
     <div id="hotspots-layer" style="position:absolute; inset:0; z-index:15;"></div>
+
+    <!-- Next Objective Compass Bar -->
+    <div id="objective-compass" class="objective-compass">
+      <span id="objective-compass-text">🔍 Explore the glowing crime scene hotspots to collect evidence!</span>
+    </div>
 
     <!-- Bottom Actions -->
     <div class="investigation-bottom-bar">
@@ -178,12 +225,14 @@
   <!-- 6. CONTRADICTION SCREEN -->
   <div id="contradiction-screen" class="screen">
     <div class="screen-content-padded">
-      <h2 style="color:var(--gold); font-size:1.6rem; margin-bottom:8px;">CONFRONT SUSPECT WITH EVIDENCE</h2>
-      <p id="contra-statement" style="color:#fff; font-size:1.15rem; background:rgba(30,41,59,0.8); padding:12px 18px; border-left:4px solid var(--red); border-radius:4px; max-width:820px; margin-bottom:16px;"></p>
-      <p style="color:var(--cyan); font-size:0.95rem; margin-bottom:12px;">Select the evidence that shatters their statement:</p>
+      <h2 style="color:var(--gold); font-size:1.55rem; margin-bottom:8px;">CONFRONT SUSPECT WITH EVIDENCE</h2>
+      <p id="contra-statement" style="color:#fff; font-size:1.05rem; background:rgba(15,23,42,0.88); padding:12px 18px; border-left:4px solid var(--red); border-radius:6px; max-width:840px; margin-bottom:12px;"></p>
+      <p style="color:var(--cyan); font-size:0.92rem; margin-bottom:10px;">Step 1: Select a clue to inspect &bull; Step 2: Click <strong>Present Proof</strong> to shatter their lie:</p>
       <div id="contra-evidence-grid" class="contra-evidence-grid"></div>
-      <div style="margin-top:20px;">
-        <button id="btn-contra-cancel" class="btn">&laquo; Cancel Confrontation</button>
+      <div id="contra-preview-panel" class="contra-preview-panel" style="display:none;"></div>
+      <div style="margin-top:14px; display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+        <button id="btn-contra-present" class="btn btn-danger" style="padding:11px 28px; display:none;">⚡ PRESENT THIS PROOF!</button>
+        <button id="btn-contra-cancel" class="btn">&laquo; Back to Interrogation</button>
       </div>
     </div>
   </div>
@@ -303,9 +352,10 @@
       <h1 style="color:var(--gold-light); font-size:2.3rem; text-shadow:0 0 25px rgba(244,196,66,0.6); margin-bottom:10px;">THE OBSIDIAN HOURGLASS CONSPIRACY</h1>
       <p style="color:var(--cyan); font-size:1.15rem; letter-spacing:1px; margin-bottom:20px;">The Master Overarching Mystery Unveiled by Scotland Yard</p>
       <div style="background:var(--panel-bg); border:2px solid var(--gold); border-radius:10px; padding:26px; max-width:960px; margin:0 auto 24px auto; text-align:left; line-height:1.8; font-size:1.02rem;">
-        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">1. THE CIPHER SAPPHIRE (Case #1):</strong> The 45-carat Star of Alexandria was not stolen for simple black-market gem trade. Micro-etched into its platinum facet was an astronomical coordinates matrix created by the Royal Astrologer in 1782.</p>
-        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">2. THE LAUNDERED EMPIRE (Case #2):</strong> Victor Sterling was murdered because he discovered his railway capital was being funneled through black-market shell accounts by Julian Gray. The syndicate needed £60,000 to finance a secret excavation beneath the London docks.</p>
-        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">3. THE HOROLOGICAL DECODER (Case #3):</strong> Master Clockmaker Thaddeus Thorne had spent twenty years forging a mechanical planetary clockwork capable of resolving the sapphire's coordinates. Cornelius Thorne murdered him to deliver the prototype to syndicate leadership.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">1. THE STERLING LEDGER &amp; BROOCH (Case #1):</strong> Vincent Croft poisoned Lord Arthur Sterling not out of simple greed—the stolen 50-carat diamond brooch bore the crimson wax seal of the Obsidian Hourglass, forcing indebted associates into deadly silence.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">2. THE LAUNDERED EMPIRE (Case #2):</strong> Victor Sterling was murdered aboard the midnight express because he traced railway capital funneled through black-market Zurich accounts by Julian Gray to finance secret dock excavations.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">3. THE HOROLOGICAL DECODER (Case #3):</strong> Master Clockmaker Thaddeus Thorne forged a planetary clockwork mechanism capable of resolving ancient astronomical ciphers. Cornelius Thorne murdered him to sell the prototype to the syndicate.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">4. THE CIPHER SAPPHIRE (Case #4):</strong> The 45-carat Star of Alexandria (Nizam's Royal Neelam) stolen at Rowan Heritage Museum carried the 1782 astronomical coordinates matrix etched into its facet—the final key sought by the Obsidian Hourglass!</p>
         <p style="margin-top:16px; color:#fff; border-top:1px solid var(--border); padding-top:14px;"><em>"Justice has struck down three puppets, but the Obsidian Hourglass still turns in the shadows. Scotland Yard is now watching the horizon."</em></p>
       </div>
       <button id="btn-epilogue-menu" class="btn btn-primary" style="padding:14px 40px; font-size:1.1rem;">Return to Main Menu</button>

@@ -278,38 +278,55 @@ void VNEngine::setupCaseSelect() {
     m_clickables.clear();
     m_dialogue.clear();
 
-    int cardW = 360;
-    int cardH = 260;
-    int startX = 60;
+    int cardW = 540;
+    int cardH = 195;
+    int startX = 80;
     int gapX = 40;
-    int cardY = 220;
+    int row1Y = 145;
+    int row2Y = 365;
 
-    // Case 1
-    m_clickables.emplace_back(startX, cardY, cardW, cardH, "case_1", "Case #1: The Poisoned Glass of Sterling Manor", [this]() {
+    // Case 1: Sterling Manor
+    m_clickables.emplace_back(startX, row1Y, cardW, cardH, "case_1", "CASE #1: The Poisoned Glass of Sterling Manor", [this]() {
         m_activeCase = std::make_unique<CaseFile>(1);
-        m_detective = std::make_shared<Detective>("D01", "Sherlock", "SCOT-7749", "Rookie Detective");
+        m_detective = std::make_shared<Detective>("D01", "Sherlock", "SCOT-7749", "Junior Detective");
+        m_notebook.clear();
+        m_accusedSuspectId.clear(); m_accusedEvidenceId.clear(); m_accusedMotive.clear();
         m_currentSceneIndex = 0;
         setupBriefingScript();
     });
 
-    // Case 2
-    m_clickables.emplace_back(startX + cardW + gapX, cardY, cardW, cardH, "case_2", "Case #2: The Last Train Mystery", [this]() {
+    // Case 2: The Last Train Mystery
+    m_clickables.emplace_back(startX + cardW + gapX, row1Y, cardW, cardH, "case_2", "CASE #2: The Last Train Mystery", [this]() {
         m_activeCase = std::make_unique<CaseFile>(2);
         m_detective = std::make_shared<Detective>("D01", "Sherlock", "SCOT-7749", "Senior Detective");
+        m_notebook.clear();
+        m_accusedSuspectId.clear(); m_accusedEvidenceId.clear(); m_accusedMotive.clear();
         m_currentSceneIndex = 0;
         setupBriefingScript();
     });
 
-    // Case 3
-    m_clickables.emplace_back(startX + (cardW + gapX) * 2, cardY, cardW, cardH, "case_3", "Case #3: The Locked Room Incident", [this]() {
+    // Case 3: The Locked Room Incident
+    m_clickables.emplace_back(startX, row2Y, cardW, cardH, "case_3", "CASE #3: The Locked Room Incident", [this]() {
         m_activeCase = std::make_unique<CaseFile>(3);
         m_detective = std::make_shared<Detective>("D01", "Sherlock", "SCOT-7749", "Chief Inspector");
+        m_notebook.clear();
+        m_accusedSuspectId.clear(); m_accusedEvidenceId.clear(); m_accusedMotive.clear();
+        m_currentSceneIndex = 0;
+        setupBriefingScript();
+    });
+
+    // Case 4: The Midnight Museum Heist (Bonus Archive)
+    m_clickables.emplace_back(startX + cardW + gapX, row2Y, cardW, cardH, "case_4", "CASE #4 (BONUS): The Midnight Museum Heist", [this]() {
+        m_activeCase = std::make_unique<CaseFile>(4);
+        m_detective = std::make_shared<Detective>("D01", "Sherlock", "SCOT-7749", "Chief Inspector");
+        m_notebook.clear();
+        m_accusedSuspectId.clear(); m_accusedEvidenceId.clear(); m_accusedMotive.clear();
         m_currentSceneIndex = 0;
         setupBriefingScript();
     });
 
     // Back button
-    m_clickables.emplace_back(60, m_windowHeight - 80, 160, 42, "back_menu", "Back to Menu", [this]() {
+    m_clickables.emplace_back(80, m_windowHeight - 75, 180, 42, "back_menu", "<< Back to Menu", [this]() {
         setupMainMenu();
     });
 }
@@ -366,19 +383,29 @@ void VNEngine::setupInvestigationScreen() {
         });
     }
 
-    // Interactive Hotspots in current scene
+    // Interactive Hotspots in current scene (aligned cleanly with 1280x720 artwork)
     if (m_currentSceneIndex < scenes.size()) {
         auto& curScene = scenes[m_currentSceneIndex];
         const auto& hotspots = curScene.getHotspots();
+        int cNum = m_activeCase->getCaseNumber();
 
-        // Preset visual coordinates for hotspots in the 3 scenes
         std::vector<std::pair<int, int>> coords;
-        if (m_currentSceneIndex == 0) { // Vault
-            coords = { {640, 420}, {480, 560}, {840, 470} };
-        } else if (m_currentSceneIndex == 1) { // Substation
-            coords = { {960, 320}, {620, 630}, {310, 350} };
-        } else { // Locker room
-            coords = { {260, 330}, {640, 550}, {820, 330} };
+        if (cNum == 1) {
+            if (m_currentSceneIndex == 0) coords = { {550, 460}, {640, 360}, {640, 600}, {1145, 340} };
+            else if (m_currentSceneIndex == 1) coords = { {220, 500}, {1150, 470}, {600, 465} };
+            else coords = { {230, 590}, {960, 375}, {1100, 630} };
+        } else if (cNum == 2) {
+            if (m_currentSceneIndex == 0) coords = { {840, 460}, {410, 590}, {205, 580} };
+            else if (m_currentSceneIndex == 1) coords = { {460, 430}, {870, 385}, {1080, 450} };
+            else coords = { {1140, 465}, {745, 535}, {975, 420} };
+        } else if (cNum == 3) {
+            if (m_currentSceneIndex == 0) coords = { {195, 430}, {865, 515}, {590, 445} };
+            else if (m_currentSceneIndex == 1) coords = { {395, 360}, {750, 330} };
+            else coords = { {600, 465}, {970, 420}, {1145, 480} };
+        } else {
+            if (m_currentSceneIndex == 0) coords = { {640, 405}, {625, 620}, {170, 520} };
+            else if (m_currentSceneIndex == 1) coords = { {340, 385}, {740, 420}, {1140, 415} };
+            else coords = { {480, 330}, {865, 385}, {360, 595} };
         }
 
         for (size_t h = 0; h < hotspots.size() && h < coords.size(); ++h) {
@@ -401,7 +428,12 @@ void VNEngine::setupInvestigationScreen() {
     int actStartX = m_windowWidth - (actW + actGap) * 4 - 20;
 
     m_clickables.emplace_back(actStartX, actY, actW, actH, "goto_interrogate", "Interrogate", [this]() {
-        setupInterrogationScreen();
+        const auto& chars = m_activeCase->getCharacters();
+        if (!chars.empty()) {
+            onSuspectSelected(chars[0]->getId());
+        } else {
+            setupInterrogationScreen();
+        }
     });
 
     m_clickables.emplace_back(actStartX + (actW + actGap), actY, actW, actH, "goto_clueboard", "Clue Board", [this]() {
@@ -420,7 +452,16 @@ void VNEngine::setupInvestigationScreen() {
     int btmY = m_windowHeight - 52;
     m_clickables.emplace_back(20, btmY, 130, 36, "hint", "Request Hint", [this]() {
         if (m_detective->getEnergy() >= 10 || m_difficulty == 1) {
-            showToast("Hint: Compare Marcus Cruz's claimed patrol time with the Electronic Access Log (E03). Can a guard be in two places at once?", 6.0f);
+            int cNum = m_activeCase ? m_activeCase->getCaseNumber() : 1;
+            if (cNum == 1) {
+                showToast("Hint: Croft claims he stayed under the dry veranda! Inspect the Persian Rug (E03 Watch), Window Sill (E02 Cigar Ash), & Flowerbed (E06 Mud)!", 6.5f);
+            } else if (cNum == 2) {
+                showToast("Hint: Conductor Morris saw gold eagle cufflinks! Search the Sliding Door Runner Track (E02) & confront Julian Gray!", 6.0f);
+            } else if (cNum == 3) {
+                showToast("Hint: Compare the Ballpoint Suicide Note (E02) & Scorched Slide Bolt (E01) against Cornelius Thorne's claims!", 6.0f);
+            } else {
+                showToast("Hint: Compare Marcus Cruz's claimed patrol time with the Electronic Access Log Tape (E03) in the Substation!", 6.0f);
+            }
         } else {
             showToast("Not enough energy for a hint!", 3.0f);
         }
@@ -568,24 +609,29 @@ void VNEngine::onSuspectSelected(const std::string& suspectId) {
     m_activeSuspectId = suspectId;
     int caseNum = m_activeCase ? m_activeCase->getCaseNumber() : 1;
 
-    if (caseNum == 1) {
-        if (suspectId == "S01") m_activeCharacterId = "vance";
-        else if (suspectId == "S02") m_activeCharacterId = "cruz";
-        else if (suspectId == "S03") m_activeCharacterId = "elena";
-        else if (suspectId == "S04") m_activeCharacterId = "sterling";
-        else if (suspectId == "W01") m_activeCharacterId = "bert";
-    } else if (caseNum == 2) {
-        if (suspectId == "S01") m_activeCharacterId = "cruz";       // Julian Gray (culprit: nervous/broken)
-        else if (suspectId == "S02") m_activeCharacterId = "elena"; // Nora Vance
-        else if (suspectId == "S03") m_activeCharacterId = "vance"; // Dr. Finch
-        else if (suspectId == "S04") m_activeCharacterId = "sterling"; // Chef Hayes
-        else if (suspectId == "W01") m_activeCharacterId = "bert";  // Conductor Morris
-    } else { // Case 3
-        if (suspectId == "S01") m_activeCharacterId = "cruz";       // Cornelius Thorne (culprit: fidgety/broken)
-        else if (suspectId == "S02") m_activeCharacterId = "elena"; // Miriam Black
-        else if (suspectId == "S03") m_activeCharacterId = "vance"; // Silas Vance
-        else if (suspectId == "S04") m_activeCharacterId = "sterling"; // Evelyn Cross
-        else if (suspectId == "W01") m_activeCharacterId = "bert";  // Constable Higgins
+    if (caseNum == 1) { // Sterling Manor
+        if (suspectId == "S01") m_activeCharacterId = "sterling";     // Lady Evelyn Sterling
+        else if (suspectId == "S02") m_activeCharacterId = "bell";    // Dr. Arthur Bell
+        else if (suspectId == "S03") m_activeCharacterId = "croft";   // Vincent Croft
+        else if (suspectId == "W01") m_activeCharacterId = "higgins"; // Butler James Higgins
+    } else if (caseNum == 2) { // Last Train Mystery
+        if (suspectId == "S01") m_activeCharacterId = "cruz";         // Julian Gray
+        else if (suspectId == "S02") m_activeCharacterId = "elena";   // Nora Vance
+        else if (suspectId == "S03") m_activeCharacterId = "vance";   // Dr. Alistair Finch
+        else if (suspectId == "S04") m_activeCharacterId = "croft";   // Chef Hayes
+        else if (suspectId == "W01") m_activeCharacterId = "bert";    // Conductor Morris
+    } else if (caseNum == 3) { // Locked Room Incident
+        if (suspectId == "S01") m_activeCharacterId = "cruz";         // Cornelius Thorne
+        else if (suspectId == "S02") m_activeCharacterId = "elena";   // Miriam Black
+        else if (suspectId == "S03") m_activeCharacterId = "vance";   // Silas Vance
+        else if (suspectId == "S04") m_activeCharacterId = "sterling";// Evelyn Cross
+        else if (suspectId == "W01") m_activeCharacterId = "higgins"; // Constable Higgins
+    } else { // Case 4: Midnight Museum Heist
+        if (suspectId == "S01") m_activeCharacterId = "vance";        // Arthur Vance
+        else if (suspectId == "S02") m_activeCharacterId = "cruz";    // Marcus Cruz
+        else if (suspectId == "S03") m_activeCharacterId = "elena";   // Elena Rostova
+        else if (suspectId == "S04") m_activeCharacterId = "sterling";// Lady Catherine
+        else if (suspectId == "W01") m_activeCharacterId = "bert";    // Old Bert
     }
     m_activeExpression = "neutral";
 
@@ -612,40 +658,46 @@ void VNEngine::setupContradictionScreen() {
         return;
     }
 
-    // Grid of Discovered Evidence Cards
+    // Grid of Discovered Evidence Cards (max 2 rows neatly above preview banner)
     auto discovered = m_activeCase->getDiscoveredEvidence();
     int cardW = 210;
-    int cardH = 90;
+    int cardH = 88;
     int startX = 60;
-    int startY = 270;
+    int startY = 265;
     int cols = 4;
-    int gap = 20;
+    int gap = 18;
 
-    for (size_t i = 0; i < discovered.size(); ++i) {
-        int col = (int)i % cols;
-        int row = (int)i / cols;
-        int cx = startX + col * (cardW + gap);
-        int cy = startY + row * (cardH + gap);
+    if (discovered.empty()) {
+        m_clickables.emplace_back(startX, startY + 20, 320, 44, "goto_search_rooms", "Explore Crime Scenes First >>", [this]() {
+            setupInvestigationScreen();
+        }, true);
+    } else {
+        for (size_t i = 0; i < discovered.size() && i < 8; ++i) {
+            int col = (int)i % cols;
+            int row = (int)i / cols;
+            int cx = startX + col * (cardW + gap);
+            int cy = startY + row * (cardH + gap);
 
-        std::string eid = discovered[i].getId();
-        m_clickables.emplace_back(cx, cy, cardW, cardH, "select_" + eid, discovered[i].getName(), [this, eid]() {
-            m_selectedEvidenceId = eid;
-            setupContradictionScreen();
-        });
+            std::string eid = discovered[i].getId();
+            m_clickables.emplace_back(cx, cy, cardW, cardH, "select_" + eid, discovered[i].getName(), [this, eid]() {
+                m_selectedEvidenceId = eid;
+                setupContradictionScreen();
+            });
+        }
     }
 
     // Present Selected Evidence Button (enabled when an item is selected)
     if (!m_selectedEvidenceId.empty()) {
         auto selEv = m_activeCase->getEvidenceById(m_selectedEvidenceId);
         std::string label = "Present Clue: " + (selEv ? selEv->getName() : m_selectedEvidenceId);
-        m_clickables.emplace_back(startX, m_windowHeight - 60, 320, 40, "confirm_present", label, [this]() {
+        m_clickables.emplace_back(startX, m_windowHeight - 60, 360, 42, "confirm_present", label, [this]() {
             onContradictionSubmitted(m_selectedEvidenceId);
         }, true);
     }
 
     // Cancel Button
-    int cancelX = m_selectedEvidenceId.empty() ? startX : (startX + 340);
-    m_clickables.emplace_back(cancelX, m_windowHeight - 60, 200, 40, "cancel_contradiction", "Cancel Confrontation", [this]() {
+    int cancelX = m_selectedEvidenceId.empty() ? startX : (startX + 380);
+    m_clickables.emplace_back(cancelX, m_windowHeight - 60, 220, 42, "cancel_contradiction", "Cancel Confrontation", [this]() {
         m_selectedEvidenceId = "";
         setupInterrogationScreen();
     });
@@ -790,16 +842,18 @@ void VNEngine::setupAccusationScreen() {
         });
     }
 
-    // Step 2: Evidence Selection
+    // Step 2: Evidence Selection (show up to 10 discovered clues compactly)
     auto discovered = m_activeCase->getDiscoveredEvidence();
-    int evX = 360;
+    int evX = 350;
     int evY = 160;
-    int evW = 280;
+    int evW = 300;
+    int evH = discovered.size() > 6 ? 34 : 40;
+    int evGap = discovered.size() > 6 ? 6 : 10;
 
-    for (size_t i = 0; i < discovered.size() && i < 6; ++i) {
+    for (size_t i = 0; i < discovered.size() && i < 10; ++i) {
         std::string eid = discovered[i].getId();
         std::string name = discovered[i].getName();
-        m_clickables.emplace_back(evX, evY + (int)i * (btnH + gap), evW, btnH, "accuse_ev_" + eid, eid + ": " + name, [this, eid]() {
+        m_clickables.emplace_back(evX, evY + (int)i * (evH + evGap), evW, evH, "accuse_ev_" + eid, eid + ": " + name, [this, eid]() {
             m_accusedEvidenceId = eid;
             setupAccusationScreen();
         });
@@ -984,14 +1038,35 @@ void VNEngine::render(HDC hdc) {
             Gdiplus::Bitmap* bg = m_assetManager.getBackground("main_menu");
             m_renderer->drawBackground(bg);
 
-            m_renderer->drawText("SELECT CRIMINAL CASE DOSSIER", m_windowWidth / 2, 70, 32.0f,
-                                 Gdiplus::Color(255, 255, 220, 100), true, Gdiplus::StringAlignmentCenter);
+            Gdiplus::SolidBrush dimOverlay(Gdiplus::Color(145, 6, 10, 20));
+            m_renderer->getGraphics()->FillRectangle(&dimOverlay, 0, 0, m_windowWidth, m_windowHeight);
 
-            // Case Cards
+            m_renderer->drawText("SELECT CRIMINAL CASE DOSSIER", m_windowWidth / 2, 55, 32.0f,
+                                 Gdiplus::Color(255, 255, 220, 100), true, Gdiplus::StringAlignmentCenter);
+            m_renderer->drawText("Four full mystery episodes across Victorian London, the Midnight Express & Heritage Vaults",
+                                 m_windowWidth / 2, 100, 14.0f, Gdiplus::Color(255, 190, 210, 235), false, Gdiplus::StringAlignmentCenter);
+
+            struct CaseDesc { std::string tag, sub, thumb; };
+            std::vector<CaseDesc> metas = {
+                {"CASE #1 • MANOR HOMICIDE", "Lord Sterling is poisoned in his locked study during a thunderstorm blackout.", "scene_study"},
+                {"CASE #2 • EXPRESS POISONING", "Tycoon Victor Sterling poisoned aboard the midnight train with no stops.", "scene_train"},
+                {"CASE #3 • LOCKED-ROOM PUZZLE", "Master clockmaker Thaddeus Thorne shot behind an interior bolted door.", "scene_workshop"},
+                {"CASE #4 (BONUS) • MUSEUM HEIST", "The 45-carat Star of Alexandria vanishes during a 4-minute museum blackout.", "scene_vault"}
+            };
+
+            size_t cardIdx = 0;
             for (const auto& cr : m_clickables) {
                 bool isHovered = cr.contains(m_mouseX, m_mouseY);
-                if (cr.id.find("case_") != std::string::npos) {
-                    m_renderer->drawButton(cr.x, cr.y, cr.w, cr.h, cr.label, isHovered, false, true);
+                if (cr.id.find("case_") != std::string::npos && cardIdx < metas.size()) {
+                    m_renderer->drawButton(cr.x, cr.y, cr.w, cr.h, "", isHovered, false, true);
+                    Gdiplus::Bitmap* thumb = m_assetManager.getBackground(metas[cardIdx].thumb);
+                    if (thumb) {
+                        m_renderer->getGraphics()->DrawImage(thumb, cr.x + 14, cr.y + 18, 220, 158);
+                    }
+                    m_renderer->drawText(metas[cardIdx].tag, cr.x + 250, cr.y + 22, 12.0f, Gdiplus::Color(255, 255, 215, 90), true);
+                    m_renderer->drawWrappedText(cr.label, cr.x + 250, cr.y + 46, cr.w - 266, 52, 16.0f, Gdiplus::Color(255, 255, 255, 255), true);
+                    m_renderer->drawWrappedText(metas[cardIdx].sub, cr.x + 250, cr.y + 102, cr.w - 266, 70, 13.0f, Gdiplus::Color(255, 200, 215, 235));
+                    cardIdx++;
                 } else {
                     m_renderer->drawButton(cr.x, cr.y, cr.w, cr.h, cr.label, isHovered, false);
                 }
@@ -1023,7 +1098,17 @@ void VNEngine::render(HDC hdc) {
         }
 
         case VNScreen::INVESTIGATION: {
-            std::string bgName = m_currentSceneIndex == 0 ? "scene_vault" : (m_currentSceneIndex == 1 ? "scene_substation" : "scene_locker");
+            int cNum = m_activeCase ? m_activeCase->getCaseNumber() : 1;
+            std::string bgName = "scene_study";
+            if (cNum == 1) {
+                bgName = m_currentSceneIndex == 0 ? "scene_study" : (m_currentSceneIndex == 1 ? "scene_parlour" : "scene_terrace");
+            } else if (cNum == 2) {
+                bgName = m_currentSceneIndex == 0 ? "scene_train" : (m_currentSceneIndex == 1 ? "scene_locker" : "scene_parlour");
+            } else if (cNum == 3) {
+                bgName = m_currentSceneIndex == 0 ? "scene_workshop" : (m_currentSceneIndex == 1 ? "scene_workshop" : "scene_parlour");
+            } else {
+                bgName = m_currentSceneIndex == 0 ? "scene_vault" : (m_currentSceneIndex == 1 ? "scene_substation" : "scene_locker");
+            }
             Gdiplus::Bitmap* bg = m_assetManager.getBackground(bgName);
             m_renderer->drawBackground(bg);
 
@@ -1031,6 +1116,17 @@ void VNEngine::render(HDC hdc) {
             m_renderer->drawHeaderBar(m_activeCase->getTitle(),
                                       "Detective: " + m_detective->getName() + " (" + m_detective->getRole() + ")",
                                       m_detective->getScore(), m_detective->getEnergy(), 100);
+
+            // Next Objective Guidance Banner at Bottom Center
+            size_t discCount = m_activeCase->getDiscoveredEvidence().size();
+            std::string nextGuide = "Next Step: Click pulsing golden hotspots to examine evidence (" + std::to_string(discCount) + " clues found)";
+            if (discCount >= 3) nextGuide = "Next Step: Visit 'Interrogate' to break suspect alibis, or 'Clue Board' to link deductions!";
+            Gdiplus::SolidBrush guideBg(Gdiplus::Color(220, 12, 18, 30));
+            m_renderer->getGraphics()->FillRectangle(&guideBg, 305, m_windowHeight - 52, m_windowWidth - 480, 36);
+            Gdiplus::Pen guidePen(Gdiplus::Color(170, 244, 196, 66), 1.5f);
+            m_renderer->getGraphics()->DrawRectangle(&guidePen, 305, m_windowHeight - 52, m_windowWidth - 480, 36);
+            m_renderer->drawText(nextGuide, 305 + (m_windowWidth - 480) / 2, m_windowHeight - 43, 13.0f,
+                                 Gdiplus::Color(255, 245, 232, 180), true, Gdiplus::StringAlignmentCenter);
 
             // Draw Scene Tabs & Action Buttons
             for (const auto& cr : m_clickables) {
@@ -1144,6 +1240,25 @@ void VNEngine::render(HDC hdc) {
                     bool isSelected = (cr.id == "confirm_present");
                     m_renderer->drawButton(cr.x, cr.y, cr.w, cr.h, cr.label, isHovered, isSelected, cr.id == "confirm_present");
                 }
+            }
+
+            // Selected evidence preview banner above action buttons
+            if (!m_selectedEvidenceId.empty()) {
+                Evidence* selEv = m_activeCase->getEvidenceById(m_selectedEvidenceId);
+                if (selEv) {
+                    int prevY = m_windowHeight - 175;
+                    int prevW = m_windowWidth - 460;
+                    Gdiplus::SolidBrush prevBg(Gdiplus::Color(235, 16, 24, 40));
+                    m_renderer->getGraphics()->FillRectangle(&prevBg, 60, prevY, prevW, 102);
+                    Gdiplus::Pen prevPen(Gdiplus::Color(255, 244, 196, 66), 2.0f);
+                    m_renderer->getGraphics()->DrawRectangle(&prevPen, 60, prevY, prevW, 102);
+                    m_renderer->drawText("SELECTED EVIDENCE: " + selEv->getId() + " - " + selEv->getName() + " [" + selEv->getCategoryName() + "]",
+                                         78, prevY + 12, 14.5f, Gdiplus::Color(255, 255, 224, 105), true);
+                    m_renderer->drawWrappedText(selEv->getDescription(), 78, prevY + 38, prevW - 36, 56, 13.0f, Gdiplus::Color(255, 230, 238, 248));
+                }
+            } else if (m_activeCase->getDiscoveredEvidence().empty()) {
+                m_renderer->drawText("No forensic clues discovered yet! Search crime scenes first before confronting suspects.",
+                                     60, 260, 16.0f, Gdiplus::Color(255, 255, 160, 120), true);
             }
 
             // Objection Banner if triggered
@@ -1381,18 +1496,20 @@ void VNEngine::render(HDC hdc) {
             m_renderer->getGraphics()->DrawRectangle(&pen, boxX, boxY, boxW, boxH);
 
             std::vector<std::pair<std::string, std::string>> cases = {
-                { "CASE #1: THE MIDNIGHT MUSEUM HEIST",
-                  "A 45-carat sapphire disappears during a 4-minute blackout. Access logs and bootprints contradict initial claims." },
+                { "CASE #1: THE POISONED GLASS OF STERLING MANOR",
+                  "Lord Arthur Sterling is poisoned in his locked study during a blackout. A bloodstained watch and cigar ash shatter the killer's veranda alibi." },
                 { "CASE #2: THE LAST TRAIN MYSTERY",
-                  "Tycoon Victor Sterling is poisoned in his private compartment. A missing cufflink and tea delivery hold the key." },
+                  "Tycoon Victor Sterling is poisoned in his private express compartment. A torn gold eagle cufflink and tea delivery hold the key." },
                 { "CASE #3: THE LOCKED ROOM INCIDENT",
-                  "Master clockmaker Thaddeus Thorne shot behind a door bolted from the inside. Mechanical physics reveal the trap." }
+                  "Master clockmaker Thaddeus Thorne shot behind a door bolted from the inside. Clockwork weights and forged ballpoint ink expose the trap." },
+                { "CASE #4 (BONUS): THE MIDNIGHT MUSEUM HEIST",
+                  "A 45-carat sapphire vanishes during a 4-minute blackout at Rowan Heritage Museum. Electronic access logs expose impossible transit times." }
             };
 
             for (size_t i = 0; i < cases.size(); ++i) {
-                int cy = boxY + 35 + (int)i * 125;
-                m_renderer->drawText(cases[i].first, boxX + 40, cy, 17.0f, Gdiplus::Color(255, 255, 215, 80), true);
-                m_renderer->drawWrappedText(cases[i].second, boxX + 40, cy + 30, boxW - 80, 60, 14.0f,
+                int cy = boxY + 28 + (int)i * 108;
+                m_renderer->drawText(cases[i].first, boxX + 40, cy, 16.5f, Gdiplus::Color(255, 255, 215, 80), true);
+                m_renderer->drawWrappedText(cases[i].second, boxX + 40, cy + 28, boxW - 80, 62, 13.5f,
                                             Gdiplus::Color(255, 220, 230, 245));
             }
 

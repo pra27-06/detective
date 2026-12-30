@@ -85,8 +85,9 @@ void GameEngine::startNewGame() {
     std::cout << "\n" << UI::Color::CYAN << "Select Criminal Case File:" << UI::Color::RESET << "\n";
     std::cout << "  [1] Case #1: The Poisoned Glass of Sterling Manor (Poisoning / Alibi Contradiction)\n";
     std::cout << "  [2] Case #2: The Last Train Mystery    (Poisoning / Alibi Deception)\n";
-    std::cout << "  [3] Case #3: The Locked Room Incident  (Mechanical Clockwork Trap)\n\n";
-    int caseChoice = UI::promptInt("Select case to open", 1, 3);
+    std::cout << "  [3] Case #3: The Locked Room Incident  (Mechanical Clockwork Trap)\n";
+    std::cout << "  [4] Case #4: The Midnight Museum Heist (Bonus: Sapphire Theft & Security Bypass)\n\n";
+    int caseChoice = UI::promptInt("Select case to open", 1, 4);
 
     std::string rankTitle = "Inspector";
     if (m_difficulty == GameDifficulty::ROOKIE) rankTitle = "Junior Detective";
@@ -184,10 +185,10 @@ void GameEngine::browseCaseFiles() {
     UI::clearScreen();
     UI::printHeader("SCOTLAND YARD CASE ARCHIVES");
 
-    std::cout << UI::Color::BOLD << "CASE FILE #1: THE MIDNIGHT MUSEUM HEIST" << UI::Color::RESET << "\n";
-    std::cout << "  Category: Grand Larceny / Security Tampering\n";
-    std::cout << "  Synopsis: The 45-carat Star of Alexandria vanished from a sealed glass vault during\n"
-              << "            a 4-minute blackout. Access logs and bootprints contradict initial statements.\n";
+    std::cout << UI::Color::BOLD << "CASE FILE #1: THE POISONED GLASS OF STERLING MANOR" << UI::Color::RESET << "\n";
+    std::cout << "  Category: Manor Homicide / Cyanide Poisoning\n";
+    std::cout << "  Synopsis: Lord Arthur Sterling is poisoned in his locked study during a thunderstorm blackout.\n"
+              << "            A bloodstained gold watch, Havana cigar ash, and yellow mud tracks expose the killer.\n";
     UI::printDivider();
 
     std::cout << UI::Color::BOLD << "CASE FILE #2: THE LAST TRAIN MYSTERY" << UI::Color::RESET << "\n";
@@ -200,6 +201,12 @@ void GameEngine::browseCaseFiles() {
     std::cout << "  Category: Homicide Staged as Suicide / Mechanical Apparatus\n";
     std::cout << "  Synopsis: Master clockmaker Thaddeus Thorne was shot behind a door bolted from\n"
               << "            the inside. The secret lies in clockwork escapements and piano wire physics.\n";
+    UI::printDivider();
+
+    std::cout << UI::Color::BOLD << "CASE FILE #4: THE MIDNIGHT MUSEUM HEIST (BONUS ARCHIVE)" << UI::Color::RESET << "\n";
+    std::cout << "  Category: Grand Larceny / Security Tampering\n";
+    std::cout << "  Synopsis: The 45-carat Star of Alexandria vanished from Rowan Heritage Museum during\n"
+              << "            a 4-minute blackout. Electronic access logs and bootprints contradict alibis.\n";
     UI::printDivider();
 
     UI::pause();
@@ -711,9 +718,9 @@ void GameEngine::handleHintRequest() {
     int caseNum = m_activeCase->getCaseNumber();
     if (caseNum == 1) {
         if (!m_activeCase->getEvidenceById("E03")->isDiscovered()) {
-            hintText = "Check the Security Terminal Server in the Basement. Electronic card timestamps reveal travel impossibilities.";
+            hintText = "Search Lord Sterling's Persian Rug near the Desk for what he tore from the killer's wrist at 11:15 PM.";
         } else {
-            hintText = "Compare the Guard's claimed North Wing patrol time with the Electronic Access Log (E03). Can a person be in two places at once?";
+            hintText = "Compare Vincent Croft's dry veranda alibi with the Cracked Gold Pocket Watch (E03), cigar ash (E02), or yellow mud bootprints (E06).";
         }
     } else if (caseNum == 2) {
         if (!m_activeCase->getEvidenceById("E02")->isDiscovered()) {
@@ -726,6 +733,12 @@ void GameEngine::handleHintRequest() {
             hintText = "Examine the suicide note on Thaddeus's desk carefully. Look at the type of ink used in the signature.";
         } else {
             hintText = "The friction marks on the door bolt (E01) and the tension reel in the grandfather clock (E03) explain how the door was locked after the killer left.";
+        }
+    } else if (caseNum == 4) {
+        if (!m_activeCase->getEvidenceById("E03")->isDiscovered()) {
+            hintText = "Check the Security Access Terminal Server in the Basement Substation. Electronic badge timestamps expose travel impossibilities.";
+        } else {
+            hintText = "Compare Guard Marcus Cruz's 1:15 AM North Wing patrol claim against the Electronic Access Log Tape (E03).";
         }
     }
 
