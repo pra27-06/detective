@@ -1,0 +1,14 @@
+*.exe
+*.o
+*.obj
+*.dat
+src/
+include/
+tests/
+scripts/
+docs/
+saves/
+Makefile
+*.bat
+*.md
+.git/

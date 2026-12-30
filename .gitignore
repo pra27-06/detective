@@ -33,3 +33,6 @@ Desktop.ini
 # Temporary dynamic save states (keep sample save)
 saves/case_save.dat
 saves/*.tmp
+
+.vercel
+.env*
