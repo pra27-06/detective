@@ -3,7 +3,6 @@ name: Deploy Static Web Visual Novel to GitHub Pages
 on:
   push:
     branches:
-      - main
       - gh-pages
   workflow_dispatch:
 
