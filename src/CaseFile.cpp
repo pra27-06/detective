@@ -32,7 +32,7 @@ void CaseFile::setupCase1() {
 
     m_solutionExplanation =
         "Family physician Dr. Arthur Bell laundered $400,000 from the Sterling Charity Trust (Meridian Clinic) for "
-        "the Chronos Syndicate. When Lord Alistair ordered an audit, Dr. Bell swapped Alistair's nightly 11:30 PM "
+        "the Obsidian Hourglass Syndicate. When Lord Alistair ordered an audit, Dr. Bell swapped Alistair's nightly 11:30 PM "
         "cardiac tonic capsule with lethal Potassium Cyanide—knowing Lady Evelyn slipped harmless Laudanum sleeping "
         "drops into the untouched brandy snifter. At 11:35 PM Bell crossed the storm-soaked terrace (dropping his 'A.B.' "
         "stethoscope cap) and arrived at 11:45 PM feigning shock. Scotland Yard's Forensic Lab Assay (E07) exposed ZERO "
@@ -42,8 +42,8 @@ void CaseFile::setupCase1() {
         "At 11:38 PM during a violent storm at Sterling Manor, philanthropist Lord Alistair Sterling collapsed "
         "dead inside his locked Study—minutes after a heated shouting match with partner Vincent Croft. At first "
         "glance, Lady Evelyn's sleeping drops in Alistair's untouched brandy snifter look damning. Yet a torn "
-        "$400,000 Charity Trust ledger page, a crushed cardiac tonic phial smelling of bitter almonds, and storm-muddy "
-        "tracks on the veranda point to Dr. Arthur Bell and a darker conspiracy: The Chronos Syndicate!";
+        "$400,000 Charity Trust ledger page stamped with the Obsidian Hourglass seal, a crushed cardiac tonic phial, "
+        "and storm-muddy tracks on the veranda point to Dr. Arthur Bell and a darker conspiracy!";
 
     // Timeline
     m_timeline.push_back({"11:00 PM", "Vincent Croft argues loudly over shipping quotas and leaves dry via the front portico."});
@@ -94,7 +94,7 @@ void CaseFile::setupCase1() {
 
     // Evidence
     Evidence e1("E01", "Torn Charity Ledger Page", EvidenceCategory::DOCUMENT, EvidenceRelevance::SUPPORTING_PROOF,
-        "Alistair circled a $400,000 embezzlement discrepancy in Dr. Bell's Sterling Charity Trust (Meridian Clinic).",
+        "Alistair circled a $400,000 embezzlement discrepancy in Dr. Bell's Sterling Charity Trust—bearing a faint crimson Obsidian Hourglass watermark.",
         "Study Desk (Master Study)", false, false);
 
     Evidence e2("E02", "Muddy Footprints & Stethoscope Cap ('A.B.')", EvidenceCategory::PHYSICAL, EvidenceRelevance::CRITICAL_KEY,
@@ -155,8 +155,8 @@ void CaseFile::setupCase1() {
         "Alistair was my closest patron and Chairman of the Sterling Charity Trust.",
         true,
         "Dr. Bell freezes mid-sentence, spectacles slipping from his fingers: 'You smelled bitter almonds in the BRANDY, Doctor?! Impossible—our Forensic Assay (E07) proves the brandy holds ZERO cyanide! Only Evelyn's mild sleeping drops! The Potassium Cyanide was ONLY inside the tonic capsule YOU prescribed!'",
-        "Bell's composed mask collapses into panic: 'Alistair discovered the $400,000 Meridian Clinic transfers for the Chronos Syndicate! I swapped his 11:30 PM tonic capsule, slipped across the muddy terrace at 11:35 PM to retrieve the bottle—and thought Evelyn's brandy would take the blame! Curse that assay!'",
-        "Guilty: Swapped Alistair's 11:30 PM cardiac tonic capsule with Potassium Cyanide to silence the $400,000 Chronos Syndicate audit.");
+        "Bell's composed mask collapses into panic: 'Alistair discovered the $400,000 Meridian Clinic transfers for the Obsidian Hourglass Syndicate! I swapped his 11:30 PM tonic capsule, slipped across the muddy terrace at 11:35 PM to retrieve the bottle—and thought Evelyn's brandy would take the blame! Curse that assay!'",
+        "Guilty: Swapped Alistair's 11:30 PM cardiac tonic capsule with Potassium Cyanide to silence the $400,000 Obsidian Hourglass audit.");
     bell->addTopic("alibi", "I arrived at 11:45 PM up the dry gravel drive and immediately diagnosed cyanide in his brandy snifter.");
     bell->addTopic("motive", "Thirty years of medical service at the Meridian Clinic—why would I harm my greatest patron?");
     bell->addContradiction("assay", "Tragic! The moment I sniffed that brandy snifter, I smelled bitter almonds—classic cyanide poisoning in his drink!",
@@ -299,7 +299,7 @@ void CaseFile::setupCase2() {
         "Sliding Door Track (Compartment 4-A)", true, false);
 
     Evidence e3("E03", "Torn Embezzlement Audit Letter", EvidenceCategory::DOCUMENT, EvidenceRelevance::SUPPORTING_PROOF,
-        "A letter from Sterling demanding Gray surrender to Scotland Yard at Glenridge for £60,000 theft.",
+        "A letter from Sterling demanding Gray surrender at Glenridge for £60,000 transferred to Obsidian Hourglass shell firms.",
         "Leather Briefcase (Compartment 4-A)", false, false);
 
     Evidence e4("E04", "Dr. Finch's Sealed Ampoules", EvidenceCategory::FORENSIC, EvidenceRelevance::SUPPORTING_PROOF,
@@ -511,7 +511,7 @@ void CaseFile::setupCase3() {
         "Greatcoat Pocket (Foyer)", false, false);
 
     Evidence e5("E05", "Solicitor's Disinheritance Draft", EvidenceCategory::DOCUMENT, EvidenceRelevance::SUPPORTING_PROOF,
-        "A draft revoking Cornelius's apprenticeship, estate inheritance, and patent rights effective Monday morning.",
+        "A draft revoking Cornelius's patent rights—pinned beside a crimson Obsidian Hourglass demand for Thorne's decoder blueprint.",
         "Writing Bureau (Foyer)", false, false);
 
     Evidence e6("E06", "Miriam's Skeleton Pick Key", EvidenceCategory::PHYSICAL, EvidenceRelevance::DECEPTIVE_RED_HERRING,

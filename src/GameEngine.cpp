@@ -186,7 +186,7 @@ void GameEngine::browseCaseFiles() {
     UI::printHeader("SCOTLAND YARD CASE ARCHIVES");
 
     std::cout << UI::Color::BOLD << "CASE FILE #1: THE POISONED GLASS OF STERLING MANOR" << UI::Color::RESET << "\n";
-    std::cout << "  Category: Manor Homicide / Poisoned Tonic & Chronos Conspiracy\n";
+    std::cout << "  Category: Manor Homicide / Poisoned Tonic & Obsidian Hourglass Syndicate\n";
     std::cout << "  Synopsis: Lord Alistair Sterling collapses behind locked doors during a storm.\n"
               << "            A torn $400,000 Charity ledger, untouched brandy, and crushed tonic phial expose the truth.\n";
     UI::printDivider();
@@ -288,13 +288,13 @@ void GameEngine::displayHubHeader() const {
             break;
         }
     }
-    std::string guidedObj = "[1] Search Crime Scenes for physical clues (" + std::to_string(discEv) + " discovered)";
+    std::string guidedObj = "[ACT I] [1] Search Crime Scenes for physical clues (" + std::to_string(discEv) + " discovered)";
     if (anyAlibiBroken && m_activeCase->getClueBoard().getUnlockedDeductionCount() > 0) {
-        guidedObj = "[9] Submit Final Accusation to Magistrate (Alibi shattered & Deductions linked!)";
+        guidedObj = "[ACT IV] [9] Submit Final Accusation to Magistrate (Alibi shattered & Deductions linked!)";
     } else if (anyAlibiBroken) {
-        guidedObj = "[3] Link Clue Pairs on the Clue Board (or [9] Accuse the Culprit!)";
+        guidedObj = "[ACT III] [3] Link Clue Pairs on the Clue Board (or [9] Accuse the Culprit!)";
     } else if (discEv >= 3) {
-        guidedObj = "[2] Interrogate Suspects & Present Forensic Proof to shatter their alibi";
+        guidedObj = "[ACT II->III] [2] Interrogate Suspects & Present Forensic Proof to shatter their alibi";
     }
     std::cout << UI::Color::BRIGHT_YELLOW << "RECOMMENDED NEXT ACTION: " << UI::Color::RESET << guidedObj << "\n";
     UI::printDivider('-', 76);

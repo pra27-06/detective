@@ -370,8 +370,33 @@ async def run_tests():
             assert btn_vis != "none", "Present Proof confirm button must appear"
             print("  [PASS] 2-step Confrontation selection preview & Case #4 verified.")
 
+            # Suite 16: Episodes 2-4 Guided 4-Act Flow & Story Arc Tracker
+            print("[SUITE 16/16] Episodes 2-4 Guided 4-Act Progression & Story Arc Tracker...")
+            await eval_js("window.gameApp.startCase(2); window.gameApp.openInvestigation();")
+            ep2_badge = await eval_js("document.getElementById('hud-act-badge').innerText")
+            assert "EP 2" in ep2_badge and "ACT 1" in ep2_badge, f"Expected EP 2 ACT 1 badge, got {ep2_badge}"
+            ep2_tabs_act1 = await eval_js("document.querySelectorAll('#scene-tabs .btn').length")
+            assert ep2_tabs_act1 == 1, f"Episode 2 Act I should hide future rooms, got {ep2_tabs_act1}"
+            await eval_js("""
+                (() => {
+                    const sc = CASE_DATA[2].scenes[0];
+                    sc.hotspots.forEach((hs, idx) => window.gameApp.examineHotspot(sc, hs, `${sc.id}_${idx}`));
+                    window.gameApp.closeModal();
+                })();
+            """)
+            cta_lbl = await eval_js("document.getElementById('btn-guided-next').innerText")
+            assert "Galley Pantry" in cta_lbl, f"Expected Act II CTA after Episode 2 Scene 1, got {cta_lbl}"
+            await eval_js("""
+                localStorage.setItem('case_closed_solved', '[1,2,3]');
+                window.gameApp.updateCampaignBadges();
+            """)
+            arc_unlocked = await eval_js("document.getElementById('btn-arc-epilogue').classList.contains('unlocked')")
+            arc_solved_1 = await eval_js("document.getElementById('arc-node-1').classList.contains('solved')")
+            assert arc_unlocked is True and arc_solved_1 is True, "Story Arc Tracker must mark solved nodes and unlock Syndicate Finale"
+            print("  [PASS] Episodes 2-4 guided 4-Act spine & Story Arc Tracker verified.")
+
             assert len(console_errors) == 0, f"Found console errors: {console_errors}"
-            print("\n>> ALL 15 AUTOMATED WEB TEST SUITES PASSED (0 FAILURES, 0 CONSOLE ERRORS)")
+            print("\n>> ALL 16 AUTOMATED WEB TEST SUITES PASSED (0 FAILURES, 0 CONSOLE ERRORS)")
 
             listener.cancel()
     finally:

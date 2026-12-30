@@ -1043,7 +1043,7 @@ void VNEngine::render(HDC hdc) {
 
             m_renderer->drawText("SELECT CRIMINAL CASE DOSSIER", m_windowWidth / 2, 55, 32.0f,
                                  Gdiplus::Color(255, 255, 220, 100), true, Gdiplus::StringAlignmentCenter);
-            m_renderer->drawText("Four full mystery episodes across Victorian London, the Midnight Express & Heritage Vaults",
+            m_renderer->drawText("The Obsidian Hourglass Chronicles • Four Connected Mysteries Across Victorian London & Europe",
                                  m_windowWidth / 2, 100, 14.0f, Gdiplus::Color(255, 190, 210, 235), false, Gdiplus::StringAlignmentCenter);
 
             struct CaseDesc { std::string tag, sub, thumb; };
@@ -1127,13 +1127,14 @@ void VNEngine::render(HDC hdc) {
                     break;
                 }
             }
-            std::string nextGuide = "Objective: Search pulsing golden hotspots across rooms (" + std::to_string(discCount) + " clues found)";
+            std::string actTag = "[ACT I] ";
+            std::string nextGuide = actTag + "Objective: Search pulsing golden hotspots across rooms (" + std::to_string(discCount) + " clues found)";
             if (anyAlibiBroken && m_activeCase->getClueBoard().getUnlockedDeductionCount() > 0) {
-                nextGuide = "Objective: Enter 'Accuse!' (High Magistrate) to deliver the Final Verdict!";
+                nextGuide = "[ACT IV] Objective: Enter 'Accuse!' (High Magistrate) to deliver the Final Verdict!";
             } else if (anyAlibiBroken) {
-                nextGuide = "Objective: Link evidence on 'Clue Board', then click 'Accuse!' for Final Verdict!";
+                nextGuide = "[ACT III] Objective: Link evidence on 'Clue Board', then click 'Accuse!' for Final Verdict!";
             } else if (discCount >= 3) {
-                nextGuide = "Objective: Open 'Interrogate' and expose the killer's lie with Forensic Proof!";
+                nextGuide = "[ACT II->III] Objective: Open 'Interrogate' and expose the killer's lie with Forensic Proof!";
             }
             Gdiplus::SolidBrush guideBg(Gdiplus::Color(220, 12, 18, 30));
             m_renderer->getGraphics()->FillRectangle(&guideBg, 305, m_windowHeight - 52, m_windowWidth - 480, 36);

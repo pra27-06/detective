@@ -352,8 +352,31 @@ const CASE_DATA = {
     culpritId: "S02", // Dr. Arthur Bell
     decisiveEvidenceId: "E07", // Forensic Lab Chemical Report (or E02 / E04)
     motiveKeyword: "EMBEZZLEMENT",
-    solution: "Dr. Arthur Bell—the trusted family physician—was laundering $400,000 from the Sterling Charity Trust for the shadowy Chronos Syndicate. When Lord Alistair discovered the audit discrepancy (E01), Bell swapped Alistair's nightly 11:30 PM cardiac tonic capsule (E04) with slow-dissolving Potassium Cyanide, snuck across the storm-muddy terrace at 11:35 PM (dropping his 'A.B.' stethoscope cap, E02), and arrived bone-dry at 11:45 PM to declare 'heart failure.' Lady Evelyn's midnight visit and sleep drops in the brandy (E03, E06) were a mere diversion—she wanted blackmail letters, never murder!",
+    solution: "Dr. Arthur Bell—the trusted family physician—was laundering $400,000 from the Sterling Charity Trust for the shadowy Obsidian Hourglass Syndicate. When Lord Alistair discovered the audit discrepancy (E01), Bell swapped Alistair's nightly 11:30 PM cardiac tonic capsule (E04) with slow-dissolving Potassium Cyanide, snuck across the storm-muddy terrace at 11:35 PM (dropping his 'A.B.' stethoscope cap, E02), and arrived bone-dry at 11:45 PM to declare 'heart failure.' Lady Evelyn's midnight visit and sleep drops in the brandy (E03, E06) were a mere diversion—she wanted blackmail letters, never murder!",
     ambience: "rain",
+    flow: {
+      act1Clues: ['E01', 'E03', 'E04'],
+      act2Clues: ['E05', 'E06'],
+      act3SceneClues: ['E02'],
+      labClues: ['E03', 'E04'],
+      labTargetName: 'Brandy & Tonic Phial',
+      scene2Label: 'the Parlour',
+      scene3Label: 'Storm-Muddy Terrace',
+      redHerringId: 'S01',
+      redHerringIdx: 0,
+      redHerringName: 'Lady Evelyn',
+      redHerringProofHint: 'Present E05 or E06',
+      culpritIdx: 1,
+      culpritName: 'Dr. Arthur Bell',
+      culpritProofHint: 'Present E07 Lab Report or E02 Cap',
+      timelineHint: 'T5',
+      act2Title: 'SECRETS IN THE ASH',
+      act2Quote: '"Why would someone drug a dying man twice?"',
+      act3Title: 'CRACKS IN THE PORCELAIN',
+      act3Quote: '"Peel away the small sins, and the murderer stands naked."',
+      act4Title: 'THE VERDICT',
+      act4Quote: '"Truth is a blade that cuts through silk and bone alike."'
+    },
     scenes: [
       {
         id: "SCENE_01",
@@ -384,7 +407,7 @@ const CASE_DATA = {
       }
     ],
     evidence: {
-      "E01": { id: "E01", name: "Torn Charity Ledger Page", cat: "DOCUMENT", rel: "MOTIVE PROOF", desc: "Alistair circled a $400,000 discrepancy in the Sterling Charity Trust—pointing straight toward whoever controls the medical funds." },
+      "E01": { id: "E01", name: "Torn Charity Ledger Page", cat: "DOCUMENT", rel: "MOTIVE PROOF", desc: "Alistair circled a $400,000 discrepancy in the Sterling Charity Trust—stamped with a faint crimson Obsidian Hourglass watermark!" },
       "E02": { id: "E02", name: "Storm Mud Tracks & 'A.B.' Cap", cat: "PHYSICAL", rel: "DECISIVE EVIDENCE", desc: "Deep mud tracks below the study terrace formed during the 11:15 PM storm, alongside Dr. Arthur Bell's silver stethoscope cap ('A.B.')." },
       "E03": { id: "E03", name: "Half-Full Brandy Snifter", cat: "PHYSICAL", rel: "CRITICAL CLUE", desc: "Left nearly untouched beside Alistair's chair. Contains a cloudy tincture—yet no lip smudge from Lord Alistair." },
       "E04": { id: "E04", name: "Crushed Cardiac Tonic Phial", cat: "CHEMICAL", rel: "CRITICAL PROOF", desc: "Prescribed by Dr. A. Bell for Alistair's 11:30 PM nightly dose. Smells sharply of bitter almonds inside the crushed capsule shards." },
@@ -435,7 +458,7 @@ const CASE_DATA = {
         motive: "Alistair was my closest patient and patron of the Sterling Charity Trust.",
         greeting: "A tragic cardiovascular failure, Detective. No need to torment a grieving household.",
         tell: "Polishes spectacles slowly to hide trembling hands; left cuff damp beneath coat.",
-        secret: "Bell laundered $400,000 from the Sterling Charity Trust for the Chronos Syndicate and swapped Alistair's 11:30 PM heart tonic capsule with lethal Potassium Cyanide!",
+        secret: "Bell laundered $400,000 from the Sterling Charity Trust for the Obsidian Hourglass Syndicate and swapped Alistair's 11:30 PM heart tonic capsule with lethal Potassium Cyanide!",
         isCulprit: true,
         testimonies: [
           {
@@ -533,8 +556,31 @@ const CASE_DATA = {
     culpritId: "S01", // Julian Gray
     decisiveEvidenceId: "E02", // Torn Gold Eagle Cufflink
     motiveKeyword: "EMBEZZLEMENT",
-    solution: "Personal secretary Julian Gray embezzled £60,000 from Sterling to fund syndicate shell firms. Knowing Sterling was having inspectors arrest him at Glenridge, Gray impersonated Sterling wearing antique eagle cufflinks, received the tea tray from Conductor Morris at 11:40 PM, and poisoned the cup.",
+    solution: "Personal secretary Julian Gray embezzled £60,000 from Sterling to fund Obsidian Hourglass shell firms. Knowing Sterling was having inspectors arrest him at Glenridge, Gray impersonated Sterling wearing antique eagle cufflinks, received the tea tray from Conductor Morris at 11:40 PM, and poisoned the cup.",
     ambience: "rain",
+    flow: {
+      act1Clues: ['E01', 'E02', 'E07'],
+      act2Clues: ['E08', 'E06'],
+      act3SceneClues: ['E03', 'E04', 'E09'],
+      labClues: ['E01', 'E06'],
+      labTargetName: 'Chamomile Teacup (E01)',
+      scene2Label: 'the Galley Pantry',
+      scene3Label: 'Club Car & Secretary Desk',
+      redHerringId: 'S03',
+      redHerringIdx: 2,
+      redHerringName: 'Dr. Alistair Finch',
+      redHerringProofHint: 'Present E04 Sealed Ampoules',
+      culpritIdx: 0,
+      culpritName: 'Julian Gray',
+      culpritProofHint: 'Present E02 Gold Eagle Cufflink',
+      timelineHint: 'T4',
+      act2Title: 'BLOOD ON THE RAILS',
+      act2Quote: '"Zero stops until Glenridge—yet the corridor saw a ghost at 11:40."',
+      act3Title: 'SILK & CYANIDE',
+      act3Quote: '"A bare cufflink buttonhole speaks louder than a secretary\'s tears."',
+      act4Title: 'FINAL STATION',
+      act4Quote: '"Next stop: Glenridge Police Platform."'
+    },
     scenes: [
       {
         id: "SCENE_01",
@@ -586,6 +632,20 @@ const CASE_DATA = {
         tell: "Left shirt cuff hangs loose with a frayed buttonhole; avoids eye contact when tea is mentioned.",
         secret: "Gray had transferred £60,000 of Sterling's railway bonds into Obsidian Hourglass accounts in Zurich.",
         isCulprit: true,
+        testimonies: [
+          {
+            text: "I retired to Compartment 4-C at 11:30 PM to sleep and never once stepped into the corridor!",
+            pressText: "Gray fidgets with his bare left sleeve: 'I was exhausted after tallying freight manifests—ask anyone in Carriage #4!'",
+            pressExpr: "nervous",
+            contradictionEvIds: ["E02"]
+          },
+          {
+            text: "Why would I harm my benefactor? Our financial accounts were spotless!",
+            pressText: "Gray's voice tightens: 'Mr. Sterling and I had total mutual trust—zero disagreements!'",
+            pressExpr: "angry",
+            contradictionEvIds: ["E03"]
+          }
+        ],
         contradictions: {
           "E02": {
             isDecisive: true, cutIn: "OBJECTION!", title: "Torn Gold Eagle Cufflink", expr: "broken", points: 50, heartRate: 168,
@@ -610,6 +670,16 @@ const CASE_DATA = {
         tell: "Calm, poised posture; keeps her signed bar receipts folded neatly in her clutch.",
         secret: "Nora warned others against dealing with Obsidian Hourglass antiquities brokers.",
         isCulprit: false,
+        testimonies: [
+          {
+            text: "I stayed in the Club Car lounge from 11:15 PM until the emergency whistle sounded.",
+            pressText: "Nora produces her signed bar receipts: 'Ask the steward—commercial rivalry is fought in Chancery Court, not with poison.'",
+            pressExpr: "neutral"
+          }
+        ],
+        contradictions: {
+          "E03": { isDecisive: true, cutIn: "HOLD IT!", title: "Audit Letter Cleared", expr: "thoughtful", points: 35, heartRate: 118, res: "Nora smiles coolly: 'My dispute was strictly corporate, handled by attorneys—I wasn't the one stealing £60,000 from him.'" }
+        },
         contradiction: { evId: "E03", res: "Nora smiles coolly: 'My dispute was strictly corporate, handled by attorneys—I wasn't the one stealing £60,000 from him.'" }
       },
       {
@@ -619,8 +689,19 @@ const CASE_DATA = {
         motive: "Sterling sued my hospital board years ago, but that was settled.",
         greeting: "I attempted resuscitation, Detective, but cyanide arrests cellular life in seconds.",
         tell: "Steady hands; carries an untouched medical satchel with intact manufacturer wax seals.",
-        secret: "Dr. Finch was once pressured by the syndicate to supply unlisted strychnine, but refused.",
+        secret: "Dr. Finch was once pressured by the Obsidian Hourglass to supply unlisted poison, but refused.",
         isCulprit: false,
+        testimonies: [
+          {
+            text: "I remained inside Compartment 4-D all night—and none of my medical drugs left my satchel!",
+            pressText: "Dr. Finch adjusts his collar: 'Feel free to inspect my travelling satchel, Detective. Every Edinburgh wax seal is intact.'",
+            pressExpr: "worried",
+            contradictionEvIds: ["E04"]
+          }
+        ],
+        contradictions: {
+          "E04": { isDecisive: true, cutIn: "HOLD IT!", title: "Sealed Medical Ampoules", expr: "surprised", points: 35, heartRate: 114, res: "Dr. Finch opens his satchel cleanly: 'Every single ampoule wax seal is unbroken from Edinburgh! My medicine was not used—meaning the killer brought poison aboard in secret!'" }
+        },
         contradiction: { evId: "E04", res: "Dr. Finch displays his satchel: 'Every single ampoule wax seal is unbroken from Edinburgh! My medicine was not used.'" }
       },
       {
@@ -660,8 +741,31 @@ const CASE_DATA = {
     culpritId: "S01", // Cornelius Thorne
     decisiveEvidenceId: "E02", // Ballpoint Signature on Note
     motiveKeyword: "PATENT",
-    solution: "Nephew Cornelius Thorne was being disinherited. He shot his uncle at 8:15 PM, typed a suicide note, signed it with a modern ballpoint pen, and rigged high-tensile piano wire around the slide bolt and clock pendulum chime weight with an ice block. At 9:00 PM, while Cornelius was visible drinking in the tavern, the clock chimed, the weight dropped, and the bolt slammed shut.",
+    solution: "Nephew Cornelius Thorne was being disinherited. He shot his uncle at 8:15 PM, typed a suicide note, signed it with a modern ballpoint pen, and rigged high-tensile piano wire around the slide bolt and clock pendulum chime weight with an ice block. At 9:00 PM, while Cornelius was visible drinking in the tavern, the clock chimed, the weight dropped, and the bolt slammed shut—leaving the Obsidian Hourglass decoder blueprint stolen for his gambling syndicate creditors.",
     ambience: "clock",
+    flow: {
+      act1Clues: ['E01', 'E02', 'E09'],
+      act2Clues: ['E03', 'E04'],
+      act3SceneClues: ['E05', 'E08'],
+      labClues: ['E02', 'E01'],
+      labTargetName: 'Forged Suicide Note (E02)',
+      scene2Label: 'the Grandfather Clock',
+      scene3Label: 'Manor Parlor & Safe',
+      redHerringId: 'S02',
+      redHerringIdx: 1,
+      redHerringName: 'Miriam Black',
+      redHerringProofHint: 'Present E08 Omnibus Ticket',
+      culpritIdx: 0,
+      culpritName: 'Cornelius Thorne',
+      culpritProofHint: 'Present E02 Note or E01 Bolt',
+      timelineHint: 'T5',
+      act2Title: 'WHEELS WITHIN WHEELS',
+      act2Quote: '"When an alibi depends on a chime, check what pulled the weight."',
+      act3Title: 'THE NINE O\'CLOCK CHIME',
+      act3Quote: '"Every locked room hides an accomplice made of brass and ice."',
+      act4Title: 'PENDULUM OF TRUTH',
+      act4Quote: '"Modern ballpoint ink cannot forge an antiquarian\'s hand."'
+    },
     scenes: [
       {
         id: "SCENE_01",
@@ -711,6 +815,20 @@ const CASE_DATA = {
         tell: "Keeps checking his wristwatch; modern blue ballpoint pen clipped inside coat pocket.",
         secret: "Cornelius promised the syndicate his uncle's decoder blueprint in exchange for cancelling his gambling markers.",
         isCulprit: true,
+        testimonies: [
+          {
+            text: "Uncle Thaddeus bolted his study from the inside and left a signed farewell note on his desk!",
+            pressText: "Cornelius glances down at his coat pocket: 'Everyone knows he wrote his own farewell—why would anyone forge a signature?'",
+            pressExpr: "nervous",
+            contradictionEvIds: ["E02"]
+          },
+          {
+            text: "I was drinking at the Black Bull Tavern from 8:30 PM to 9:45 PM when the fatal lock engaged!",
+            pressText: "His jaw locks: 'Ten witnesses saw my pint glass on the bar! You cannot put me inside a bolted tower room at 9:00 PM!'",
+            pressExpr: "angry",
+            contradictionEvIds: ["E01"]
+          }
+        ],
         contradictions: {
           "E02": {
             isDecisive: true, cutIn: "OBJECTION!", title: "Ballpoint-Signed Suicide Note", expr: "broken", points: 50, heartRate: 164,
@@ -733,8 +851,19 @@ const CASE_DATA = {
         motive: "We had royalties disputes, but dead men don't sign royalty checks.",
         greeting: "A slide bolt is child's play, Detective, but it can only be thrown from inside without a mechanism.",
         tell: "Hands calloused from locksmithing; keeps her stamped omnibus ticket handy.",
-        secret: "Miriam knew Thaddeus was terrified someone was tracking his astronomical decoder blueprints.",
+        secret: "Miriam knew Thaddeus was terrified the Obsidian Hourglass was tracking his astronomical decoder blueprints.",
         isCulprit: false,
+        testimonies: [
+          {
+            text: "I left Thorne Manor right after 8:15 PM—nobody could mistake my 8:30 PM omnibus departure!",
+            pressText: "Miriam taps her stamped ticket firmly: 'Check the turnpike timestamp if you doubt a locksmith's word.'",
+            pressExpr: "annoyed",
+            contradictionEvIds: ["E08"]
+          }
+        ],
+        contradictions: {
+          "E08": { isDecisive: true, cutIn: "HOLD IT!", title: "Omnibus Ticket Stub", expr: "thoughtful", points: 35, heartRate: 112, res: "Miriam presents her stamped fare: 'The omnibus conductor punched my ticket at 8:30 PM—thirty minutes before the 9:00 PM clock chime locked the room! Look at the clock mechanism instead!'" }
+        },
         contradiction: { evId: "E08", res: "Miriam presents her ticket: 'The omnibus driver stamped my fare at 8:30 PM—before the 9:00 PM locked-room shot!'" }
       },
       {
@@ -775,6 +904,29 @@ const CASE_DATA = {
     motiveKeyword: "DEBT",
     solution: "Night Guard Marcus Cruz owed £25,000 in gambling debts to the Obsidian Hourglass syndicate due at dawn. Cruz severed the fiber optic sensor, flipped the basement breaker at 1:14 AM, and dissolved the vault adhesive with stolen mineral spirits. To fake an alibi, he used Curator Vance's stolen spare badge at the North Wing reader at 1:15 AM—only three minutes after swiping the locked basement substation!",
     ambience: "clock",
+    flow: {
+      act1Clues: ['E01', 'E02', 'E06'],
+      act2Clues: ['E03', 'E04', 'E08'],
+      act3SceneClues: ['E05', 'E09', 'E07'],
+      labClues: ['E01', 'E04'],
+      labTargetName: 'Cut Fiber Optic Cable (E01)',
+      scene2Label: 'the Basement Substation',
+      scene3Label: 'Guard Locker Room',
+      redHerringId: 'S01',
+      redHerringIdx: 0,
+      redHerringName: 'Curator Arthur Vance',
+      redHerringProofHint: 'Present E03 Access Log Tape',
+      culpritIdx: 1,
+      culpritName: 'Marcus Cruz',
+      culpritProofHint: 'Present E03 Server Access Tape',
+      timelineHint: 'T5',
+      act2Title: 'FOUR MINUTES OF DARKNESS',
+      act2Quote: '"No door was forced—so the thief held a museum keycard."',
+      act3Title: 'THE IMPOSSIBLE SPRINT',
+      act3Quote: '"A server clock never forgets who stood at the breaker."',
+      act4Title: 'THE OBSIDIAN RECKONING',
+      act4Quote: '"Four cases. One crimson seal. Tonight the syndicate falls."'
+    },
     scenes: [
       {
         id: "SCENE_01",
@@ -828,6 +980,17 @@ const CASE_DATA = {
         tell: "Adjusts spectacles nervously; third-floor office telemetry verifies he never left.",
         secret: "Vance noticed his spare backup keycard had been lifted from his unlocked desk drawer yesterday.",
         isCulprit: false,
+        testimonies: [
+          {
+            text: "I locked myself inside my third-floor office at 11:30 PM—nobody saw me near the basement!",
+            pressText: "Vance wipes his brow: 'My third-floor office door was bolted from within—yet somehow my spare badge key seems missing!'",
+            pressExpr: "worried",
+            contradictionEvIds: ["E03"]
+          }
+        ],
+        contradictions: {
+          "E03": { isDecisive: true, cutIn: "HOLD IT!", title: "Stolen Spare Keycard Exposed", expr: "surprised", points: 35, heartRate: 126, res: "Vance checks his drawer in horror: 'My spare keycard IS gone! Someone lifted it from my desk and swiped both the Basement at 1:12 AM and North Wing at 1:15 AM to fake an alibi!'" }
+        },
         contradiction: { evId: "E03", res: "Vance checks his drawer in horror: 'My spare keycard! Someone stole it and swiped it in the basement and North Wing to frame me!'" }
       },
       {
@@ -839,6 +1002,20 @@ const CASE_DATA = {
         tell: "Mud flecks on trouser cuffs; avoids looking toward Locker #4.",
         secret: "The Obsidian Hourglass threatened Cruz's life over £25,000 in gambling markers unless he stole the sapphire cipher.",
         isCulprit: true,
+        testimonies: [
+          {
+            text: "I was patrolling upstairs in the North Wing between 1:10 and 1:20 AM—my badge swipe proves it!",
+            pressText: "Cruz shifts his boots defensively: 'Server logs don't lie, Inspector! Look at my 1:15 AM North Wing timestamp!'",
+            pressExpr: "angry",
+            contradictionEvIds: ["E03", "E02"]
+          },
+          {
+            text: "An honest guard wouldn't know the first thing about black-market sapphire ciphers or Obsidian Hourglass debts!",
+            pressText: "Cruz glares toward Locker #4: 'Leave my personal locker out of this! I work double shifts for honest pay!'",
+            pressExpr: "nervous",
+            contradictionEvIds: ["E05"]
+          }
+        ],
         contradictions: {
           "E03": {
             isDecisive: true, cutIn: "OBJECTION!", title: "Electronic Access Log Tape", expr: "broken", points: 50, heartRate: 170,
@@ -1413,16 +1590,30 @@ class WebGameApp {
       menuBadge.innerText = `Campaign Progress: ${solvedCases.length} / 4 Cases Mastered`;
     }
     for (let i = 1; i <= 4; i++) {
+      const isSolved = solvedCases.includes(i);
       const b = document.getElementById(`case-badge-${i}`);
       if (b) {
-        if (solvedCases.includes(i)) {
+        if (isSolved) {
           b.innerText = '✓ SOLVED • RANK S';
           b.classList.add('solved');
         } else {
           b.classList.remove('solved');
-          b.innerText = i === 1 ? 'START HERE' : (i === 4 ? 'BONUS ARCHIVE' : 'UNSOLVED');
+          b.innerText = i === 1 ? 'START HERE' : (i === 4 ? 'FINALE' : 'UNSOLVED');
         }
       }
+      const arcNode = document.getElementById(`arc-node-${i}`);
+      if (arcNode) arcNode.classList.toggle('solved', isSolved);
+      const arcLine = document.getElementById(`arc-line-${i}`);
+      if (arcLine) arcLine.classList.toggle('active', isSolved);
+    }
+    const arcLabel = document.getElementById('arc-progress-label');
+    if (arcLabel) arcLabel.innerText = `${solvedCases.length} / 4 Cases Closed`;
+    const epBtn = document.getElementById('btn-arc-epilogue');
+    if (epBtn) {
+      const unlocked = solvedCases.length >= 3;
+      epBtn.disabled = !unlocked;
+      epBtn.classList.toggle('unlocked', unlocked);
+      epBtn.onclick = unlocked ? () => this.openEpilogue() : null;
     }
   }
 
@@ -1511,45 +1702,60 @@ class WebGameApp {
   getCurrentObjectiveText() {
     const curCase = CASE_DATA[this.state.caseNum];
     const disc = this.state.discoveredEvidence;
-    const totalEv = Object.keys(curCase.evidence).length;
+    const flow = curCase ? curCase.flow : null;
+    if (!flow) return 'Inspect Crime Scene Hotspots';
 
-    if (this.state.caseNum === 1) {
-      const b = this.state.beat;
-      if (b === 'study_inspect') {
-        const have = ['E01', 'E03', 'E04'].filter(id => disc.has(id)).length;
-        return have < 3 ? `Examine the Study Desk, Brandy & Wastebasket (${have}/3)` : `Study Clues Secured — Head to the Drawing Room Parlour →`;
-      }
-      if (b === 'parlour_inspect') {
-        const have = ['E05', 'E06'].filter(id => disc.has(id)).length;
-        return have < 2 ? `Search the Parlour Fireplace & Bar Cart (${have}/2)` : `Analyze the Brandy (E03) & Tonic Phial (E04) in the Forensic Lab →`;
-      }
-      if (b === 'lab_test') {
-        return disc.has('E07') ? `Lab Results In! Check the Storm-Muddy Terrace →` : `Test Brandy (E03) & Tonic Phial (E04) in the Forensic Lab`;
-      }
-      if (b === 'terrace_inspect') {
-        return disc.has('E02') ? `Terrace Prints Logged! Connect Facts on the Clue Board →` : `Inspect the Storm-Muddy Path on the Terrace (0/1)`;
-      }
-      if (b === 'clueboard') {
-        return this.state.unlockedDeductions.size >= 1 ? `Theory Formed! Cross-Examine Lady Evelyn in Interrogation →` : `Connect two clues on the Clue Board to form your theory`;
-      }
-      if (b === 'interrogate_evelyn') {
-        return this.state.brokenAlibis.has('S01') ? `Evelyn Cleared! Reconstruct the Storm Timeline →` : `Press & Expose Lady Evelyn's Secret (Present E05 or E06)`;
-      }
-      if (b === 'timeline') {
-        return disc.has('E08') ? `Timeline Locked! Expose Dr. Arthur Bell in Interrogation →` : `Analyze Timestamp T5 on the Crime Timeline to shatter Bell's story`;
-      }
-      if (b === 'interrogate_bell') {
-        return this.state.brokenAlibis.has('S02') ? `Dr. Bell Shattered! Enter High Magistrate's Court →` : `Expose Dr. Bell's Lie (Present E07 Lab Report or E02 'A.B.' Cap)`;
-      }
-      return `Deliver Final Verdict in Court!`;
+    let b = this.state.beat;
+    if (b === 'interrogate_evelyn') b = 'interrogate_redherring';
+    if (b === 'interrogate_bell') b = 'interrogate_culprit';
+
+    if (b === 'study_inspect') {
+      const have = flow.act1Clues.filter(id => disc.has(id)).length;
+      const scName = curCase.scenes[0]?.name || 'Scene 1';
+      return have < flow.act1Clues.length
+        ? `Examine ${scName} Hotspots (${have}/${flow.act1Clues.length})`
+        : `Scene Clues Secured — Move to ${flow.scene2Label} →`;
     }
-
-    // Guided progression for Cases 2, 3, and 4
-    const culpritBroken = this.state.brokenAlibis.has(curCase.culpritId);
-    if (disc.size < 3) return `Examine Crime Scene Hotspots (${disc.size}/${totalEv} Clues Found)`;
-    if (!culpritBroken) return `Cross-Examine Suspects & Shatter the Culprit's Alibi`;
-    if (this.state.unlockedDeductions.size === 0) return `Synthesize Deductions on the Clue Board or Enter Court`;
-    return `Submit Final Indictment in the High Magistrate's Courtroom!`;
+    if (b === 'parlour_inspect') {
+      const have = flow.act2Clues.filter(id => disc.has(id)).length;
+      return have < flow.act2Clues.length
+        ? `Search ${flow.scene2Label} (${have}/${flow.act2Clues.length})`
+        : `Analyze ${flow.labTargetName} in the Forensic Lab →`;
+    }
+    if (b === 'lab_test') {
+      const labDone = (this.state.caseNum === 1) ? disc.has('E07') : this.state.unlockedScenes.has('SCENE_03');
+      return labDone
+        ? `Assay Complete! Search ${flow.scene3Label} →`
+        : `Test ${flow.labTargetName} in the Forensic Lab`;
+    }
+    if (b === 'terrace_inspect') {
+      const have = flow.act3SceneClues.filter(id => disc.has(id)).length;
+      return have < flow.act3SceneClues.length
+        ? `Investigate ${flow.scene3Label} (${have}/${flow.act3SceneClues.length})`
+        : `All Room Evidence Logged! Connect Facts on Clue Board →`;
+    }
+    if (b === 'clueboard') {
+      return this.state.unlockedDeductions.size >= 1
+        ? `Theory Formed! Cross-Examine ${flow.redHerringName} →`
+        : `Connect two clues on the Clue Board to form your theory`;
+    }
+    if (b === 'interrogate_redherring') {
+      return this.state.brokenAlibis.has(flow.redHerringId)
+        ? `${flow.redHerringName} Cleared! Reconstruct the Crime Timeline →`
+        : `Press & Clear ${flow.redHerringName} (${flow.redHerringProofHint})`;
+    }
+    if (b === 'timeline') {
+      const timeDone = (this.state.caseNum === 1) ? disc.has('E08') : (this.state.timelineDiscovered.size > 0);
+      return timeDone
+        ? `Timeline Locked! Expose ${flow.culpritName} in Interrogation →`
+        : `Pinpoint Timestamp ${flow.timelineHint} on the Crime Timeline`;
+    }
+    if (b === 'interrogate_culprit') {
+      return this.state.brokenAlibis.has(curCase.culpritId)
+        ? `${flow.culpritName} Shattered! Enter High Magistrate's Court →`
+        : `Expose ${flow.culpritName}'s Lie (${flow.culpritProofHint})`;
+    }
+    return `Deliver Final Verdict in Court!`;
   }
 
   renderGuidedHUD() {
@@ -1565,7 +1771,7 @@ class WebGameApp {
     const dFree = document.getElementById('btn-drawer-freemode');
 
     const obj = this.getCurrentObjectiveText();
-    if (actBadge) actBadge.innerText = `ACT ${this.state.act}`;
+    if (actBadge) actBadge.innerText = `EP ${this.state.caseNum} • ACT ${this.state.act}`;
     if (objText) objText.innerText = obj;
     if (dObj) dObj.innerText = obj;
     if (dEv) dEv.innerText = `${this.state.discoveredEvidence.size} / ${Object.keys(curCase.evidence).length}`;
@@ -1597,33 +1803,54 @@ class WebGameApp {
     guidedBtn.onclick = null;
 
     const disc = this.state.discoveredEvidence;
-    if (this.state.caseNum === 1 && !this.state.freeMode) {
-      const b = this.state.beat;
-      if (b === 'study_inspect' && ['E01', 'E03', 'E04'].every(id => disc.has(id))) {
-        this.setGuidedCTA('Move to the Parlour →', () => this.advanceEpisode1ToParlour());
-      } else if (b === 'parlour_inspect' && disc.has('E05') && disc.has('E06')) {
+    const flow = curCase.flow;
+    if (flow && !this.state.freeMode) {
+      let b = this.state.beat;
+      if (b === 'interrogate_evelyn') b = 'interrogate_redherring';
+      if (b === 'interrogate_bell') b = 'interrogate_culprit';
+
+      const labDone = (this.state.caseNum === 1) ? disc.has('E07') : this.state.unlockedScenes.has('SCENE_03');
+      const timeDone = (this.state.caseNum === 1) ? disc.has('E08') : (this.state.timelineDiscovered.size > 0);
+
+      if (b === 'study_inspect' && flow.act1Clues.every(id => disc.has(id))) {
+        this.setGuidedCTA(`Move to ${flow.scene2Label} →`, () => this.advanceToAct2());
+      } else if (b === 'parlour_inspect' && flow.act2Clues.every(id => disc.has(id))) {
         this.state.unlockedTools.add('lab');
-        this.setGuidedCTA('⚡ Analyze Brandy & Tonic in Lab →', () => { this.state.beat = 'lab_test'; this.openForensicLab(); });
-      } else if (b === 'lab_test' && disc.has('E07')) {
+        this.setGuidedCTA(`⚡ Analyze ${flow.labTargetName} in Lab →`, () => { this.state.beat = 'lab_test'; this.openForensicLab(); });
+      } else if (b === 'lab_test' && labDone) {
         this.state.unlockedScenes.add('SCENE_03');
-        this.setGuidedCTA('🌧️ Inspect Storm-Muddy Terrace →', () => { this.state.beat = 'terrace_inspect'; this.currentSceneIdx = 2; this.openInvestigation(); });
-      } else if (b === 'terrace_inspect' && disc.has('E02')) {
+        this.setGuidedCTA(`🔍 Search ${flow.scene3Label} →`, () => { this.state.beat = 'terrace_inspect'; this.currentSceneIdx = 2; this.openInvestigation(); });
+      } else if (b === 'terrace_inspect' && flow.act3SceneClues.every(id => disc.has(id))) {
         this.state.unlockedTools.add('clueboard');
         this.setGuidedCTA('🧵 Connect Clues on Clue Board →', () => { this.state.beat = 'clueboard'; this.openClueBoard(); });
       } else if (b === 'clueboard' && this.state.unlockedDeductions.size >= 1) {
         this.state.unlockedTools.add('interrogate');
-        this.setGuidedCTA('🗣️ Confront Lady Evelyn →', () => { this.state.beat = 'interrogate_evelyn'; this.state.act = 3; this.showChapterBanner('ACT III', 'CRACKS IN THE PORCELAIN', '"Peel away the small sins, and the murderer stands naked."', () => { this.state.activeSuspect = CASE_DATA[1].suspects[0]; this.openInterrogation(); }); });
-      } else if (b === 'interrogate_evelyn' && this.state.brokenAlibis.has('S01')) {
+        this.setGuidedCTA(`🗣️ Confront ${flow.redHerringName} →`, () => {
+          this.state.beat = 'interrogate_redherring';
+          this.state.act = 3;
+          this.showChapterBanner(`EPISODE ${this.state.caseNum} • ACT III`, flow.act3Title, flow.act3Quote, () => {
+            this.state.activeSuspect = curCase.suspects[flow.redHerringIdx];
+            this.openInterrogation();
+          });
+        });
+      } else if (b === 'interrogate_redherring' && this.state.brokenAlibis.has(flow.redHerringId)) {
         this.state.unlockedTools.add('timeline');
-        this.setGuidedCTA('⏳ Reconstruct Storm Timeline →', () => { this.state.beat = 'timeline'; this.openTimeline(); });
-      } else if (b === 'timeline' && disc.has('E08')) {
-        this.setGuidedCTA('⚡ Expose Dr. Arthur Bell →', () => { this.state.beat = 'interrogate_bell'; this.state.activeSuspect = CASE_DATA[1].suspects[1]; this.openInterrogation(); });
-      } else if (b === 'interrogate_bell' && this.state.brokenAlibis.has('S02')) {
+        this.setGuidedCTA('⏳ Reconstruct Crime Timeline →', () => { this.state.beat = 'timeline'; this.openTimeline(); });
+      } else if (b === 'timeline' && timeDone) {
+        this.setGuidedCTA(`⚡ Expose ${flow.culpritName} →`, () => {
+          this.state.beat = 'interrogate_culprit';
+          this.state.activeSuspect = curCase.suspects[flow.culpritIdx];
+          this.openInterrogation();
+        });
+      } else if (b === 'interrogate_culprit' && this.state.brokenAlibis.has(curCase.culpritId)) {
         this.state.unlockedTools.add('courtroom');
-        this.setGuidedCTA('⚖️ Enter Courtroom (Indict Bell!) →', () => { this.state.beat = 'courtroom'; this.state.act = 4; this.showChapterBanner('ACT IV', 'THE VERDICT', '"Truth is a blade that cuts through silk and bone alike."', () => this.openAccusation()); });
+        this.setGuidedCTA(`⚖️ Enter Courtroom (Indict ${flow.culpritName}!) →`, () => {
+          this.state.beat = 'courtroom';
+          this.state.act = 4;
+          this.showChapterBanner(`EPISODE ${this.state.caseNum} • ACT IV`, flow.act4Title, flow.act4Quote, () => this.openAccusation());
+        });
       }
     } else {
-      // Dynamic CTA for Cases 2-4
       const culpritBroken = this.state.brokenAlibis.has(curCase.culpritId);
       if (culpritBroken) {
         this.setGuidedCTA('⚖️ Enter Courtroom (Accuse!) →', () => this.openAccusation());
@@ -1641,18 +1868,37 @@ class WebGameApp {
     guidedBtn.onclick = callback;
   }
 
-  advanceEpisode1ToParlour() {
+  advanceToAct2() {
+    const curCase = CASE_DATA[this.state.caseNum];
+    const flow = curCase.flow;
     this.state.act = 2;
     this.state.beat = 'parlour_inspect';
     this.state.unlockedScenes.add('SCENE_02');
     this.state.unlockedTools.add('lab');
     this.currentSceneIdx = 1;
-    this.showChapterBanner('ACT II', 'SECRETS IN THE ASH', '"Why would someone drug a dying man twice?"', () => {
+    this.showChapterBanner(`EPISODE ${this.state.caseNum} • ACT II`, flow.act2Title, flow.act2Quote, () => {
       this.openInvestigation();
-      this.startDialogue([
-        { speaker: "Butler James Higgins", charId: "higgins", expr: "nervous", text: "Detective... please keep your voice down. At 11:25 PM I saw Lady Evelyn slip out of the Study clutching her shawl—and seconds later she burned papers in this very Parlour hearth!" },
-        { speaker: "Detective Sherlock", charId: "detective", expr: "thinking", text: "Let us inspect that fireplace grate and the sideboard bar cart right now." }
-      ]);
+      if (this.state.caseNum === 1) {
+        this.startDialogue([
+          { speaker: "Butler James Higgins", charId: "higgins", expr: "nervous", text: "Detective... please keep your voice down. At 11:25 PM I saw Lady Evelyn slip out of the Study clutching her shawl—and seconds later she burned papers in this very Parlour hearth!" },
+          { speaker: "Detective Sherlock", charId: "detective", expr: "thinking", text: "Let us inspect that fireplace grate and the sideboard bar cart right now." }
+        ]);
+      } else if (this.state.caseNum === 2) {
+        this.startDialogue([
+          { speaker: "Conductor Morris", charId: "bert", expr: "earnest", text: "The Galley Pantry is sealed since 11:38 PM, Inspector! Check the Service Clipboard—my chamomile tea left the galley completely pure!" },
+          { speaker: "Detective Sherlock", charId: "detective", expr: "thinking", text: "Then poison was slipped in at Compartment 4-A's door. Inspect the Galley records and check the teacup in our Forensic Lab!" }
+        ]);
+      } else if (this.state.caseNum === 3) {
+        this.startDialogue([
+          { speaker: "Constable Higgins", charId: "higgins", expr: "earnest", text: "Look at the eight-foot Grandfather Clock outside the Study, Inspector—its pendulum struck nine minutes before we forced that bolted door!" },
+          { speaker: "Detective Sherlock", charId: "detective", expr: "thinking", text: "Inspect the chime escapement reel and tool chest, then run spectroscopy on Thorne's ballpoint note!" }
+        ]);
+      } else {
+        this.startDialogue([
+          { speaker: "Old Bert", charId: "bert", expr: "worried", text: "Down here in the Basement Substation, Inspector! At 1:14 AM heavy combat boots sprinted right past the main breaker!" },
+          { speaker: "Detective Sherlock", charId: "detective", expr: "thinking", text: "Audit the Security Access Terminal and chemical disposal bin—every stolen Obsidian Hourglass minute is recorded here." }
+        ]);
+      }
     });
   }
 
@@ -1661,8 +1907,8 @@ class WebGameApp {
     this.state.caseNum = num;
     this.state.act = 1;
     this.state.beat = 'study_inspect';
-    this.state.unlockedScenes = new Set(num === 1 ? ['SCENE_01'] : CASE_DATA[num].scenes.map(s => s.id));
-    this.state.unlockedTools = new Set(num === 1 ? ['journal'] : ['journal', 'lab', 'interrogate', 'clueboard', 'timeline', 'courtroom']);
+    this.state.unlockedScenes = new Set(['SCENE_01']);
+    this.state.unlockedTools = new Set(['journal']);
     this.currentSceneIdx = 0;
     this.showScreen('briefing-screen');
     this.setBg('assets/backgrounds/briefing_room.png');
@@ -1681,14 +1927,14 @@ class WebGameApp {
         { speaker: "Lady Evelyn Sterling", charId: "sterling", expr: "neutral", text: "Spare us your theatrics, Vincent. Let Scotland Yard inspect the Study before anyone 'misplaces' the truth." },
         { speaker: "Dr. Arthur Bell", charId: "bell", expr: "earnest", text: "I drove up from the village at 11:45 PM, bone dry. Tragically, Alistair's weak heart gave out—no need for a police spectacle..." },
         { speaker: "Detective Sherlock", charId: "detective", expr: "pointing", text: "A convenient cardiac arrest during an argument—and a doctor eager to skip an autopsy? Three clues await inside that Study. Nobody leaves!",
-          onFinish: () => this.showChapterBanner("ACT I", "THE STORM AT STERLING MANOR", '"Every locked door hides someone who wanted the key."', () => this.openInvestigation()) }
+          onFinish: () => this.showChapterBanner("EPISODE 1 • ACT I", "THE STORM AT STERLING MANOR", '"Every locked door hides someone who wanted the key."', () => this.openInvestigation()) }
       ];
     } else if (num === 2) {
       script = [
         { speaker: "Conductor Morris", charId: "bert", expr: "earnest", text: "Inspector! We barred all carriage vestibules the instant Victor Sterling collapsed in Compartment 4-A! Zero stops between Wyvern and Glenridge!" },
-        { speaker: "Detective Sherlock", charId: "detective", expr: "thinking", text: "Dr. Bell warned us of the Chronos Courier aboard this Midnight Express... Bitter almonds in his tea, and gold eagle cufflinks at 11:40 PM?" },
+        { speaker: "Detective Sherlock", charId: "detective", expr: "thinking", text: "Dr. Bell warned us of the Obsidian Hourglass courier aboard this Midnight Express... Bitter almonds in his tea, and gold eagle cufflinks at 11:40 PM?" },
         { speaker: "Julian Gray", charId: "cruz", expr: "nervous", text: "Mr. Sterling was like a father to me! Why would anyone aboard Carriage #4 poison him?!" },
-        { speaker: "Detective Sherlock", charId: "detective", expr: "pointing", text: "Carriage #4 is sealed by steel rails and darkness. Inspect Compartment 4-A, the Galley, and Club Car to unmask the courier!",
+        { speaker: "Detective Sherlock", charId: "detective", expr: "pointing", text: "Carriage #4 is sealed by steel rails and darkness. Inspect Compartment 4-A first to unmask the courier!",
           onFinish: () => this.showChapterBanner("EPISODE 2 • ACT I", "THE LAST TRAIN MYSTERY", '"No stops until Glenridge—the killer is riding with us."', () => this.openInvestigation()) }
       ];
     } else if (num === 3) {
@@ -1696,16 +1942,16 @@ class WebGameApp {
         { speaker: "Constable Higgins", charId: "higgins", expr: "earnest", text: "Inspector, we had to ram down the heavy oak door! The interior brass slide bolt was thrown solid—it looks like an open-and-shut suicide!" },
         { speaker: "Detective Sherlock", charId: "detective", expr: "thinking", text: "A puddle of melted ice beneath a locked interior bolt, a grandfather clock chiming at nine, and a modern ballpoint signature on an antiquarian's note?" },
         { speaker: "Cornelius Thorne", charId: "cruz", expr: "neutral", text: "I was drinking at the Black Bull Tavern with ten witnesses! How could anyone murder a man inside a bolted room?!" },
-        { speaker: "Detective Sherlock", charId: "detective", expr: "pointing", text: "Every locked room is a horological riddle. Inspect the Bolted Study, Clock Escapement, and Foyer!",
+        { speaker: "Detective Sherlock", charId: "detective", expr: "pointing", text: "Every locked room is a horological riddle. Begin inside the Bolted Study!",
           onFinish: () => this.showChapterBanner("EPISODE 3 • ACT I", "THE LOCKED ROOM INCIDENT", '"Time itself can be rigged to pull a trigger."', () => this.openInvestigation()) }
       ];
     } else {
       script = [
         { speaker: "Curator Arthur Vance", charId: "vance", expr: "worried", text: "Disaster, Detective! At 1:15 AM, Rowan Heritage Museum blacked out for four minutes—and the 45-carat Star of Alexandria vanished!" },
-        { speaker: "Detective Sherlock", charId: "detective", expr: "thinking", text: "Every Chronos thread leads here: no forced doors, a surgical 45-degree fiber cut, and a basement breaker flipped from within..." },
+        { speaker: "Detective Sherlock", charId: "detective", expr: "thinking", text: "Every Obsidian Hourglass thread leads here: no forced doors, a surgical 45-degree fiber cut, and a basement breaker flipped from within..." },
         { speaker: "Marcus Cruz", charId: "cruz", expr: "neutral", text: "Don't look at me, Inspector—my 1:15 AM North Wing badge swipe proves I was patrolling upstairs!" },
-        { speaker: "Detective Sherlock", charId: "detective", expr: "pointing", text: "Server telemetry never lies. Inspect the Display Vault, Electrical Substation, and Guard Lockers to dismantle the Syndicate!",
-          onFinish: () => this.showChapterBanner("EPISODE 4 • FINALE", "THE MIDNIGHT MUSEUM HEIST", '"Four cases. One shadow network. Tonight it ends."', () => this.openInvestigation()) }
+        { speaker: "Detective Sherlock", charId: "detective", expr: "pointing", text: "Server telemetry never lies. Inspect the Sapphire Display Vault first to dismantle the Syndicate!",
+          onFinish: () => this.showChapterBanner("EPISODE 4 • ACT I", "THE MIDNIGHT MUSEUM HEIST", '"Four cases. One crimson seal. Tonight it ends."', () => this.openInvestigation()) }
       ];
     }
 
@@ -1828,7 +2074,7 @@ class WebGameApp {
     const container = document.getElementById('scene-tabs');
     container.innerHTML = '';
     curCase.scenes.forEach((sc, idx) => {
-      if (!this.state.freeMode && this.state.caseNum === 1 && !this.state.unlockedScenes.has(sc.id)) {
+      if (!this.state.freeMode && !this.state.unlockedScenes.has(sc.id)) {
         return; // Keep locked rooms hidden until the story naturally leads there
       }
       const btn = document.createElement('button');
@@ -2333,8 +2579,9 @@ class WebGameApp {
         this.state.leads.push(`Deduction: [${match.title}] ${match.insight}`);
         this.updateHUD();
         this.renderGuidedHUD();
-        if (this.state.caseNum === 1 && !this.state.freeMode && this.state.beat === 'clueboard') {
-          this.showToast(`DEDUCTION UNLOCKED: ${match.title} — Return to Confront Lady Evelyn!`, 4500);
+        if (!this.state.freeMode && this.state.beat === 'clueboard') {
+          const targetName = curCase.flow?.redHerringName || 'the suspect';
+          this.showToast(`DEDUCTION UNLOCKED: ${match.title} — Return to Confront ${targetName}!`, 4500);
         } else {
           this.showToast(`DEDUCTION UNLOCKED: ${match.title}`, 4500);
         }
@@ -2727,7 +2974,10 @@ class WebGameApp {
       this.state = new GameState();
       this.state.caseNum = data.caseNum || 1;
       this.state.act = data.act || 1;
-      this.state.beat = data.beat || 'study_inspect';
+      let loadedBeat = data.beat || 'study_inspect';
+      if (loadedBeat === 'interrogate_evelyn') loadedBeat = 'interrogate_redherring';
+      if (loadedBeat === 'interrogate_bell') loadedBeat = 'interrogate_culprit';
+      this.state.beat = loadedBeat;
       this.state.freeMode = !!data.freeMode;
       this.state.unlockedTools = new Set(data.unlockedTools || ['journal', 'lab', 'interrogate', 'clueboard', 'timeline']);
       this.state.unlockedScenes = new Set(data.unlockedScenes || CASE_DATA[this.state.caseNum].scenes.map(s => s.id));
@@ -2921,20 +3171,38 @@ class WebGameApp {
         if (this.state.beat === 'parlour_inspect') this.state.beat = 'lab_test';
       } else if (ev.id === 'E01' && this.state.caseNum === 1) {
         formula = "Ink & Financial Watermark Verification";
-        finding = "Authenticates $400,000 missing from Sterling Charity Trust—directed by Dr. Arthur Bell's Meridian Clinic.";
+        finding = "Authenticates $400,000 missing from Sterling Charity Trust—watermarked by the Obsidian Hourglass via Dr. Bell's Meridian Clinic.";
         merit = 40;
       } else if (ev.id === 'E02' && this.state.caseNum === 1) {
         formula = "Clay Soil Compression & Brass Engraving";
         finding = "Hobnailed prints formed AFTER 11:15 PM rain; silver cap engraved 'A.B.' matches Dr. Bell's stethoscope!";
         merit = 45;
-      } else if (ev.id === 'E01' && this.state.caseNum === 2) {
-        formula = "Prussian Blue Hydrocyanic Acid Assay";
-        finding = "Potassium cyanide confirmed in tea dregs. Ingestion occurred exactly 12 minutes prior to demise.";
+      } else if (this.state.caseNum === 2 && (ev.id === 'E01' || ev.id === 'E06')) {
+        formula = ev.id === 'E01' ? "Prussian Blue Hydrocyanic Acid Assay" : "Organic Ester Chromatography";
+        finding = ev.id === 'E01'
+          ? "Potassium cyanide confirmed in chamomile tea dregs. Ingestion occurred 12 minutes prior to demise—matching the 11:40 PM tray handoff!"
+          : "Pure organic vanilla extract confirmed—clearing the Galley Pantry completely!";
         merit = 45;
-      } else if (ev.id === 'E02' && this.state.caseNum === 3) {
-        formula = "Synthetic Aniline Ink Spectroscopy (420nm Absorption)";
-        finding = "Forged suicide note written with modern 1894 ballpoint paste, disproving authentic quill pen origin.";
+        this.state.unlockedScenes.add('SCENE_03');
+        if (this.state.beat === 'parlour_inspect') this.state.beat = 'lab_test';
+      } else if (this.state.caseNum === 3 && (ev.id === 'E02' || ev.id === 'E01')) {
+        formula = ev.id === 'E02' ? "Synthetic Aniline Ink Spectroscopy (420nm Absorption)" : "Metallurgical Friction Striation Assay";
+        finding = ev.id === 'E02'
+          ? "Forged suicide note written with modern 1894 ballpoint paste, disproving Thaddeus's antique quill pen!"
+          : "0.5mm high-tensile piano wire abrasion groove across brass bolt confirms mechanical pull at 9:00 PM!";
         merit = 45;
+        this.state.unlockedScenes.add('SCENE_03');
+        if (this.state.beat === 'parlour_inspect') this.state.beat = 'lab_test';
+      } else if (this.state.caseNum === 4 && (ev.id === 'E01' || ev.id === 'E04')) {
+        formula = ev.id === 'E01' ? "Optical Fiber Shear Angle Microscopy" : "Aliphatic Hydrocarbon Solvent Spectroscopy";
+        finding = ev.id === 'E01'
+          ? "Surgical 45-degree bypass cut executed by an insider familiar with Rowan Museum's basement relay junctions!"
+          : "Industrial mineral spirits match the missing conservation stock reported at 10:00 PM!";
+        merit = 45;
+        this.state.unlockedScenes.add('SCENE_03');
+        if (this.state.beat === 'parlour_inspect') this.state.beat = 'lab_test';
+      } else if (this.state.beat === 'lab_test' || this.state.beat === 'parlour_inspect') {
+        this.state.unlockedScenes.add('SCENE_03');
       }
 
       this.audio.playHiddenClue();

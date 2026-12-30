@@ -41,7 +41,7 @@
         <span id="hud-act-badge" class="act-badge">ACT I</span>
         <h2 id="hud-case-title">The Poisoned Glass of Sterling Manor</h2>
       </div>
-      <span id="hud-case-sub">Consulting Detective &bull; The Chronos Saga</span>
+      <span id="hud-case-sub">Consulting Detective &bull; The Obsidian Hourglass Chronicles</span>
     </div>
 
     <div id="hud-objective-pill" class="hud-objective-pill">
@@ -161,16 +161,38 @@
   <div id="case-select-screen" class="screen">
     <div class="screen-content-padded">
       <h2 style="font-size:2rem; color:var(--gold); text-align:center; margin-bottom:6px; letter-spacing:2px;">SELECT CASE DOSSIER</h2>
-      <p style="color:var(--text-dim); text-align:center; font-size:0.95rem; margin-bottom:20px;">Choose an active investigation across Victorian London, the Midnight Express &amp; Rowan Heritage Vaults</p>
+      <p style="color:var(--text-dim); text-align:center; font-size:0.95rem; margin-bottom:14px;">The Obsidian Hourglass Chronicles &bull; Four Connected Mysteries Across Victorian London &amp; Europe</p>
+
+      <!-- Story Arc Progress Tracker -->
+      <div id="story-arc-tracker" class="story-arc-tracker">
+        <div class="arc-header">
+          <span class="arc-title">⏳ OBSIDIAN HOURGLASS STORY ARC</span>
+          <span id="arc-progress-label" class="arc-progress-label">0 / 4 Cases Closed</span>
+        </div>
+        <div class="arc-nodes">
+          <div id="arc-node-1" class="arc-node"><span class="arc-num">I</span><span class="arc-lbl">Sterling Manor</span></div>
+          <div id="arc-line-1" class="arc-line"></div>
+          <div id="arc-node-2" class="arc-node"><span class="arc-num">II</span><span class="arc-lbl">Last Train</span></div>
+          <div id="arc-line-2" class="arc-line"></div>
+          <div id="arc-node-3" class="arc-node"><span class="arc-num">III</span><span class="arc-lbl">Locked Room</span></div>
+          <div id="arc-line-3" class="arc-line"></div>
+          <div id="arc-node-4" class="arc-node"><span class="arc-num">IV</span><span class="arc-lbl">Museum Heist</span></div>
+          <div id="arc-line-4" class="arc-line"></div>
+          <button id="btn-arc-epilogue" class="arc-node arc-finale" disabled title="Solve 3+ episodes to unveil the Conspiracy Finale">
+            <span class="arc-num">👁️</span><span class="arc-lbl">Syndicate Finale</span>
+          </button>
+        </div>
+      </div>
+
       <div class="case-grid-4">
         <div id="btn-case-1" class="btn case-card-rich">
           <div class="case-thumb" style="background-image:url('assets/backgrounds/scene_study.png');">
             <span id="case-badge-1" class="case-status-pill">NEW CASE</span>
           </div>
           <div class="case-card-body">
-            <span class="case-meta-tag">CASE #1 &bull; MANOR HOMICIDE &bull; INTRO</span>
+            <span class="case-meta-tag">EPISODE I &bull; MANOR HOMICIDE &bull; 4 ACTS</span>
             <h3>The Poisoned Glass of Sterling Manor</h3>
-            <p>Lord Arthur Sterling is poisoned in his locked study during a thunderstorm blackout.</p>
+            <p>Lord Alistair Sterling collapses behind locked doors—yet the brandy holds a secret.</p>
           </div>
         </div>
 
@@ -179,7 +201,7 @@
             <span id="case-badge-2" class="case-status-pill">UNSOLVED</span>
           </div>
           <div class="case-card-body">
-            <span class="case-meta-tag">CASE #2 &bull; EXPRESS POISONING</span>
+            <span class="case-meta-tag">EPISODE II &bull; EXPRESS POISONING &bull; 4 ACTS</span>
             <h3>The Last Train Mystery</h3>
             <p>Tycoon Victor Sterling poisoned inside Compartment 4-A aboard a nonstop midnight express.</p>
           </div>
@@ -190,7 +212,7 @@
             <span id="case-badge-3" class="case-status-pill">UNSOLVED</span>
           </div>
           <div class="case-card-body">
-            <span class="case-meta-tag">CASE #3 &bull; LOCKED-ROOM PUZZLE</span>
+            <span class="case-meta-tag">EPISODE III &bull; LOCKED-ROOM PUZZLE &bull; 4 ACTS</span>
             <h3>The Locked Room Incident</h3>
             <p>Master clockmaker Thaddeus Thorne shot dead inside a tower study bolted from within.</p>
           </div>
@@ -198,10 +220,10 @@
 
         <div id="btn-case-4" class="btn case-card-rich">
           <div class="case-thumb" style="background-image:url('assets/backgrounds/scene_vault.png');">
-            <span id="case-badge-4" class="case-status-pill">BONUS ARCHIVE</span>
+            <span id="case-badge-4" class="case-status-pill">FINALE</span>
           </div>
           <div class="case-card-body">
-            <span class="case-meta-tag">CASE #4 &bull; REPORT CLASSIC &bull; HEIST</span>
+            <span class="case-meta-tag">EPISODE IV &bull; MUSEUM HEIST &bull; 4 ACTS</span>
             <h3>The Midnight Museum Heist</h3>
             <p>The 45-carat Star of Alexandria (Nizam's Royal Neelam) vanishes in a 4-minute blackout.</p>
           </div>
@@ -414,11 +436,11 @@
       <h1 style="color:var(--gold-light); font-size:2.3rem; text-shadow:0 0 25px rgba(244,196,66,0.6); margin-bottom:10px;">THE OBSIDIAN HOURGLASS CONSPIRACY</h1>
       <p style="color:var(--cyan); font-size:1.15rem; letter-spacing:1px; margin-bottom:20px;">The Master Overarching Mystery Unveiled by Scotland Yard</p>
       <div style="background:var(--panel-bg); border:2px solid var(--gold); border-radius:10px; padding:26px; max-width:960px; margin:0 auto 24px auto; text-align:left; line-height:1.8; font-size:1.02rem;">
-        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">1. THE STERLING CHARITY TRUST (Episode #1):</strong> Dr. Arthur Bell poisoned Lord Alistair Sterling's nightly cardiac tonic capsule with Potassium Cyanide to silence an audit uncovering $400,000 laundered through the Meridian Clinic for the Chronos Syndicate—while masking his crime behind Lady Evelyn's harmless sleeping drops.</p>
-        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">2. THE CHRONOS COURIER (Episode #2):</strong> Aboard the snowbound Midnight Express, Victor Sterling was silenced before exposing black-market offshore transfers linking railway capital to European horological smugglers.</p>
-        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">3. THE CLOCKWORK FORGER (Episode #3):</strong> Horologist Thaddeus Thorne crafted a precision astronomical cipher mechanism—and paid with his life behind a bolted tower door so its blueprints could unlock the museum vault.</p>
-        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">4. THE STAR OF ALEXANDRIA (Episode #4):</strong> The 45-carat Star of Alexandria (Nizam's Royal Neelam) stolen during Rowan Heritage Museum's four-minute blackout carried the 1782 coordinates matrix—finally bringing the Chronos Syndicate mastermind into Scotland Yard's handcuffs!</p>
-        <p style="margin-top:16px; color:#fff; border-top:1px solid var(--border); padding-top:14px;"><em>"Justice has struck down three puppets, but the Obsidian Hourglass still turns in the shadows. Scotland Yard is now watching the horizon."</em></p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">1. THE STERLING CHARITY LEDGER (Episode I):</strong> Dr. Arthur Bell poisoned Lord Alistair Sterling's nightly cardiac tonic capsule with Potassium Cyanide to silence an audit exposing $400,000 laundered through the Meridian Clinic under the crimson <em>Obsidian Hourglass</em> watermark—while framing Lady Evelyn's harmless sleeping drops.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">2. THE EXPRESS COURIER (Episode II):</strong> Aboard the snowbound Midnight Express, Victor Sterling was silenced by Julian Gray before exposing offshore transfers sealed by the <em>Obsidian Hourglass</em> telegram ordering the Alexandria consignment moved.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">3. THE CLOCKWORK CIPHER (Episode III):</strong> Master horologist Thaddeus Thorne crafted the astronomical decoder blueprint marked with the <em>Obsidian Hourglass</em> crest—and was murdered behind a bolted tower door by Cornelius Thorne so its gear ratio could unlock the vault sapphire.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--gold);">4. THE STAR OF ALEXANDRIA (Episode IV):</strong> Night guard Marcus Cruz stole the 45-carat Star of Alexandria (Nizam's Royal Neelam) during Rowan Heritage Museum's four-minute blackout to settle his crimson <em>Obsidian Hourglass</em> debt ledger—putting the final piece into Scotland Yard's hands and bringing the entire Syndicate network down!</p>
+        <p style="margin-top:16px; color:#fff; border-top:1px solid var(--border); padding-top:14px;"><em>"Four crimes, four rooms, one winged hourglass in crimson wax. Tonight, Scotland Yard has shattered the Obsidian Hourglass forever."</em></p>
       </div>
       <button id="btn-epilogue-menu" class="btn btn-primary" style="padding:14px 40px; font-size:1.1rem;">Return to Main Menu</button>
     </div>
